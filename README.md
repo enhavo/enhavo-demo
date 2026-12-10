@@ -71,8 +71,13 @@ services:
        - "8080:80"
      environment:
        DATABASE_URL: mysql://root:root@db:3306/demo?serverVersion=5.7
+       FIXTURES: "true"
 
 ```
+
+Set the environment variable `FIXTURES` to `true` to load the demo fixtures on container start
+(`bin/console doctrine:fixtures:load`). With any other value or if it is unset, no fixtures are loaded.
+Note that loading fixtures purges the database, so all existing data is replaced on every start.
 
 
 

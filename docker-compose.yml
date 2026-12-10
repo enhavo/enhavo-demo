@@ -23,6 +23,7 @@ services:
       - "8080:80"
     environment:
       APP_ENV: dev
+      FIXTURES: "true"
       DATABASE_URL: "mysql://app:app@database:3306/app?serverVersion=mariadb-10.11.18&charset=utf8mb4"
 
 volumes:
