@@ -1,8 +1,8 @@
-FROM enhavo/enhavo-app:8.4-apache-0.9
+FROM enhavo/enhavo-app:8.4-apache-0.12
 
 WORKDIR /var/www/current
 
-ENV APP_ENV prod
+ENV APP_ENV=prod
 
 COPY .env .env
 COPY assets assets
