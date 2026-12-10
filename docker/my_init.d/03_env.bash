@@ -9,3 +9,4 @@ fi
 echo "Expose env vars to $FILE"
 echo "DATABASE_URL=$DATABASE_URL" >> $FILE
 echo "APP_ENV=$APP_ENV" >> $FILE
+echo "APP_DEBUG=$APP_DEBUG" >> $FILE
