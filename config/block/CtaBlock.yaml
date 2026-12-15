@@ -1,0 +1,16 @@
+Block/CtaBlock:
+  label: 'Breaker'
+  groups: [ layout ]
+  block_type: true
+
+  properties:
+    look:
+      template: expanded-choice
+    overline:
+      template: text
+    text:
+      template: text
+    buttonLabel:
+      template: text
+    buttonUrl:
+      template: text

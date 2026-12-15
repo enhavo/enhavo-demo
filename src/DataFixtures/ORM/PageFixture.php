@@ -2,16 +2,33 @@
 
 namespace App\DataFixtures\ORM;
 
-use App\Entity\Block\CardBlock;
-use App\Entity\Block\ContentFlexBlock;
-use App\Entity\Block\ContentFlexBlockItem;
+use App\Entity\Block\CtaBlock;
+use App\Entity\Block\FaqBlock;
+use App\Entity\Block\FaqBlockItem;
 use App\Entity\Block\FormBlock;
-use App\Entity\Block\GalleryBlock;
-use App\Entity\Block\GalleryBlockItem;
-use App\Entity\Block\QuoteBlock;
+use App\Entity\Block\FormBlockOffice;
+use App\Entity\Block\HeroBlock;
+use App\Entity\Block\HeroBlockItem;
+use App\Entity\Block\HighlightsBlock;
+use App\Entity\Block\HighlightsBlockItem;
+use App\Entity\Block\IconListBlock;
+use App\Entity\Block\IconListBlockItem;
+use App\Entity\Block\ImageTilesBlock;
+use App\Entity\Block\ImageTilesBlockItem;
+use App\Entity\Block\AdvancedTextBlock;
+use App\Entity\Block\ProjectStackBlock;
+use App\Entity\Block\ProjectStackBlockItem;
+use App\Entity\Block\ProjectTableBlock;
+use App\Entity\Block\ProjectTableBlockItem;
 use App\Entity\Block\SpacerBlock;
+use App\Entity\Block\StepsBlock;
+use App\Entity\Block\StepsBlockItem;
 use App\Entity\Block\TeamBlock;
 use App\Entity\Block\TeamBlockItem;
+use App\Entity\Block\TickerBlock;
+use App\Entity\Block\TickerBlockItem;
+use App\Entity\Block\VideoStageBlock;
+use App\Entity\Block\WidePictureBlock;
 use App\Entity\TeamMember;
 use App\Entity\Page;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -111,13 +128,22 @@ class PageFixture extends Fixture
     private function createBlock(array $data): BlockInterface
     {
         return match ($data['type']) {
-            'card' => $this->createCardBlock($data),
-            'content_flex' => $this->createContentFlexBlock($data),
-            'spacer' => $this->createSpacerBlock($data),
-            'form' => $this->createFormBlock($data),
-            'quote' => $this->createQuoteBlock($data),
-            'gallery_block' => $this->createGalleryBlock($data),
+            'hero' => $this->createHeroBlock($data),
+            'video_stage' => $this->createVideoStageBlock($data),
+            'ticker' => $this->createTickerBlock($data),
+            'advanced_text' => $this->createAdvancedTextBlock($data),
+            'project_stack' => $this->createProjectStackBlock($data),
+            'project_table' => $this->createProjectTableBlock($data),
+            'steps' => $this->createStepsBlock($data),
+            'cta' => $this->createCtaBlock($data),
+            'image_tiles' => $this->createImageTilesBlock($data),
+            'highlights' => $this->createHighlightsBlock($data),
+            'icon_list' => $this->createIconListBlock($data),
             'team' => $this->createTeamBlock($data),
+            'faq' => $this->createFaqBlock($data),
+            'wide_picture' => $this->createWidePictureBlock($data),
+            'form' => $this->createFormBlock($data),
+            'spacer' => $this->createSpacerBlock($data),
             default => throw new \InvalidArgumentException(sprintf('Unsupported block type "%s" in fixtures/pages.yaml', $data['type'])),
         };
     }
@@ -125,20 +151,23 @@ class PageFixture extends Fixture
     /**
      * @param array<string, mixed> $data
      */
-    private function createCardBlock(array $data): CardBlock
+    private function createHeroBlock(array $data): HeroBlock
     {
-        $block = new CardBlock();
-        $block->setGradient($data['gradient'] ?? null);
-        $block->setLayouts($data['layouts'] ?? null);
+        $block = new HeroBlock();
+        $block->setLayout($data['layout'] ?? 'center');
         $block->setOverline($data['overline'] ?? null);
         $block->setHeadline($data['headline'] ?? null);
-        $block->setCopy($data['copy'] ?? null);
-        $block->setCtaTitle($data['ctaTitle'] ?? null);
-        $block->setCtaLink($data['ctaLink'] ?? null);
-        $block->setCtaTarget($data['ctaTarget'] ?? null);
+        $block->setText($data['text'] ?? null);
 
-        if (isset($data['media'])) {
-            $block->setMedia($this->createImage($data['media']));
+        $position = 0;
+        foreach ($data['items'] ?? [] as $itemData) {
+            $item = new HeroBlockItem();
+            $item->setPosition($position++);
+            $item->setLabel($itemData['label'] ?? null);
+            $item->setLink($itemData['link'] ?? null);
+            $item->setLook($itemData['look'] ?? 'primary');
+            $item->setTarget($itemData['target'] ?? '_self');
+            $block->addItem($item);
         }
 
         return $block;
@@ -147,27 +176,186 @@ class PageFixture extends Fixture
     /**
      * @param array<string, mixed> $data
      */
-    private function createContentFlexBlock(array $data): ContentFlexBlock
+    private function createVideoStageBlock(array $data): VideoStageBlock
     {
-        $block = new ContentFlexBlock();
-        $block->setLayout($data['layout'] ?? null);
-        $block->setAlignment($data['alignment'] ?? null);
+        $block = new VideoStageBlock();
+        $block->setVideoDesktop($this->createFile($data['videoDesktop'] ?? null));
+        $block->setVideoMobile($this->createFile($data['videoMobile'] ?? null));
+        $block->setPoster($this->createFile($data['poster'] ?? null));
+        $block->setDescription($data['description'] ?? null);
+
+        return $block;
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    private function createTickerBlock(array $data): TickerBlock
+    {
+        $block = new TickerBlock();
+
+        foreach ($data['items'] ?? [] as $position => $text) {
+            $item = new TickerBlockItem();
+            $item->setPosition($position);
+            $item->setText($text);
+            $block->addItem($item);
+        }
+
+        return $block;
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    private function createAdvancedTextBlock(array $data): AdvancedTextBlock
+    {
+        $block = new AdvancedTextBlock();
+        $block->setText($data['text'] ?? 'big');
+        $block->setColumns($data['columns'] ?? null);
+        $block->setOverline($data['overline'] ?? null);
+        $block->setHeadline($data['headline'] ?? null);
+        $block->setCopy($data['copy'] ?? null);
+
+        return $block;
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    private function createProjectStackBlock(array $data): ProjectStackBlock
+    {
+        $block = new ProjectStackBlock();
+        $block->setHeadline($data['headline'] ?? null);
+        $block->setLinkLabel($data['linkLabel'] ?? null);
+        $block->setLinkUrl($data['linkUrl'] ?? null);
+
+        foreach ($data['items'] ?? [] as $position => $itemData) {
+            $item = new ProjectStackBlockItem();
+            $item->setPosition($position);
+            $item->setPicture($this->createFile($itemData['picture'] ?? null));
+            $item->setTitle($itemData['title'] ?? null);
+            $item->setMeta($itemData['meta'] ?? null);
+            $item->setLink($itemData['link'] ?? null);
+            $block->addItem($item);
+        }
+
+        return $block;
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    private function createProjectTableBlock(array $data): ProjectTableBlock
+    {
+        $block = new ProjectTableBlock();
         $block->setHeadline($data['headline'] ?? null);
 
-        $position = 0;
-        foreach ($data['items'] ?? [] as $itemData) {
-            $item = new ContentFlexBlockItem();
-            $item->setPosition($position++);
-            $item->setOverline($itemData['overline'] ?? null);
-            $item->setHeadline($itemData['headline'] ?? null);
-            $item->setCopy($itemData['copy'] ?? null);
-            $item->setCtaTitle($itemData['ctaTitle'] ?? null);
-            $item->setCtaLink($itemData['ctaLink'] ?? null);
-            $item->setCtaTarget($itemData['ctaTarget'] ?? null);
-            if (isset($itemData['media'])) {
-                $item->setMedia($this->createImage($itemData['media']));
-            }
-            $item->setContentFlexBlock($block);
+        foreach ($data['items'] ?? [] as $position => $itemData) {
+            $item = new ProjectTableBlockItem();
+            $item->setPosition($position);
+            $item->setProject($itemData['project'] ?? null);
+            $item->setCity($itemData['city'] ?? null);
+            $item->setType($itemData['type'] ?? null);
+            $item->setArea($itemData['area'] ?? null);
+            $item->setStatus($itemData['status'] ?? null);
+            $block->addItem($item);
+        }
+
+        return $block;
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    private function createStepsBlock(array $data): StepsBlock
+    {
+        $block = new StepsBlock();
+        $block->setHeadline($data['headline'] ?? null);
+
+        foreach ($data['items'] ?? [] as $position => $itemData) {
+            $item = new StepsBlockItem();
+            $item->setPosition($position);
+            $item->setTitle($itemData['title'] ?? null);
+            $item->setText($itemData['text'] ?? null);
+            $block->addItem($item);
+        }
+
+        return $block;
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    private function createCtaBlock(array $data): CtaBlock
+    {
+        $block = new CtaBlock();
+        $block->setLook($data['look'] ?? 'dark');
+        $block->setOverline($data['overline'] ?? null);
+        $block->setText($data['text'] ?? null);
+        $block->setButtonLabel($data['buttonLabel'] ?? null);
+        $block->setButtonUrl($data['buttonUrl'] ?? null);
+
+        return $block;
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    private function createImageTilesBlock(array $data): ImageTilesBlock
+    {
+        $block = new ImageTilesBlock();
+
+        foreach ($data['items'] ?? [] as $position => $itemData) {
+            $item = new ImageTilesBlockItem();
+            $item->setPosition($position);
+            $item->setPicture($this->createFile($itemData['picture'] ?? null));
+            $item->setTitle($itemData['title'] ?? null);
+            $item->setText($itemData['text'] ?? null);
+            $block->addItem($item);
+        }
+
+        return $block;
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    private function createHighlightsBlock(array $data): HighlightsBlock
+    {
+        $block = new HighlightsBlock();
+        $block->setHeadline($data['headline'] ?? null);
+        $block->setLinkLabel($data['linkLabel'] ?? null);
+        $block->setLinkUrl($data['linkUrl'] ?? null);
+
+        foreach ($data['items'] ?? [] as $position => $itemData) {
+            $item = new HighlightsBlockItem();
+            $item->setPosition($position);
+            $item->setPicture($this->createFile($itemData['picture'] ?? null));
+            $item->setMeta($itemData['meta'] ?? null);
+            $item->setTitle($itemData['title'] ?? null);
+            $item->setText($itemData['text'] ?? null);
+            $item->setButtonLabel($itemData['buttonLabel'] ?? null);
+            $item->setButtonUrl($itemData['buttonUrl'] ?? null);
+            $block->addItem($item);
+        }
+
+        return $block;
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    private function createIconListBlock(array $data): IconListBlock
+    {
+        $block = new IconListBlock();
+        $block->setHeadline($data['headline'] ?? null);
+
+        foreach ($data['items'] ?? [] as $position => $itemData) {
+            $item = new IconListBlockItem();
+            $item->setPosition($position);
+            $item->setIcon($itemData['icon'] ?? null);
+            $item->setTitle($itemData['title'] ?? null);
+            $item->setText($itemData['text'] ?? null);
             $block->addItem($item);
         }
 
@@ -185,16 +373,14 @@ class PageFixture extends Fixture
 
         $position = 0;
         foreach ($data['items'] ?? [] as $itemData) {
-            // Each team entry is a TeamMember resource wrapped in a TeamBlockItem.
             $member = new TeamMember();
             $member->setPosition($position);
             $member->setFirstName($itemData['firstName'] ?? null);
             $member->setLastName($itemData['lastName'] ?? null);
+            $member->setRole($itemData['role'] ?? null);
             $member->setEmail($itemData['email'] ?? null);
             $member->setPhone($itemData['phone'] ?? null);
-            if (!empty($itemData['picture'])) {
-                $member->setPicture($this->createImage($itemData['picture']));
-            }
+            $member->setPicture($this->createFile($itemData['picture'] ?? null));
             $this->manager->persist($member);
 
             $item = new TeamBlockItem();
@@ -210,28 +396,16 @@ class PageFixture extends Fixture
     /**
      * @param array<string, mixed> $data
      */
-    private function createGalleryBlock(array $data): GalleryBlock
+    private function createFaqBlock(array $data): FaqBlock
     {
-        $block = new GalleryBlock();
-        $block->setColor($data['color'] ?? null);
+        $block = new FaqBlock();
         $block->setHeadline($data['headline'] ?? null);
-        $block->setTitleAlignment($data['titleAlignment'] ?? null);
-        $block->setLayout($data['layout'] ?? null);
-        $block->setItemAlignment($data['itemAlignment'] ?? null);
-        $block->setLightBox($data['lightBox'] ?? null);
-        $block->setText($data['text'] ?? null);
-        $block->setAmountOfColumns($data['amountOfColumns'] ?? null);
 
-        $position = 0;
-        foreach ($data['items'] ?? [] as $itemData) {
-            $item = new GalleryBlockItem();
-            $item->setPosition($position++);
-            $item->setTitle($itemData['title'] ?? null);
-            $item->setDescription($itemData['description'] ?? null);
-            if (isset($itemData['picture'])) {
-                $item->setPicture($this->createImage($itemData['picture']));
-            }
-            $item->setGalleryBlock($block);
+        foreach ($data['items'] ?? [] as $position => $itemData) {
+            $item = new FaqBlockItem();
+            $item->setPosition($position);
+            $item->setQuestion($itemData['question'] ?? null);
+            $item->setAnswer($itemData['answer'] ?? null);
             $block->addItem($item);
         }
 
@@ -241,12 +415,10 @@ class PageFixture extends Fixture
     /**
      * @param array<string, mixed> $data
      */
-    private function createQuoteBlock(array $data): QuoteBlock
+    private function createWidePictureBlock(array $data): WidePictureBlock
     {
-        $block = new QuoteBlock();
-        $block->setAlignment($data['alignment'] ?? null);
-        $block->setText($data['text'] ?? null);
-        $block->setAuthor($data['author'] ?? null);
+        $block = new WidePictureBlock();
+        $block->setPicture($this->createFile($data['picture'] ?? null));
 
         return $block;
     }
@@ -261,6 +433,16 @@ class PageFixture extends Fixture
         $block->setHeadline($data['headline'] ?? null);
         $block->setText($data['text'] ?? null);
         $block->setDisclaimerMessage($data['disclaimerMessage'] ?? null);
+
+        foreach ($data['offices'] ?? [] as $position => $officeData) {
+            $office = new FormBlockOffice();
+            $office->setPosition($position);
+            $office->setCity($officeData['city'] ?? null);
+            $office->setAddress($officeData['address'] ?? null);
+            $office->setPhone($officeData['phone'] ?? null);
+            $office->setEmail($officeData['email'] ?? null);
+            $block->addOffice($office);
+        }
 
         return $block;
     }
@@ -279,11 +461,20 @@ class PageFixture extends Fixture
     }
 
     /**
-     * Create a media File entity from an image under fixtures/images/.
+     * Create a media File entity from a file under fixtures/images/, or null if it does not exist yet.
      */
-    private function createImage(string $relativePath): FileInterface
+    private function createFile(?string $relativePath): ?FileInterface
     {
-        $file = $this->fileFactory->createFromPath($this->projectDir . '/fixtures/images/' . $relativePath);
+        if (null === $relativePath) {
+            return null;
+        }
+
+        $path = $this->projectDir . '/fixtures/images/' . $relativePath;
+        if (!is_file($path)) {
+            return null;
+        }
+
+        $file = $this->fileFactory->createFromPath($path);
         $this->manager->persist($file);
 
         return $file;

@@ -3,6 +3,10 @@ twig:
     debug: '%kernel.debug%'
     strict_variables: '%kernel.debug%'
     exception_controller: null
+    globals:
+        features:
+            shop: false
+            sites: false
 
 when@test:
     twig:

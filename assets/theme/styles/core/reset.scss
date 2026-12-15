@@ -23,9 +23,8 @@ footer, header, hgroup, menu, nav, section {display: block; }
 input, select, textarea {margin: 0;padding: 0;border: 0;font: inherit;}
 
 body {
-  color: var(--color-text-primary);
-  font: var(--font-copy);
-  letter-spacing: var(--letter-spacing-copy);
+  color: var(--color-ink);
+  font: var(--font-weight-regular) 17px/1.5 var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -47,5 +46,5 @@ img {height:auto;width:auto;}
 }
 
 html {
-  font-size: 10px;
+  font-size: 16px;
 }

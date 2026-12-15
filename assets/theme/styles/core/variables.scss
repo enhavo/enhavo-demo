@@ -1,59 +1,75 @@
 // Breakpoints
-$breakpointDesktopWide: 1800px;
 $breakpointDesktop: 1280px;
-$breakpointHeader: 1169px;
+$breakpointNav: 860px;
 $breakpointTablet: 768px;
-$breakpointPhone: 391px;
-
-// Root font-size (1rem = 10px)
-$rootFontSize: 10px;
+$breakpointPhone: 767px;
 
 :root {
+  --color-bg: #FFFFFF;
+  --color-ink: #111111;
+  --color-muted: #5F5F5F;
+  --color-line: rgba(17, 17, 17, .12);
+  --color-card: #EFEFEC;
+  --color-card-2: #E4E4E0;
+  --color-nav-bg: rgba(255, 255, 255, .82);
+  --color-accent-text: #111111;
+  --color-field-line: rgba(17, 17, 17, .45);
 
-  //// COLORS
-  --color-primary: #d50032;
-  --color-white: #fff;
-  --color-black: #000;
-  --color-dark: #171717;
-  --color-error: #db5245;
-  --color-blue: #00B1DB;
-  --color-nav-dark: #232838;
+  --color-accent: #D2F24A;
+  --color-accent-hover: #E6F8A0;
+  --color-on-accent: #111111;
+  --color-error: #C62D1F;
 
-  --color-text-primary: var(--color-black);
+  --status-construction-bg: #EDF6C4;
+  --status-construction-ink: #4A5A00;
+
+  --color-dark-bg: #121411;
+  --color-dark-ink: #E8EAE3;
+  --color-dark-grid: rgba(225, 235, 210, .08);
 
 
-  // FONT FAMILIES
-  --font: "Open Sans";
-  --font-secondary: "Source Sans Pro";
-  --font-serif: "Source Serif Pro";
-  --font-sans: "IBM Plex Sans", sans-serif;
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-serif: "Instrument Serif", Georgia, serif;
 
-  // FONT WEIGHTS
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
-  --font-weight-bold: 700;
 
-  // FONT SIZES
-  --font-size-copy: 1.8rem;      // 18px
-  --font-size-overline: 1.5rem;  // 15px
-  --font-size-headline: 2.4rem;  // 24px
+  --radius-l: 28px;
+  --radius-m: 20px;
+  --radius-s: 14px;
+  --radius-pill: 999px;
 
-  // LINE HEIGHTS
-  --line-height-copy: 1.44em;
-  --line-height-overline: 1.26em;
-  --line-height-headline: 1.33em;
-  --line-height-button: 1.055em;
+  --container-width: 1240px;
+  --container-padding: 24px;
+  --section-space: 120px;
 
-  // LETTER SPACING
-  --letter-spacing-copy: 0.18px;
-  --letter-spacing-overline: 0.375px;
-  --letter-spacing-headline: 0.45px;
-  --letter-spacing-error: 0.1px;
+  --shadow-pop: 0 16px 40px rgba(0, 0, 0, .14);
 
-  // TYPE TOKENS (font shorthand: weight size/line-height family)
-  --font-headline: var(--font-weight-bold) var(--font-size-headline)/var(--line-height-headline) var(--font);
-  --font-headline-bold: var(--font-weight-bold) 5rem/1.28em var(--font);
-  --font-overline: var(--font-weight-bold) var(--font-size-overline)/var(--line-height-overline) var(--font);
-  --font-copy: var(--font-weight-regular) var(--font-size-copy)/var(--line-height-copy) var(--font);
+  --ease-pill: cubic-bezier(.65, 0, .35, 1);
+  --duration-theme: .4s;
+  --duration-pill: .38s;
+
+  @media (max-width: $breakpointPhone) {
+    --section-space: 80px;
+    --radius-l: 22px;
+  }
+}
+
+[data-theme="night"] {
+  --color-bg: #121411;
+  --color-ink: #E8EAE3;
+  --color-muted: #959A8E;
+  --color-line: rgba(225, 235, 210, .13);
+  --color-card: #1B1E19;
+  --color-card-2: #242820;
+  --color-nav-bg: rgba(18, 20, 17, .78);
+  --color-accent-text: #D2F24A;
+  --color-field-line: rgba(225, 235, 210, .4);
+  --color-error: #FF8A7A;
+  --color-dark-bg: #1B1E19;
+  --status-construction-bg: rgba(210, 242, 74, .16);
+  --status-construction-ink: #D2F24A;
+  --shadow-pop: 0 16px 40px rgba(0, 0, 0, .4);
 }

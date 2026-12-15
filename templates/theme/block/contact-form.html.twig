@@ -1,24 +1,37 @@
-{#{{ dump() }}#}
-<div class="block-form space-top" id="contact">
+{% set offices = block is defined ? block.offices|default([]) : [] %}
+<section class="block-form theme-section" id="contact">
     <div class="theme-container">
-        <div class="form-grid">
-            <div class="text-container">
-                {% if block is defined and block.headline %}
-                    <div class="theme-headline boldHeadline">{{ block.headline|html_sanitize }}</div>
-                {% endif %}
-                {% if block is defined and block.overline %}
-                    <div class="theme-overline">{{ block.overline|html_sanitize }}</div>
-                {% endif %}
-                {% if block is defined and block.text %}
-                    <div class="text theme-headline">{{ block.text|html_sanitize }}</div>
-                {% endif %}
+        {% if block is defined and (block.overline or block.headline or block.text) %}
+            <div class="block-form__intro">
+                {% if block.overline %}<div class="theme-overline">{{ block.overline|striptags }}</div>{% endif %}
+                {% if block.headline %}<div class="theme-h2">{{ block.headline|html_sanitize|accent }}</div>{% endif %}
+                {% if block.text %}<div class="theme-lead">{{ block.text|html_sanitize }}</div>{% endif %}
             </div>
-            <div class="contact-form">
+        {% endif %}
+        <div class="block-form__layout">
+            <div class="block-form__card">
                 <div data-controller="form"
                      data-form-form-value="{{ form|json_encode|e('html') }}"
                      data-form-component-value="form-contact">
                 </div>
             </div>
+            {% if offices|length %}
+                <aside class="block-form__offices" aria-label="{{ 'contact.offices'|trans({}, 'theme') }}">
+                    {% for office in offices %}
+                        <div class="block-form__office">
+                            {% if office.city %}<p class="theme-overline">{{ office.city }}</p>{% endif %}
+                            {% if office.address %}<p class="block-form__address">{{ office.address }}</p>{% endif %}
+                            {% if office.phone or office.email %}
+                                <p class="block-form__contact">
+                                    {% if office.phone %}<a href="tel:{{ office.phone|replace({' ': '', '(': '', ')': ''}) }}">{{ office.phone }}</a>{% endif %}
+                                    {% if office.phone and office.email %} · {% endif %}
+                                    {% if office.email %}<a href="mailto:{{ office.email }}">{{ office.email }}</a>{% endif %}
+                                </p>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </aside>
+            {% endif %}
         </div>
     </div>
-</div>
+</section>

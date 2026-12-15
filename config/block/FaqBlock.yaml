@@ -1,0 +1,38 @@
+Block/FaqBlock:
+  label: 'FAQ'
+  groups: [ layout ]
+  block_type: true
+
+  properties:
+    headline:
+      template: headline
+    items:
+      template: items
+      type_options:
+        singular: item
+        entry_class: FaqBlockItem
+      relation:
+        target_entity: FaqBlockItem::class
+        mapped_by: faqBlock
+      form:
+        options:
+          entry_type: FaqBlockItemType::class
+
+  classes:
+    Block/FaqBlockItem:
+      properties:
+        id:
+          template: primary-key
+        faqBlock:
+          type: FaqBlock
+          nullable: true
+          relation:
+            type: ManyToOne
+            target_entity: FaqBlock::class
+            inversed_by: items
+        position:
+          template: PositionType
+        question:
+          template: text
+        answer:
+          template: wysiwyg

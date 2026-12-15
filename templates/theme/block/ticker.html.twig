@@ -1,0 +1,16 @@
+{% if block.items|length %}
+    {% set words %}
+        {% for round in 1..2 %}
+            {% for item in block.items %}
+                <span class="block-ticker__word{% if loop.index is even %} theme-serif{% endif %}">{{ item.text }}</span><span class="block-ticker__star" aria-hidden="true">✳</span>
+            {% endfor %}
+        {% endfor %}
+    {% endset %}
+    <div class="block-ticker">
+        <p class="visually-hidden">{{ block.items|map(item => item.text)|join(', ') }}</p>
+        <div class="block-ticker__track" aria-hidden="true">
+            <div class="block-ticker__group">{{ words }}</div>
+            <div class="block-ticker__group">{{ words }}</div>
+        </div>
+    </div>
+{% endif %}

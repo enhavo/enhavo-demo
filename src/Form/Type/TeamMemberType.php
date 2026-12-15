@@ -27,6 +27,10 @@ class TeamMemberType extends AbstractType
             ->add('lastName', TextType::class, [
             ])
 
+            ->add('role', TextType::class, [
+                'required' => false,
+            ])
+
             ->add('email', EmailType::class, [
             ])
 

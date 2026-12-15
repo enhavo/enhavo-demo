@@ -1,0 +1,14 @@
+Block/VideoStageBlock:
+  label: 'Video'
+  groups: [ layout ]
+  block_type: true
+
+  properties:
+    videoDesktop:
+      template: video
+    videoMobile:
+      template: video
+    poster:
+      template: picture
+    description:
+      template: text

@@ -1,0 +1,38 @@
+Block/StepsBlock:
+  label: 'Steps'
+  groups: [ layout ]
+  block_type: true
+
+  properties:
+    headline:
+      template: headline
+    items:
+      template: items
+      type_options:
+        singular: item
+        entry_class: StepsBlockItem
+      relation:
+        target_entity: StepsBlockItem::class
+        mapped_by: stepsBlock
+      form:
+        options:
+          entry_type: StepsBlockItemType::class
+
+  classes:
+    Block/StepsBlockItem:
+      properties:
+        id:
+          template: primary-key
+        stepsBlock:
+          type: StepsBlock
+          nullable: true
+          relation:
+            type: ManyToOne
+            target_entity: StepsBlock::class
+            inversed_by: items
+        position:
+          template: PositionType
+        title:
+          template: text
+        text:
+          template: text

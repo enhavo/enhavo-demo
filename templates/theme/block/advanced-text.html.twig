@@ -1,16 +1,23 @@
-<div class="block-advance-text layout-{{ block.columns }}">
+{% set variant = block.text|default('big') %}
+<section class="block-text block-text--{{ variant }} theme-section">
     <div class="theme-container">
-        <div class="grid text-{{ block.text }}">
-            <div class="theme-overline">{{ block.overline|html_sanitize }}</div>
-            <div class="theme-headline">{{ block.headline|html_sanitize }}</div>
-            <div class="text-container ">
-                <div class="copy">{{ block.copy|html_sanitize }}</div>
-            </div>
-            <div class="theme-button-container two-column-btn">
-                <div class="btn-wrapper">
-                    <a class="theme-cta theme-button"  href="{{ block.ctaLink }}" target="{{ block.ctaTarget }}">{{ block.ctaTitle }}</a>
-                </div>
+        <div class="block-text__inner">
+            {% if block.overline %}
+                <p class="block-text__overline theme-overline">{{ block.overline }}</p>
+            {% endif %}
+            <div class="block-text__body">
+                {% if block.headline %}
+                    <div class="block-text__headline theme-h2">{{ block.headline|html_sanitize|accent }}</div>
+                {% endif %}
+                {% if block.copy %}
+                    <div class="block-text__copy{% if variant != 'big' %} theme-text{% endif %}">{{ block.copy|html_sanitize }}</div>
+                {% endif %}
+                {% if block.ctaTitle|default(null) and block.ctaLink|default(null) %}
+                    <div class="block-text__cta theme-button-container">
+                        <a class="theme-button theme-button--outline" href="{{ block.ctaLink }}" target="{{ block.ctaTarget|default('_self') }}">{{ block.ctaTitle }}</a>
+                    </div>
+                {% endif %}
             </div>
         </div>
     </div>
-</div>
+</section>

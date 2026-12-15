@@ -1,0 +1,34 @@
+Block/TickerBlock:
+  label: 'Ticker'
+  groups: [ layout ]
+  block_type: true
+
+  properties:
+    items:
+      template: items
+      type_options:
+        singular: item
+        entry_class: TickerBlockItem
+      relation:
+        target_entity: TickerBlockItem::class
+        mapped_by: tickerBlock
+      form:
+        options:
+          entry_type: TickerBlockItemType::class
+
+  classes:
+    Block/TickerBlockItem:
+      properties:
+        id:
+          template: primary-key
+        tickerBlock:
+          type: TickerBlock
+          nullable: true
+          relation:
+            type: ManyToOne
+            target_entity: TickerBlock::class
+            inversed_by: items
+        position:
+          template: PositionType
+        text:
+          template: text

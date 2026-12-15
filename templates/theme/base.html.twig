@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="de" data-controller="app cookie-consent">
+<html lang="{{ app.request.locale|default('en') }}" data-controller="app cookie-consent">
 <head>
     <meta http-equiv="X-UA-Compatible" content="IE=Edge"/>
     <meta http-equiv="Content-type" content="text/html; charset=utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="utf-8" />
-    <title>{% block page_title %}Enhavo-Demo{% endblock %}</title>
+    <script>try{if(localStorage.getItem('acme-theme')==='night'){document.documentElement.setAttribute('data-theme','night')}}catch(e){}</script>
+    <title>{% block page_title %}ACME – enhavo demo{% endblock %}</title>
     <meta name="description" content="{% block meta_description %}{% endblock %}" />
     <meta property="og:url" content="{% block og_url %}{{ app.request.schemeAndHttpHost }}{{ app.request.uri }}{% endblock %}" />
     <meta property="og:title" content="{% block og_title %}{% endblock %}" />
@@ -36,7 +37,7 @@
 
 {% endblock %}
 
-<main>
+<main data-controller="reveal">
     {% block main %}{% endblock %}
 </main>
 

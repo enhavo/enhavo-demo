@@ -1,0 +1,46 @@
+header:
+    main: Hauptmenü
+    cart: Warenkorb
+    choose_site: Standort wählen
+    choose_language: Sprache wählen
+    soon: bald
+    mode_toggle: Zwischen Tag- und Nachtmodus wechseln
+    day: Tag
+    night: Nacht
+    menu: Menü
+    site: Standort
+    language: Sprache
+    mode: Modus
+footer:
+    claim: ACME — ein fiktives Studio · enhavo-Demo
+    imprint: Impressum
+    privacy: Datenschutz
+    built_with: Gebaut mit enhavo
+project_table:
+    label: Projektübersicht
+    project: Projekt
+    city: Stadt
+    type: Typ
+    area: Fläche
+    status: Status
+    status_planning: In Planung
+    status_construction: Im Bau
+    status_completed: Fertiggestellt
+contact:
+    name: Name
+    email: E-Mail
+    company: Firma (optional)
+    project_type: Projekttyp
+    project_type_placeholder: Typ auswählen
+    project_types:
+        housing: Wohnen
+        workplace: Arbeiten
+        culture: Kultur
+        retrofit: Umbau
+        other: Etwas anderes
+    message: Erzählen Sie uns von Ihrem Projekt
+    disclaimer: Ich bin einverstanden, dass ACME meine Angaben zur Beantwortung dieser Anfrage verwendet.
+    submit: Nachricht senden
+    success_title: Vielen Dank!
+    success_text: Ihre Nachricht wurde gesendet.
+    offices: Büros

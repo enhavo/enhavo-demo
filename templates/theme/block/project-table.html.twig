@@ -1,0 +1,37 @@
+<section class="block-project-table theme-section">
+    <div class="theme-container">
+        {% if block.headline %}
+            <div class="theme-section-head">
+                <div class="theme-h2">{{ block.headline|html_sanitize|accent }}</div>
+            </div>
+        {% endif %}
+        <div class="block-project-table__scroll" tabindex="0" role="region" aria-label="{{ 'project_table.label'|trans({}, 'theme') }}">
+            <table class="block-project-table__table">
+                <thead>
+                    <tr>
+                        <th scope="col">{{ 'project_table.project'|trans({}, 'theme') }}</th>
+                        <th scope="col">{{ 'project_table.city'|trans({}, 'theme') }}</th>
+                        <th scope="col">{{ 'project_table.type'|trans({}, 'theme') }}</th>
+                        <th scope="col">{{ 'project_table.area'|trans({}, 'theme') }}</th>
+                        <th scope="col">{{ 'project_table.status'|trans({}, 'theme') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in block.items %}
+                        <tr>
+                            <td>{{ item.project }}</td>
+                            <td>{{ item.city }}</td>
+                            <td>{{ item.type }}</td>
+                            <td class="block-project-table__area">{{ item.area }}</td>
+                            <td>
+                                {% if item.status %}
+                                    <span class="theme-status theme-status--{{ item.status }}">{{ ('project_table.status_' ~ item.status)|trans({}, 'theme') }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

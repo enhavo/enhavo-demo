@@ -1,0 +1,44 @@
+Block/ProjectTableBlock:
+  label: 'Project table'
+  groups: [ layout ]
+  block_type: true
+
+  properties:
+    headline:
+      template: headline
+    items:
+      template: items
+      type_options:
+        singular: item
+        entry_class: ProjectTableBlockItem
+      relation:
+        target_entity: ProjectTableBlockItem::class
+        mapped_by: projectTableBlock
+      form:
+        options:
+          entry_type: ProjectTableBlockItemType::class
+
+  classes:
+    Block/ProjectTableBlockItem:
+      properties:
+        id:
+          template: primary-key
+        projectTableBlock:
+          type: ProjectTableBlock
+          nullable: true
+          relation:
+            type: ManyToOne
+            target_entity: ProjectTableBlock::class
+            inversed_by: items
+        position:
+          template: PositionType
+        project:
+          template: text
+        city:
+          template: text
+        type:
+          template: text
+        area:
+          template: text
+        status:
+          template: choice

@@ -4,6 +4,7 @@ namespace App\Form\Type\Block;
 
 use App\Entity\Block\FormBlock;
 use Enhavo\Bundle\FormBundle\Form\Type\HeadLineType;
+use Enhavo\Bundle\FormBundle\Form\Type\ListType;
 use Enhavo\Bundle\FormBundle\Form\Type\WysiwygType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -25,6 +26,11 @@ class FormBlockType extends AbstractType
             ])
             ->add('disclaimerMessage', WysiwygType::class, [
                 'label' => 'Disclaimer',
+            ])
+            ->add('offices', ListType::class, [
+                'label' => 'Offices',
+                'sortable' => true,
+                'entry_type' => FormBlockOfficeType::class,
             ])
         ;
     }

@@ -59,6 +59,13 @@ class TeamMember
     #[Groups(['endpoint.block'])]
     private ?string $phone = null;
 
+    #[ORM\Column(
+        type: Types::STRING,
+        nullable: true,
+    )]
+    #[Groups(['endpoint.block'])]
+    private ?string $role = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -127,5 +134,15 @@ class TeamMember
     public function setPhone(?string $phone): void
     {
         $this->phone = $phone;
+    }
+
+    public function getRole(): ?string
+    {
+        return $this->role;
+    }
+
+    public function setRole(?string $role): void
+    {
+        $this->role = $role;
     }
 }

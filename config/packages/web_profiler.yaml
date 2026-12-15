@@ -6,14 +6,6 @@ when@dev:
     framework:
         profiler: { only_exceptions: false }
 
-when@template:
-    web_profiler:
-        toolbar: true
-        intercept_redirects: false
-
-    framework:
-        profiler: { only_exceptions: false }
-
 when@test:
     web_profiler:
         toolbar: false

@@ -1,0 +1,49 @@
+.block-image-tiles {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+  }
+
+  &__tile {
+    position: relative;
+    min-height: 520px;
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    background: var(--color-card);
+    color: #FFFFFF;
+    &:nth-child(even) { background: var(--color-card-2); }
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, .32);
+    }
+  }
+
+  &__image { @include imgCover; display: block; }
+
+  &__content {
+    position: absolute;
+    left: 32px;
+    right: 32px;
+    bottom: 32px;
+    z-index: 1;
+  }
+
+  &__count {
+    margin-bottom: 12px;
+    font: var(--font-weight-medium) 13px/1.4 var(--font-mono);
+    letter-spacing: .08em;
+    color: var(--color-accent);
+  }
+
+  &__title { margin-bottom: 10px; font-size: 32px; line-height: 1.1; letter-spacing: -.02em; }
+  &__text { font-size: 17px; line-height: 1.5; }
+
+  @include screenMaxWidth($breakpointPhone) {
+    &__tile { min-height: 420px; }
+    &__content { left: 24px; right: 24px; bottom: 24px; }
+    &__title { font-size: 28px; }
+  }
+}

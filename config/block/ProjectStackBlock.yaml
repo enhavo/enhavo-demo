@@ -1,0 +1,46 @@
+Block/ProjectStackBlock:
+  label: 'Project stack'
+  groups: [ layout ]
+  block_type: true
+
+  properties:
+    headline:
+      template: headline
+    linkLabel:
+      template: text
+    linkUrl:
+      template: text
+    items:
+      template: items
+      type_options:
+        singular: item
+        entry_class: ProjectStackBlockItem
+      relation:
+        target_entity: ProjectStackBlockItem::class
+        mapped_by: projectStackBlock
+      form:
+        options:
+          entry_type: ProjectStackBlockItemType::class
+
+  classes:
+    Block/ProjectStackBlockItem:
+      properties:
+        id:
+          template: primary-key
+        projectStackBlock:
+          type: ProjectStackBlock
+          nullable: true
+          relation:
+            type: ManyToOne
+            target_entity: ProjectStackBlock::class
+            inversed_by: items
+        position:
+          template: PositionType
+        picture:
+          template: picture
+        title:
+          template: text
+        meta:
+          template: text
+        link:
+          template: text

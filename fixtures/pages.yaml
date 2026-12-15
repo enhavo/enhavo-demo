@@ -1,149 +1,186 @@
 # Demo pages loaded by App\DataFixtures\ORM\PageFixture.
-# Each entry becomes a public Page with a route.
+# Each entry becomes a public Page with a route.auch
 #
 # `blocks:` seeds block content into the page's content area (stored in the DB).
 # Each block `type` must match a key in config/packages/enhavo_block.yaml AND be
-# handled in PageFixture::createBlock(). This is how you reuse a registered block
-# as fixture data — add the type here, add a builder in PageFixture if it's new.
+# handled in PageFixture::createBlock().
 #
-# Available block types: advanced_text, card, content_flex, team, quote, hero,
-# swipe_teaser, gallery_block, spacer, jobs_offer, logo_wall, nag_screen, contact.
-# (Only `hero` has a builder so far — add more in PageFixture as needed.)
+# Media paths are relative to fixtures/images/. Missing files are skipped, so the
+# fixtures load even before the ACME material has been added.
+#
+# Headlines and some short texts support *asterisks* for the serif accent font.
 - title: 'Home'
   slug: home
   url: /
   blocks:
-    - type: card
-      gradient: 'yes'
-      layouts: 'media-text'
-      media: 'card/enhavo-demo-header.jpg'
-      overline: 'Willkommen bei John Müller'
-      headline: 'Ihrem zuverlässigen Partner für glückliche Hunde!'
-      copy: 'Hallo, ich bin John, Ihr passionierter Hundebegeisterter und leidenschaftlicher Gassigeher. Obwohl ich selbst keine geeignete Wohnsituation für einen eigenen Hund habe, möchte ich meine Liebe und Sorgfalt gerne mit Ihren vierbeinigen Freunden teilen. Wenn Sie auf der Suche nach jemandem sind, der sich liebevoll um Ihren pelzigen Begleiter kümmert, sind Sie hier genau richtig!t'
-      ctaTitle: KONTAKT AUFNEHMEN
-
-    - type: spacer
-      desktop: '100'
-      tablet: '50'
-      mobile: '30'
-
-    - type: content_flex
-      layout: 'card'
-      alignment: 'center'
-      headline: 'Warum ein Gassigeher?'
+    - type: hero
+      layout: center
+      overline: 'Architecture studio — Berlin · Paris · London'
+      headline: '<h1>We design buildings *that last forever.*</h1>'
+      text: '<p>ACME is a fictional studio and the demo site of <strong>enhavo</strong>, the open-source CMS. Log in, swap every word, image and video for your own, and see how far it goes.</p>'
       items:
-        - media: 'content-flex/kartondog1.png'
-          headline: 'Zeitersparnis und Glück für Ihren Hund:'
-          copy: 'Das moderne Leben kann hektisch sein, und manchmal bleibt nicht genug Zeit, um Ihrem Hund die Aufmerksamkeit und Bewegung zu bieten, die er verdient. Durch meine Dienstleistungen als erfahrener Gassigeher können Sie sicher sein, dass Ihr Hund regelmäßige Spaziergänge und eine Extraportion Zuneigung erhält. Ein glücklicher Hund bedeutet auch ein glücklicher Besitzer!'
-        - media: 'content-flex/kartondog2.png'
-          headline: 'Flexible Betreuung nach Ihren Bedürfnissen:'
-          copy: 'Ob Sie lange Arbeitstage haben oder einfach mal eine Auszeit benötigen - ich biete flexible Betreuungszeiten an. Von kurzen Gassirunden bis hin zu halbtägiger Betreuung ist alles möglich. Sie entscheiden, was am besten zu Ihrem Zeitplan und den Bedürfnissen Ihres Hundes passt.'
-        - media: 'content-flex/kartondog3.png'
-          headline: 'Vertrauenswürdige Sorge durch erfahrene Hände:'
-          copy: 'Ihre Hunde sind Familienmitglieder, und ich behandele sie auch so. Mit meiner Erfahrung im Umgang mit verschiedenen Hunderassen und -temperamenten können Sie sich darauf verlassen, dass Ihr Liebling in sicheren Händen ist. Ich sorge nicht nur für Bewegung, sondern auch für liebevolle Aufmerksamkeit und sorgfältige Pflege.'
+        - label: 'Explore projects'
+          link: '#projects'
+          look: primary
+        - label: 'Open the backend →'
+          link: '/admin'
+          look: outline
 
-    - type: spacer
-      desktop: '100'
-      tablet: '50'
-      mobile: '30'
+    - type: video_stage
+      videoDesktop: 'acme/ACME_Hero_Desktop_16x7.mp4'
+      videoMobile: 'acme/ACME_Hero_Mobile_4x5.mp4'
+      poster: 'acme/ACME_Hero_Poster.jpg'
+      description: 'Short film: from first sketch to finished building'
 
-    - type: quote
-      alignment: 'center'
-      text: 'Seitdem John sich um unseren Labrador kümmert, hat sich das Energieniveau und die Lebensfreude unseres Hundes deutlich verbessert. Wir schätzen die Flexibilität und vor allem die Liebe, die er unserem pelzigen Familienmitglied entgegenbringt.'
-      author: 'Familie Müller'
+    - type: ticker
+      items: ['Housing', 'Workplace', 'Culture', 'Retrofit', 'Landscape']
 
-    - type: spacer
-      desktop: '100'
-      tablet: '50'
-      mobile: '30'
+    - type: advanced_text
+      text: big
+      overline: 'About the studio'
+      copy: '<p>ACME plans <a href="#projects">housing</a>, <a href="#projects">workplaces</a> and <a href="#projects">retrofits</a> across Europe. We draw by hand first, build with what is already there, and stay until the keys are handed over.</p>'
 
-    - type: form
-      text: 'Sie möchten, dass Ihr Hund von einer erfahrenen Hand und einem liebevollen Herzen betreut wird? Kontaktieren Sie mich einfach über das unten stehende Formular, und lassen Sie uns gemeinsam dafür sorgen, dass Ihr Hund die besten Spaziergänge seines Lebens hat!'
-      firstName: ''
-      disclaimerMessage: 'Hiermit erkläre ich, dass ich die AGB aufmerksam gelesen habe und dass ich. Meine Einwilligung zur Verarbeitung meiner persönlichen Daten gemäß geltender Datenschutzverordnung gebe.'
-
-    - type: spacer
-      desktop: '100'
-      tablet: '50'
-      mobile: '30'
-
-    - type: gallery_block
-      layout: 'rows'
-      amountOfColumns: '3'
-      lightBox: '1'
+    - type: project_stack
+      headline: '<h2>Selected *projects*</h2>'
+      linkLabel: 'All projects'
+      linkUrl: '#'
       items:
-        - picture: 'gallery/dog-01.jpg'
-        - picture: 'gallery/dog-02.jpg'
-        - picture: 'gallery/dog-03.jpg'
-        - picture: 'gallery/dog-04.jpg'
-        - picture: 'gallery/dog-05.jpg'
-        - picture: 'gallery/dog-06.jpg'
+        - picture: 'acme/Home_Haus_am_Kanal.png'
+          title: 'Haus am Kanal'
+          meta: 'Berlin · Housing · 2025'
+          link: '#'
+        - picture: 'acme/Home_Pariser_Loftbuero.png'
+          title: 'Atelier Belleville'
+          meta: 'Paris · Workplace · 2024'
+          link: '#'
+        - picture: 'acme/Home_Industriedenkmal_Glas-Erweiterung.png'
+          title: 'Old Print Works'
+          meta: 'London · Retrofit · 2026'
+          link: '#'
 
-    - type: spacer
-      desktop: '100'
-      tablet: '50'
-      mobile: '30'
-
-    - type: quote
-      alignment: 'center'
-      text: 'In stressigen Zeiten war John eine echte Lebensretterin für uns und unseren Vierbeiner. Seine Zuverlässigkeit und die spürbare Hingabe zu den Tieren machen ihn zu unserem ersten Ansprechpartner für Hundebetreuung.'
-
-    - type: spacer
-      desktop: '100'
-      tablet: '50'
-      mobile: '30'
-
-    - type: content_flex
-      layout: 'card'
-      alignment: 'left'
+    - type: project_table
+      headline: '<h2>On the *drawing board*</h2>'
       items:
-        - media: 'content-flex/dog1.jpg'
-          headline: 'Die Sprache der Rutenwedler: Was uns der Schwanz unseres Hundes verrät'
-          copy: 'Ein Blick auf die feine Kunst der Kommunikation zwischen Hunden und Menschen - insbesondere durch die subtile Sprache der Schwänze. In meinem neuesten Blogartikel erkunden wir, was die verschiedenen Schwanzbewegungen bedeuten können und wie wir dadurch das emotionale Wohlbefinden unserer pelzigen Begleiter besser verstehen können. Von fröhlichem Wedeln bis zur aufrechten Haltung - lassen Sie uns gemeinsam die faszinierende Welt der hündischen Ausdrucksweise erkunden!'
-          ctaTitle: 'Mehr lesen'
-          ctaLink: '/blog'
-          ctaTarget: '_self'
-        - media: 'content-flex/dog 2.png'
-          headline: 'Spiegelneuronen im Spiel: Warum wir uns in unseren Hunden wiedererkennen'
-          copy: 'In diesem Artikel werfen wir einen Blick auf die erstaunliche Verbindung zwischen Mensch und Hund, die durch Spiegelneuronen geprägt ist. Entdecken Sie, wie die Emotionen und Verhaltensweisen Ihres Hundes oft ein Spiegelbild Ihrer eigenen sein können. Von Freude und Enthusiasmus bis hin zu Empathie - tauchen Sie ein in die wunderbare Welt der spiegelnden Bindung zwischen Ihnen und Ihrem besten Freund auf vier Pfoten.'
-          ctaTitle: 'Mehr lesen'
-          ctaLink: '/blog'
-          ctaTarget: '_self'
-        - media: 'content-flex/dog3.png'
-          headline: 'Die Kunst der Gelassenheit: Was wir von Hunden über Entschleunigung lernen können'
-          copy: 'Unsere hektische Welt könnte eine Seite aus dem Buch der Hunde über Gelassenheit nehmen. In diesem Blogartikel erkunden wir, wie Hunde uns mit ihrer natürlichen Fähigkeit zur Entschleunigung inspirieren können. Von entspannten Spaziergängen bis hin zu ruhigen Augenblicken des Innehaltens - lassen Sie uns gemeinsam die Lehren der Gelassenheit von unseren treuen Gefährten lernen und in unseren eigenen Alltag integrieren.'
-          ctaTitle: 'Mehr lesen'
-          ctaLink: '/blog'
-          ctaTarget: '_self'
+        - { project: 'Schule am Park', city: 'Berlin', type: 'Education', area: '4,200 m²', status: planning }
+        - { project: 'Quai Nord Offices', city: 'Paris', type: 'Workplace', area: '7,800 m²', status: construction }
+        - { project: 'Hackney Yard Homes', city: 'London', type: 'Housing', area: '5,600 m²', status: completed }
 
-    - type: spacer
-      desktop: '100'
-      tablet: '50'
-      mobile: '30'
+    - type: steps
+      headline: '<h2>How we *work*</h2>'
+      items:
+        - { title: 'Listen', text: 'Site visits, brief and budget.' }
+        - { title: 'Sketch', text: 'Ideas on paper, then in models.' }
+        - { title: 'Plan', text: 'Permits, details, costs.' }
+        - { title: 'Build', text: 'On site every week.' }
+        - { title: 'Hand over', text: 'Keys, manuals, a year of care.' }
+
+    - type: cta
+      look: dark
+      overline: 'This is a demo'
+      text: '3 sites, 3 languages, one *enhavo* installation. Everything here is yours to edit.'
+      buttonLabel: 'Log in to the demo'
+      buttonUrl: '/admin'
+
+- title: 'Studio'
+  slug: studio
+  url: /studio
+  blocks:
+    - type: hero
+      layout: split
+      overline: 'Studio'
+      headline: '<h1>People who *draw first.*</h1>'
+      text: '<p>Architects, engineers and model builders in three cities. We start every project with a pencil and finish it on site.</p>'
+
+    - type: image_tiles
+      items:
+        - picture: 'acme/Studio_Architektin_Gebaeudefassade.png'
+          title: 'Paper *before* pixels'
+          text: 'Every idea starts as a hand sketch on the big table.'
+        - picture: 'acme/Studio_Industrierohbau.png'
+          title: 'Keep what is *there*'
+          text: 'The greenest building is often the one that already stands.'
+        - picture: 'acme/Studio_Architekturmodell.png'
+          title: 'On site, *every week*'
+          text: 'We stay until the keys are handed over, and a year after.'
+
+    - type: highlights
+      headline: '<h2>Coming *up*</h2>'
+      linkLabel: 'All events'
+      linkUrl: '#'
+      items:
+        - picture: 'acme/Studio_Architekturabend_Modellbau.png'
+          meta: 'Berlin · 23 Jan 2027 · 18:00'
+          title: 'Open Studio Night'
+          text: 'Models, drawings and drinks in our Berlin studio. Everyone is welcome.'
+          buttonLabel: 'Register'
+          buttonUrl: '/contact'
+        - picture: 'acme/Studio_Industrierohbau.png'
+          meta: 'Paris · 11 Feb 2027 · 19:00'
+          title: 'Lecture: Building with what is there'
+          text: 'Our Paris partners on retrofit, reuse and why demolition is rarely the answer.'
+          buttonLabel: 'Save a seat'
+          buttonUrl: '/contact'
+        - picture: 'acme/Shop_Bogengalerie.png'
+          meta: 'London · 4 Mar 2027'
+          title: 'Exhibition: Paper before pixels'
+          text: 'Fifty hand sketches from ten years of ACME projects, shown for four weeks.'
+          buttonLabel: 'Plan your visit'
+          buttonUrl: '/contact'
+
+    - type: icon_list
+      headline: '<h2>What we *build*</h2>'
+      items:
+        - { icon: house, title: 'Housing', text: 'Apartments, co-living and family homes.' }
+        - { icon: office, title: 'Workplace', text: 'Offices people actually want to go to.' }
+        - { icon: culture, title: 'Culture', text: 'Schools, libraries and venues.' }
+        - { icon: retrofit, title: 'Retrofit', text: 'New life for old structures.' }
+        - { icon: interior, title: 'Interiors', text: 'Rooms, furniture and light.' }
+        - { icon: landscape, title: 'Landscape', text: 'Courtyards, roofs and public squares.' }
 
     - type: team
-      overline: 'Im Team für das Wohlbefinden Ihrer Vierbeiner:'
-      headline: 'Neben mir stehen Ihnen auch meine ebenso hundebegeisterten Partner zur Verfügung, um sicherzustellen, dass Ihr pelziger Freund die bestmögliche Betreuung und Liebe erhält.'
+      headline: '<h2>The *team*</h2>'
       items:
-        - picture: 'team/person1.png'
-          firstName: 'John'
-          lastName: 'Müller'
-          phone: '+49 (0) 89 1234 5678 90'
-          email: 'hello@vonhundeundmenschen.com'
-        - picture: 'team/person2.png'
-          firstName: 'Anke'
-          lastName: 'Müller'
-          phone: '+49 (0) 89 1234 5678 90'
-          email: 'hello@vonhundeundmenschen.com'
-        - picture: 'team/person3.png'
-          firstName: 'Jack'
-          lastName: 'block'
-          phone: '+49 (0) 89 1234 5678 90'
-          email: 'hello@vonhundeundmenschen.com'
+        - { firstName: 'Lena', lastName: 'Hartmann', role: 'Partner · Berlin', picture: 'acme/Team_Architektin.png' }
+        - { firstName: 'Camille', lastName: 'Moreau', role: 'Partner · Paris', picture: 'acme/Team_Construction.png' }
+        - { firstName: 'James', lastName: 'Okafor', role: 'Partner · London', picture: 'acme/Team_Architekt.png' }
+        - { firstName: 'Jonas', lastName: 'Hoffi', role: 'Head of models', picture: 'acme/Team_Atelier.png' }
 
-    - type: spacer
-      desktop: '100'
-      tablet: '50'
-      mobile: '30'
+    - type: faq
+      headline: '<h2>Questions, *answered*</h2>'
+      items:
+        - question: 'Is ACME a real studio?'
+          answer: '<p>No. ACME is the demo site of enhavo. Every project, person and text here is made up, so you can replace it with your own.</p>'
+        - question: 'Can I upload my own images and videos?'
+          answer: '<p>Yes. Log in to the demo, open the media library and drop in your files. They appear on the site right away.</p>'
+        - question: 'Which languages does the site support?'
+          answer: '<p>English and German. Translations can be created with one click and then edited by hand.</p>'
+        - question: 'How does a project with ACME start?'
+          answer: '<p>With a site visit and a conversation about budget, time and what the building should do.</p>'
+        - question: 'Is the demo reset?'
+          answer: '<p>Yes. All changes are reset regularly, so every visitor starts with a clean demo.</p>'
 
+    - type: cta
+      look: accent
+      text: 'Planning something? *Let''s talk.*'
+      buttonLabel: 'Get in touch'
+      buttonUrl: '/contact'
 
+- title: 'Contact'
+  slug: contact
+  url: /contact
+  blocks:
+    - type: hero
+      layout: left
+      overline: 'Contact'
+      headline: '<h1>Let''s talk about *your building.*</h1>'
+      text: '<p>Tell us about the site, the budget and the timeline. A partner from the nearest office will get back to you, usually with a first sketch of questions.</p>'
+
+    - type: form
+      disclaimerMessage: 'I agree that ACME may use my details to answer this request. <a href="#">Privacy policy</a>'
+      offices:
+        - { city: 'Berlin', address: 'Kanalstraße 12, 10997 Berlin', phone: '+49 30 1234 5678', email: 'berlin@acme.example' }
+        - { city: 'Paris', address: '18 Rue de Belleville, 75020 Paris', phone: '+33 1 23 45 67 89', email: 'paris@acme.example' }
+        - { city: 'London', address: '7 Print Works Yard, E8 3RL London', phone: '+44 20 1234 5678', email: 'london@acme.example' }
+
+    - type: wide_picture
+      picture: 'acme/Kontakt_Schaufenster.png'

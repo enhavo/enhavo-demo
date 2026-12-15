@@ -1,0 +1,19 @@
+.block-video-stage {
+  &__frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    background: var(--color-card);
+  }
+
+  &__video {
+    @include imgCover;
+    display: block;
+  }
+
+  @include screenMaxWidth($breakpointPhone) {
+    &__frame { aspect-ratio: 4 / 5; }
+  }
+}

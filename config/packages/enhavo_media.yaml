@@ -12,13 +12,13 @@ enhavo_media:
                 media_library_upload:
                     type: media_library_open_select
     formats:
-        block_picture_text:
+        image_large:
             type: image
-            width: 620
-            height: 465
-        block_cards:
+            maxWidth: 1600
+            format: webp
+        image_medium:
             type: image
-            width: 30
-            height: 30
+            maxWidth: 900
+            format: webp
 
 
