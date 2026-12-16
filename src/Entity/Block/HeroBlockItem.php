@@ -4,6 +4,7 @@ namespace App\Entity\Block;
 
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Enhavo\Bundle\TranslationBundle\Attribute\Translate;
 use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity()]
@@ -40,6 +41,7 @@ class HeroBlockItem
         nullable: true,
     )]
     #[Groups(['endpoint.block'])]
+    #[Translate('text', ['allow_fallback' => true])]
     private ?string $label = null;
 
     #[ORM\Column(
@@ -61,6 +63,7 @@ class HeroBlockItem
         nullable: true,
     )]
     #[Groups(['endpoint.block'])]
+    #[Translate('text', ['allow_fallback' => true, 'allow_auto_translate' => false])]
     private ?string $link = null;
 
     #[ORM\Column(

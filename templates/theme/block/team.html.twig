@@ -14,7 +14,7 @@
                 {% if member %}
                     <li class="block-team__member">
                         {% if member.picture %}
-                            <img class="block-team__image" src="{{ media_url(member.picture, 'image_medium') }}" alt="{{ media_parameter(member.picture, 'alt')|default(member.firstName ~ ' ' ~ member.lastName) }}" loading="lazy">
+                            <img class="block-team__image" src="{{ media_url(member.picture, 'image_medium') }}" alt="{{ picture_parameter(member.picture, 'alt')|default(member.firstName ~ ' ' ~ member.lastName) }}"{% if picture_parameter(member.picture, 'title') %} title="{{ picture_parameter(member.picture, 'title') }}"{% endif %} loading="lazy">
                         {% else %}
                             <span class="block-team__image" aria-hidden="true"></span>
                         {% endif %}

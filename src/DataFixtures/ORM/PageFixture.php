@@ -40,6 +40,7 @@ use Enhavo\Bundle\MediaBundle\Model\FileInterface;
 use Enhavo\Bundle\PageBundle\Factory\PageFactory;
 use Enhavo\Bundle\ResourceBundle\Factory\Factory;
 use Enhavo\Bundle\RoutingBundle\Factory\RouteFactory;
+use Enhavo\Bundle\TranslationBundle\Translation\TranslationManager;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Yaml\Yaml;
 
@@ -62,6 +63,7 @@ class PageFixture extends Fixture
         // named autowiring alias -> enhavo_block.node.factory
         private readonly Factory $enhavoBlockNodeFactory,
         private readonly RouteFactory $routeFactory,
+        private readonly TranslationManager $translationManager,
         #[Autowire(service: 'enhavo_media.file.factory')]
         private readonly FileFactory $fileFactory,
         #[Autowire('%kernel.project_dir%')]
@@ -92,6 +94,15 @@ class PageFixture extends Fixture
 
             $manager->persist($page);
             $manager->persist($route);
+
+            foreach ($data['translations'] ?? [] as $locale => $translation) {
+                $translationRoute = $this->routeFactory->createNew();
+                $translationRoute->setStaticPrefix($translation['url']);
+                $manager->persist($translationRoute);
+
+                $this->translationManager->setTranslation($page, 'title', $locale, $translation['title']);
+                $this->translationManager->setTranslation($page, 'route', $locale, $translationRoute);
+            }
         }
 
         $manager->flush();
@@ -127,7 +138,7 @@ class PageFixture extends Fixture
      */
     private function createBlock(array $data): BlockInterface
     {
-        return match ($data['type']) {
+        $block = match ($data['type']) {
             'hero' => $this->createHeroBlock($data),
             'video_stage' => $this->createVideoStageBlock($data),
             'ticker' => $this->createTickerBlock($data),
@@ -146,6 +157,10 @@ class PageFixture extends Fixture
             'spacer' => $this->createSpacerBlock($data),
             default => throw new \InvalidArgumentException(sprintf('Unsupported block type "%s" in fixtures/pages.yaml', $data['type'])),
         };
+
+        $this->translate($block, $data);
+
+        return $block;
     }
 
     /**
@@ -167,6 +182,7 @@ class PageFixture extends Fixture
             $item->setLink($itemData['link'] ?? null);
             $item->setLook($itemData['look'] ?? 'primary');
             $item->setTarget($itemData['target'] ?? '_self');
+            $this->translate($item, $itemData);
             $block->addItem($item);
         }
 
@@ -181,7 +197,7 @@ class PageFixture extends Fixture
         $block = new VideoStageBlock();
         $block->setVideoDesktop($this->createFile($data['videoDesktop'] ?? null));
         $block->setVideoMobile($this->createFile($data['videoMobile'] ?? null));
-        $block->setPoster($this->createFile($data['poster'] ?? null));
+        $block->setPoster($this->createFile($data['poster'] ?? null, $data['posterParameters'] ?? []));
         $block->setDescription($data['description'] ?? null);
 
         return $block;
@@ -194,10 +210,11 @@ class PageFixture extends Fixture
     {
         $block = new TickerBlock();
 
-        foreach ($data['items'] ?? [] as $position => $text) {
+        foreach ($data['items'] ?? [] as $position => $itemData) {
             $item = new TickerBlockItem();
             $item->setPosition($position);
-            $item->setText($text);
+            $item->setText($itemData['text'] ?? null);
+            $this->translate($item, $itemData);
             $block->addItem($item);
         }
 
@@ -232,10 +249,11 @@ class PageFixture extends Fixture
         foreach ($data['items'] ?? [] as $position => $itemData) {
             $item = new ProjectStackBlockItem();
             $item->setPosition($position);
-            $item->setPicture($this->createFile($itemData['picture'] ?? null));
+            $item->setPicture($this->createFile($itemData['picture'] ?? null, $itemData['pictureParameters'] ?? []));
             $item->setTitle($itemData['title'] ?? null);
             $item->setMeta($itemData['meta'] ?? null);
             $item->setLink($itemData['link'] ?? null);
+            $this->translate($item, $itemData);
             $block->addItem($item);
         }
 
@@ -258,6 +276,7 @@ class PageFixture extends Fixture
             $item->setType($itemData['type'] ?? null);
             $item->setArea($itemData['area'] ?? null);
             $item->setStatus($itemData['status'] ?? null);
+            $this->translate($item, $itemData);
             $block->addItem($item);
         }
 
@@ -277,6 +296,7 @@ class PageFixture extends Fixture
             $item->setPosition($position);
             $item->setTitle($itemData['title'] ?? null);
             $item->setText($itemData['text'] ?? null);
+            $this->translate($item, $itemData);
             $block->addItem($item);
         }
 
@@ -294,6 +314,7 @@ class PageFixture extends Fixture
         $block->setText($data['text'] ?? null);
         $block->setButtonLabel($data['buttonLabel'] ?? null);
         $block->setButtonUrl($data['buttonUrl'] ?? null);
+        $block->setButtonTarget($data['buttonTarget'] ?? '_self');
 
         return $block;
     }
@@ -308,9 +329,10 @@ class PageFixture extends Fixture
         foreach ($data['items'] ?? [] as $position => $itemData) {
             $item = new ImageTilesBlockItem();
             $item->setPosition($position);
-            $item->setPicture($this->createFile($itemData['picture'] ?? null));
+            $item->setPicture($this->createFile($itemData['picture'] ?? null, $itemData['pictureParameters'] ?? []));
             $item->setTitle($itemData['title'] ?? null);
             $item->setText($itemData['text'] ?? null);
+            $this->translate($item, $itemData);
             $block->addItem($item);
         }
 
@@ -330,12 +352,13 @@ class PageFixture extends Fixture
         foreach ($data['items'] ?? [] as $position => $itemData) {
             $item = new HighlightsBlockItem();
             $item->setPosition($position);
-            $item->setPicture($this->createFile($itemData['picture'] ?? null));
+            $item->setPicture($this->createFile($itemData['picture'] ?? null, $itemData['pictureParameters'] ?? []));
             $item->setMeta($itemData['meta'] ?? null);
             $item->setTitle($itemData['title'] ?? null);
             $item->setText($itemData['text'] ?? null);
             $item->setButtonLabel($itemData['buttonLabel'] ?? null);
             $item->setButtonUrl($itemData['buttonUrl'] ?? null);
+            $this->translate($item, $itemData);
             $block->addItem($item);
         }
 
@@ -356,6 +379,7 @@ class PageFixture extends Fixture
             $item->setIcon($itemData['icon'] ?? null);
             $item->setTitle($itemData['title'] ?? null);
             $item->setText($itemData['text'] ?? null);
+            $this->translate($item, $itemData);
             $block->addItem($item);
         }
 
@@ -380,7 +404,8 @@ class PageFixture extends Fixture
             $member->setRole($itemData['role'] ?? null);
             $member->setEmail($itemData['email'] ?? null);
             $member->setPhone($itemData['phone'] ?? null);
-            $member->setPicture($this->createFile($itemData['picture'] ?? null));
+            $member->setPicture($this->createFile($itemData['picture'] ?? null, $itemData['pictureParameters'] ?? []));
+            $this->translate($member, $itemData);
             $this->manager->persist($member);
 
             $item = new TeamBlockItem();
@@ -406,6 +431,7 @@ class PageFixture extends Fixture
             $item->setPosition($position);
             $item->setQuestion($itemData['question'] ?? null);
             $item->setAnswer($itemData['answer'] ?? null);
+            $this->translate($item, $itemData);
             $block->addItem($item);
         }
 
@@ -418,7 +444,7 @@ class PageFixture extends Fixture
     private function createWidePictureBlock(array $data): WidePictureBlock
     {
         $block = new WidePictureBlock();
-        $block->setPicture($this->createFile($data['picture'] ?? null));
+        $block->setPicture($this->createFile($data['picture'] ?? null, $data['pictureParameters'] ?? []));
 
         return $block;
     }
@@ -441,6 +467,7 @@ class PageFixture extends Fixture
             $office->setAddress($officeData['address'] ?? null);
             $office->setPhone($officeData['phone'] ?? null);
             $office->setEmail($officeData['email'] ?? null);
+            $this->translate($office, $officeData);
             $block->addOffice($office);
         }
 
@@ -461,9 +488,21 @@ class PageFixture extends Fixture
     }
 
     /**
+     * @param array<string, mixed> $data
+     */
+    private function translate(object $entity, array $data): void
+    {
+        foreach ($data['translations'] ?? [] as $locale => $values) {
+            foreach ($values as $property => $value) {
+                $this->translationManager->setTranslation($entity, $property, $locale, $value);
+            }
+        }
+    }
+
+    /**
      * Create a media File entity from a file under fixtures/images/, or null if it does not exist yet.
      */
-    private function createFile(?string $relativePath): ?FileInterface
+    private function createFile(?string $relativePath, array $parameters = []): ?FileInterface
     {
         if (null === $relativePath) {
             return null;
@@ -475,6 +514,7 @@ class PageFixture extends Fixture
         }
 
         $file = $this->fileFactory->createFromPath($path);
+        $file->setParameters($parameters);
         $this->manager->persist($file);
 
         return $file;

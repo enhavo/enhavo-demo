@@ -11,11 +11,12 @@ header:
     site: Standort
     language: Sprache
     mode: Modus
+    skip: Zum Inhalt springen
+motion:
+    pause: Animation pausieren
+    play: Animation abspielen
 footer:
-    claim: ACME — ein fiktives Studio · enhavo-Demo
-    imprint: Impressum
-    privacy: Datenschutz
-    built_with: Gebaut mit enhavo
+    claim: ACME — ein erfundenes Architekturbüro · enhavo-Demo
 project_table:
     label: Projektübersicht
     project: Projekt
@@ -34,13 +35,15 @@ contact:
     project_type_placeholder: Typ auswählen
     project_types:
         housing: Wohnen
-        workplace: Arbeiten
+        workplace: Büro
         culture: Kultur
         retrofit: Umbau
         other: Etwas anderes
     message: Erzählen Sie uns von Ihrem Projekt
-    disclaimer: Ich bin einverstanden, dass ACME meine Angaben zur Beantwortung dieser Anfrage verwendet.
+    disclaimer: Ich bin einverstanden, dass ACME meine Angaben verwendet, um meine Anfrage zu beantworten.
     submit: Nachricht senden
+    success_overline: Nachricht gesendet
     success_title: Vielen Dank!
+    success_back: Zurück zur Startseite
     success_text: Ihre Nachricht wurde gesendet.
     offices: Büros

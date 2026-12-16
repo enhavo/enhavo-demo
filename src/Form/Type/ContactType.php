@@ -25,16 +25,16 @@ class ContactType extends AbstractType
         $builder
             ->add('name', TextType::class, [
                 'label' => 'contact.name',
-                'attr' => ['placeholder' => ' '],
+                'attr' => ['placeholder' => ' ', 'autocomplete' => 'name'],
             ])
             ->add('email', EmailType::class, [
                 'label' => 'contact.email',
-                'attr' => ['placeholder' => ' '],
+                'attr' => ['placeholder' => ' ', 'autocomplete' => 'email'],
             ])
             ->add('company', TextType::class, [
                 'label' => 'contact.company',
                 'required' => false,
-                'attr' => ['placeholder' => ' '],
+                'attr' => ['placeholder' => ' ', 'autocomplete' => 'organization'],
             ])
             ->add('projectType', ChoiceType::class, [
                 'label' => 'contact.project_type',

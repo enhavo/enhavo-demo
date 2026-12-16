@@ -39,7 +39,6 @@
     white-space: nowrap;
     cursor: pointer;
     transition: color .25s;
-    &:focus-visible { box-shadow: none; }
   }
 
   &__item.is-hover > &__link { color: var(--color-bg); }
@@ -70,7 +69,8 @@
     text-decoration: none;
     white-space: nowrap;
     transition: background-color .15s, color .15s;
-    &:hover, &:focus-visible { background: var(--color-accent-hover); color: var(--color-on-accent); box-shadow: none; }
+    &:hover, &:focus-visible { background: var(--color-accent-hover); color: var(--color-on-accent); }
+    &:focus-visible { outline-offset: -3px; outline-color: var(--color-on-accent); }
   }
 
   &__dropdown &__dropdown {

@@ -34,4 +34,5 @@ return [
     Symfony\UX\TwigComponent\TwigComponentBundle::class => ['all' => true],
     Enhavo\Bundle\RevisionBundle\EnhavoRevisionBundle::class => ['all' => true],
     Doctrine\Bundle\FixturesBundle\DoctrineFixturesBundle::class => ['all' => true],
+    Enhavo\Bundle\TranslationBundle\EnhavoTranslationBundle::class => ['all' => true],
 ];

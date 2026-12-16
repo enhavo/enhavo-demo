@@ -5,6 +5,7 @@ namespace App\Entity\Block;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Enhavo\Bundle\ResourceBundle\Attribute\Duplicate;
+use Enhavo\Bundle\TranslationBundle\Attribute\Translate;
 use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity]
@@ -40,6 +41,7 @@ class ProjectTableBlockItem
     )]
     #[Groups(['endpoint.block'])]
     #[Duplicate('property', ['groups' => ['duplicate', 'revision', 'restore']])]
+    #[Translate('text', ['allow_fallback' => true])]
     private ?string $project = null;
 
     #[ORM\Column(
@@ -47,6 +49,7 @@ class ProjectTableBlockItem
     )]
     #[Groups(['endpoint.block'])]
     #[Duplicate('property', ['groups' => ['duplicate', 'revision', 'restore']])]
+    #[Translate('text', ['allow_fallback' => true])]
     private ?string $city = null;
 
     #[ORM\Column(
@@ -54,6 +57,7 @@ class ProjectTableBlockItem
     )]
     #[Groups(['endpoint.block'])]
     #[Duplicate('property', ['groups' => ['duplicate', 'revision', 'restore']])]
+    #[Translate('text', ['allow_fallback' => true])]
     private ?string $type = null;
 
     #[ORM\Column(
@@ -61,6 +65,7 @@ class ProjectTableBlockItem
     )]
     #[Groups(['endpoint.block'])]
     #[Duplicate('property', ['groups' => ['duplicate', 'revision', 'restore']])]
+    #[Translate('text', ['allow_fallback' => true])]
     private ?string $area = null;
 
     #[ORM\Column(

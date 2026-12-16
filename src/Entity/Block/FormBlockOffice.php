@@ -5,6 +5,7 @@ namespace App\Entity\Block;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Enhavo\Bundle\ResourceBundle\Attribute\Duplicate;
+use Enhavo\Bundle\TranslationBundle\Attribute\Translate;
 use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity]
@@ -40,6 +41,7 @@ class FormBlockOffice
     )]
     #[Groups(['endpoint.block'])]
     #[Duplicate('property', ['groups' => ['duplicate', 'revision', 'restore']])]
+    #[Translate('text', ['allow_fallback' => true])]
     private ?string $city = null;
 
     #[ORM\Column(

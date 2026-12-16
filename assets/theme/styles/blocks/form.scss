@@ -139,9 +139,10 @@
     &::-webkit-scrollbar { width: 18px; }
     &::-webkit-scrollbar-track { margin: 12px 0; background: transparent; }
     &::-webkit-scrollbar-thumb {
-      border: 6px solid transparent;
+      border: 5px solid var(--color-bg);
       border-radius: var(--radius-pill);
-      background: var(--color-accent) content-box;
+      background: var(--color-accent);
+      box-shadow: inset 0 0 0 1px var(--color-accent-text);
     }
     @supports not selector(::-webkit-scrollbar) {
       scrollbar-color: var(--color-accent) transparent;
@@ -200,7 +201,7 @@
 
   &__actions .form-error-list { padding-left: 42px; }
 
-  &__submit { margin-top: 20px; border: 0; }
+  &__submit { margin-top: 20px; }
   &__submit:disabled { opacity: .6; cursor: progress; }
 
   &__success {
@@ -276,8 +277,9 @@
     text-align: left;
     cursor: pointer;
     transition: background-color .15s, color .15s;
-    &:hover, &:focus-visible { background: var(--color-accent-hover); color: var(--color-on-accent); box-shadow: none; }
+    &.is-active { background: var(--color-accent-hover); color: var(--color-on-accent); }
     &.is-selected { background: var(--color-accent); color: var(--color-on-accent); }
+    &.is-active { box-shadow: inset 0 0 0 2px var(--color-on-accent); }
   }
 
   @include reducedMotion {

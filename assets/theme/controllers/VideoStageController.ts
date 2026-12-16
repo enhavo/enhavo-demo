@@ -1,17 +1,34 @@
 import { Controller } from "@hotwired/stimulus";
+import { setPauseButton } from "../util/pauseButton";
 
-export default class extends Controller<HTMLVideoElement> {
+export default class extends Controller<HTMLElement> {
+    static targets = ['video', 'pause'];
+
+    declare readonly videoTarget: HTMLVideoElement;
+    declare readonly pauseTarget: HTMLButtonElement;
+
     connect() {
-        const video = this.element;
-        video.muted = true;
+        this.videoTarget.muted = true;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            video.removeAttribute('autoplay');
-            video.pause();
+            this.videoTarget.removeAttribute('autoplay');
+            this.videoTarget.pause();
+            setPauseButton(this.pauseTarget, true);
             return;
         }
-        const playing = video.play();
-        if (playing && playing.catch) {
-            playing.catch(() => {});
+        this.play();
+    }
+
+    togglePause() {
+        if (this.videoTarget.paused) {
+            this.play();
+            return;
         }
+        this.videoTarget.pause();
+        setPauseButton(this.pauseTarget, true);
+    }
+
+    private play() {
+        setPauseButton(this.pauseTarget, false);
+        this.videoTarget.play().catch(() => setPauseButton(this.pauseTarget, this.videoTarget.paused));
     }
 }

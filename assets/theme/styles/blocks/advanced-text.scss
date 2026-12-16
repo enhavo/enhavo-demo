@@ -10,7 +10,7 @@
   &__headline { margin-bottom: 24px; }
   &__cta { margin-top: 32px; }
 
-  &__copy a {
+  &:not(&--simple) &__copy a {
     display: inline-block;
     padding: 0 .4em;
     border: 1.5px solid currentColor;
@@ -34,6 +34,15 @@
     p:not(:last-child) { margin-bottom: .6em; }
     em, i { @include serifAccent; }
     strong, b { font-weight: var(--font-weight-medium); }
+  }
+
+  &--simple &__copy {
+    max-width: 760px;
+    h2, h3 { margin-bottom: .5em; font-weight: var(--font-weight-medium); line-height: 1.25; letter-spacing: -.01em; }
+    h2 { font-size: 24px; }
+    h3 { font-size: 19px; }
+    * + h2 { margin-top: 48px; }
+    * + h3 { margin-top: 32px; }
   }
 
   &--headline-breaker &__copy { @include typoLead; }

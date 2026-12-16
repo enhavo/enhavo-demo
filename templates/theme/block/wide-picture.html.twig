@@ -1,7 +1,7 @@
 {% if block.picture %}
     <div class="block-wide-picture theme-section">
         <div class="theme-container">
-            <img class="block-wide-picture__image" src="{{ media_url(block.picture, 'image_large') }}" srcset="{{ media_url(block.picture, 'image_medium') }} 900w, {{ media_url(block.picture, 'image_large') }} 1600w" sizes="(max-width: 1240px) 100vw, 1200px" alt="{{ media_parameter(block.picture, 'alt') }}" loading="lazy">
+            <img class="block-wide-picture__image" src="{{ media_url(block.picture, 'image_large') }}" srcset="{{ media_url(block.picture, 'image_medium') }} 900w, {{ media_url(block.picture, 'image_large') }} 1600w" sizes="(max-width: 1240px) 100vw, 1200px" alt="{{ picture_parameter(block.picture, 'alt') }}"{% if picture_parameter(block.picture, 'title') %} title="{{ picture_parameter(block.picture, 'title') }}"{% endif %} loading="lazy">
         </div>
     </div>
 {% endif %}

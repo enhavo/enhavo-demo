@@ -17,16 +17,14 @@
             </div>
             <div class="contact-form__field contact-form__field--wide" :class="{ 'has-error': hasError('projectType') }">
                 <span :id="selectId" class="contact-form__label">{{ typeField.label }}</span>
-                <div ref="selectRef" class="contact-select" :class="{ 'is-open': selectOpen, 'is-selected': !!typeField.value }" @keydown.esc="closeSelect">
-                    <button type="button" class="contact-select__trigger" aria-haspopup="listbox" :aria-expanded="selectOpen ? 'true' : 'false'" :aria-labelledby="selectId" @click="selectOpen = !selectOpen">
+                <div ref="selectRef" class="contact-select" :class="{ 'is-open': selectOpen, 'is-selected': !!typeField.value }">
+                    <button type="button" role="combobox" class="contact-select__trigger" aria-haspopup="listbox" :aria-controls="selectId + '-list'" :aria-expanded="selectOpen ? 'true' : 'false'" :aria-labelledby="selectId" :aria-activedescendant="selectOpen && activeIndex >= 0 ? optionId(activeIndex) : undefined" @click="toggleSelect" @keydown="onSelectKeydown" @blur="closeSelect">
                         <span class="contact-select__value">{{ typeLabel }}</span>
                         <svg class="contact-select__caret" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
                     </button>
-                    <ul class="contact-select__list" role="listbox" :aria-labelledby="selectId" v-show="selectOpen">
-                        <li v-for="choice in typeField.choices" :key="choice.value" role="option" :aria-selected="choice.value === typeField.value ? 'true' : 'false'">
-                            <button type="button" class="contact-select__item" :class="{ 'is-selected': choice.value === typeField.value }" @click="selectType(choice)">
-                                {{ choice.label }}<span aria-hidden="true">{{ choice.value === typeField.value ? '✓' : '' }}</span>
-                            </button>
+                    <ul :id="selectId + '-list'" class="contact-select__list" role="listbox" :aria-labelledby="selectId" v-show="selectOpen" @mousedown.prevent>
+                        <li v-for="(choice, index) in typeField.choices" :id="optionId(index)" :key="choice.value" role="option" class="contact-select__item" :class="{ 'is-selected': choice.value === typeField.value, 'is-active': index === activeIndex }" :aria-selected="choice.value === typeField.value ? 'true' : 'false'" @click="selectType(choice)" @mousemove="activeIndex = index">
+                            {{ choice.label }}<span aria-hidden="true">{{ choice.value === typeField.value ? '✓' : '' }}</span>
                         </li>
                     </ul>
                     <input type="hidden" :name="typeField.fullName" :value="typeField.value">
@@ -45,14 +43,14 @@
             <form-errors :form="form.get('disclaimer')"></form-errors>
             <form-widget v-if="form.has('_token')" :form="form.get('_token')"></form-widget>
             <button class="theme-button theme-button--primary contact-form__submit" type="submit" :disabled="loading">
-                {{ attr('data-submit-label') }} →
+                {{ attr('data-submit-label') }}<span class="theme-button__arrow" aria-hidden="true"></span>
             </button>
         </div>
     </form-form>
 </template>
 
 <script setup lang="ts">
-import {ref, computed, onMounted, onUnmounted} from "vue";
+import {ref, computed, nextTick, onMounted, onUnmounted} from "vue";
 import {ChoiceForm} from "@enhavo/vue-form/model/ChoiceForm";
 import {FormUtil} from "@enhavo/vue-form/form/FormUtil";
 
@@ -67,6 +65,7 @@ const successMessage = ref('')
 const selectId = 'contact-project-type'
 const typeField = props.form.get('projectType') as ChoiceForm
 const selectOpen = ref(false)
+const activeIndex = ref(-1)
 const selectRef = ref<HTMLElement | null>(null)
 
 const typeLabel = computed(() => {
@@ -87,9 +86,64 @@ function selectType(choice: any): void
     selectOpen.value = false
 }
 
+function optionId(index: number): string
+{
+    return selectId + '-option-' + index
+}
+
+function openSelect(): void
+{
+    const selected = typeField.choices.findIndex((c: any) => c.value === typeField.value)
+    activeIndex.value = Math.max(0, selected)
+    selectOpen.value = true
+}
+
 function closeSelect(): void
 {
     selectOpen.value = false
+}
+
+function toggleSelect(): void
+{
+    selectOpen.value ? closeSelect() : openSelect()
+}
+
+function onSelectKeydown(event: KeyboardEvent): void
+{
+    const last = typeField.choices.length - 1
+
+    if (!selectOpen.value) {
+        if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(event.key)) {
+            event.preventDefault()
+            openSelect()
+        }
+        return
+    }
+
+    const targets: Record<string, number> = {
+        ArrowDown: Math.min(last, activeIndex.value + 1),
+        ArrowUp: Math.max(0, activeIndex.value - 1),
+        Home: 0,
+        End: last,
+    }
+
+    if (event.key in targets) {
+        event.preventDefault()
+        activeIndex.value = targets[event.key]
+    } else if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault()
+        selectType(typeField.choices[activeIndex.value])
+    } else if (event.key === 'Escape') {
+        event.preventDefault()
+        closeSelect()
+    } else if (event.key.length === 1) {
+        const match = typeField.choices.findIndex((c: any) => c.label.toLowerCase().startsWith(event.key.toLowerCase()))
+        if (match >= 0) {
+            activeIndex.value = match
+        }
+    }
+
+    nextTick(() => document.getElementById(optionId(activeIndex.value))?.scrollIntoView({ block: 'nearest' }))
 }
 
 function onDocumentClick(event: MouseEvent): void
@@ -99,7 +153,12 @@ function onDocumentClick(event: MouseEvent): void
     }
 }
 
-onMounted(() => document.addEventListener('click', onDocumentClick))
+onMounted(() => {
+    document.addEventListener('click', onDocumentClick)
+    for (const name of ['name', 'email', 'message', 'disclaimer']) {
+        document.getElementById(props.form.get(name).id)?.setAttribute('aria-required', 'true')
+    }
+})
 onUnmounted(() => document.removeEventListener('click', onDocumentClick))
 
 function isRequired(name: string): boolean
@@ -130,6 +189,34 @@ function applyErrors(formData: any): void
     }
 }
 
+async function linkErrors(): Promise<void>
+{
+    await nextTick()
+    let firstInvalid: HTMLElement | null = null
+
+    for (const name of ['name', 'email', 'company', 'message', 'disclaimer']) {
+        const input = document.getElementById(props.form.get(name).id)
+        if (!input) {
+            continue
+        }
+
+        const scope = input.closest('.contact-form__field') ?? input.closest('form')?.querySelector('.contact-form__actions')
+        const list = scope?.querySelector('.form-error-list')
+
+        if (hasError(name) && list) {
+            list.id = input.id + '_error'
+            input.setAttribute('aria-invalid', 'true')
+            input.setAttribute('aria-describedby', list.id)
+            firstInvalid = firstInvalid ?? input
+        } else {
+            input.removeAttribute('aria-invalid')
+            input.removeAttribute('aria-describedby')
+        }
+    }
+
+    firstInvalid?.focus()
+}
+
 async function onSubmit(event: Event): Promise<void>
 {
     event.preventDefault()
@@ -151,6 +238,7 @@ async function onSubmit(event: Event): Promise<void>
 
         if (data?.form) {
             applyErrors(data.form)
+            await linkErrors()
         }
     } finally {
         loading.value = false

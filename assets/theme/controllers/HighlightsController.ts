@@ -1,17 +1,20 @@
 import { Controller } from "@hotwired/stimulus";
+import { setPauseButton } from "../util/pauseButton";
 
 export default class extends Controller {
-    static targets = ['image', 'card', 'button'];
+    static targets = ['image', 'card', 'button', 'pause'];
     static values = { interval: { type: Number, default: 6000 } };
 
     declare readonly imageTargets: HTMLElement[];
     declare readonly cardTargets: HTMLElement[];
     declare readonly buttonTargets: HTMLButtonElement[];
+    declare readonly pauseTarget: HTMLButtonElement;
     declare readonly intervalValue: number;
 
     private index: number = 0;
     private timer: number | null = null;
     private reducedMotion: boolean = false;
+    private paused: boolean = false;
 
     connect() {
         this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -28,6 +31,21 @@ export default class extends Controller {
         if (index >= 0) {
             this.show(index);
         }
+    }
+
+    togglePause() {
+        this.paused = !this.paused;
+        this.element.classList.toggle('is-paused', this.paused);
+        setPauseButton(this.pauseTarget, this.paused);
+        this.show(this.index);
+    }
+
+    private next() {
+        if (this.cardTargets[this.index]?.contains(document.activeElement)) {
+            this.start();
+            return;
+        }
+        this.show((this.index + 1) % this.buttonTargets.length);
     }
 
     private show(index: number) {
@@ -48,10 +66,10 @@ export default class extends Controller {
 
     private start() {
         this.stop();
-        if (this.reducedMotion || this.buttonTargets.length < 2) {
+        if (this.paused || this.reducedMotion || this.buttonTargets.length < 2) {
             return;
         }
-        this.timer = window.setTimeout(() => this.show((this.index + 1) % this.buttonTargets.length), this.intervalValue);
+        this.timer = window.setTimeout(() => this.next(), this.intervalValue);
     }
 
     private stop() {

@@ -39,32 +39,69 @@
 }
 .theme-error{color: var(--color-error); font: 13px/1.4 var(--font-mono);}
 
+@property --button-rise{
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 302%;
+}
+
 .theme-button{
+  --button-base: transparent;
+  --button-fill: var(--color-accent);
+  --button-fill-ink: var(--color-on-accent);
+  --button-fill-line: var(--button-fill);
+  --button-rise: 302%;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   padding: 16px 24px;
   border-radius: var(--radius-pill);
   border: 1px solid transparent;
+  background: radial-gradient(ellipse 75% 200% at 50% var(--button-rise), var(--button-fill) 99%, var(--button-base) 100%) border-box;
   font: var(--font-weight-medium) 16px/1.2 var(--font-sans);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color .2s, color .2s, border-color .2s, opacity .2s;
+  transition: --button-rise .5s var(--ease-pill), color .12s .18s, border-color .2s .2s, opacity .2s;
 
-  &--primary{background: var(--color-ink); color: var(--color-bg);
-    &:hover{opacity: .85;}
+  &__arrow{
+    display: inline-block;
+    overflow: hidden;
+    &::before{content: '→'; display: inline-block;}
   }
-  &--outline{border-color: var(--color-ink); color: var(--color-ink);
-    &:hover{background: var(--color-ink); color: var(--color-bg);}
+
+  &--primary{--button-base: var(--color-ink); color: var(--color-bg);}
+  &--outline{border-color: var(--color-ink); color: var(--color-ink);}
+  &--accent{
+    --button-base: var(--color-accent);
+    --button-fill: #FFFFFF;
+    --button-fill-ink: #111111;
+    --button-fill-line: #111111;
+    color: var(--color-on-accent);
   }
-  &--accent{background: var(--color-accent); color: var(--color-on-accent);
-    &:hover{background: var(--color-accent-hover);}
+  [data-theme="night"] &--accent{--button-fill-line: #FFFFFF;}
+  &--dark{
+    --button-base: #111111;
+    --button-fill: #FFFFFF;
+    --button-fill-ink: #111111;
+    color: #FFFFFF;
   }
-  &--dark{background: #111111; color: #FFFFFF;
-    &:hover{opacity: .85;}
+
+  @media (hover: hover){
+    &:hover:not(:disabled){
+      --button-rise: 100%;
+      border-color: var(--button-fill-line);
+      color: var(--button-fill-ink);
+    }
+    &:hover:not(:disabled) &__arrow::before{animation: button-arrow .5s var(--ease-pill);}
   }
+
   &:focus-visible{@include focusRing;}
+
+  @include reducedMotion{
+    transition: none;
+    &:hover:not(:disabled) &__arrow::before{animation: none;}
+  }
 }
 .theme-button-container{
   display: flex;
@@ -77,7 +114,8 @@
   text-decoration: none;
   border-radius: 6px;
   transition: background-color .15s, box-shadow .15s, color .15s;
-  &:hover, &:focus-visible{background: var(--color-accent); color: var(--color-on-accent); box-shadow: 0 0 0 5px var(--color-accent); outline: none;}
+  &:hover, &:focus-visible{background: var(--color-accent); color: var(--color-on-accent); box-shadow: 0 0 0 5px var(--color-accent);}
+  &:focus-visible{outline-offset: 6px;}
 }
 
 .theme-chip{
@@ -87,7 +125,7 @@
   border-radius: var(--radius-pill);
   text-decoration: none;
   transition: background-color .2s, color .2s, border-color .2s;
-  &:hover, &:focus-visible{background: var(--color-accent); color: var(--color-on-accent); border-color: var(--color-accent); outline: none;}
+  &:hover, &:focus-visible{background: var(--color-accent); color: var(--color-on-accent); border-color: var(--color-accent);}
 }
 
 .theme-section-head{

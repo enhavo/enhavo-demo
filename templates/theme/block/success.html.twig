@@ -1,6 +1,6 @@
 {% extends template('theme/base.html.twig') %}
 
-{% block page_title %}Vielen Dank{% endblock %}
+{% block page_title %}{{ 'contact.success_title'|trans({}, 'theme') }} – ACME{% endblock %}
 {% block robots %}NOINDEX,NOFOLLOW{% endblock %}
 
 {% block main %}
@@ -14,12 +14,12 @@
                     </svg>
                 </span>
 
-                <span class="success-page__overline theme-overline">Nachricht gesendet</span>
-                <h1 class="success-page__title theme-h2">Vielen Dank!</h1>
-                <p class="success-page__text">{{ setting('contact_success_message') }}</p>
+                <span class="success-page__overline theme-overline">{{ 'contact.success_overline'|trans({}, 'theme') }}</span>
+                <h1 class="success-page__title theme-h2">{{ 'contact.success_title'|trans({}, 'theme') }}</h1>
+                <p class="success-page__text">{{ 'contact.success_text'|trans({}, 'theme') }}</p>
 
                 <div class="theme-button-container success-page__action">
-                    <a class="theme-button theme-button--primary" href="/">Zurück zur Startseite</a>
+                    <a class="theme-button theme-button--primary" href="{{ home_url }}">{{ 'contact.success_back'|trans({}, 'theme') }}</a>
                 </div>
             </div>
         </div>

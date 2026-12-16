@@ -6,4 +6,5 @@ imports:
     - path: '@enhavo/media/services/admin/*'
     - path: '@enhavo/media-library/services/admin/*'
     - path: '@enhavo/user/services/admin/*'
+    - path: '@enhavo/translation/services/admin/*'
 services: {}

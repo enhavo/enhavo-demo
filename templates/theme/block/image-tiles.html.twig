@@ -4,7 +4,7 @@
             {% for item in block.items %}
                 <article class="block-image-tiles__tile">
                     {% if item.picture %}
-                        <img class="block-image-tiles__image" src="{{ media_url(item.picture, 'image_medium') }}" alt="{{ media_parameter(item.picture, 'alt') }}" loading="lazy">
+                        <img class="block-image-tiles__image" src="{{ media_url(item.picture, 'image_medium') }}" alt="{{ picture_parameter(item.picture, 'alt') }}"{% if picture_parameter(item.picture, 'title') %} title="{{ picture_parameter(item.picture, 'title') }}"{% endif %} loading="lazy">
                     {% endif %}
                     <div class="block-image-tiles__content">
                         <p class="block-image-tiles__count">{{ '%02d'|format(loop.index) }}</p>

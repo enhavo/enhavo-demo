@@ -1,4 +1,4 @@
-<section class="block-project-stack theme-section" data-reveal-children aria-label="{{ block.headline|striptags|replace({'*': ''})|default('Projects') }}">
+<section id="projects" class="block-project-stack theme-section" data-reveal-children aria-label="{{ block.headline|striptags|replace({'*': ''})|default('Projects') }}">
     <div class="theme-container" data-reveal-children>
         {% if block.headline or (block.linkLabel and block.linkUrl) %}
             <div class="theme-section-head">
@@ -14,13 +14,14 @@
             {% for item in block.items %}
                 <article class="block-project-stack__card">
                     {% if item.picture %}
-                        <img class="block-project-stack__image" src="{{ media_url(item.picture, 'image_large') }}" srcset="{{ media_url(item.picture, 'image_medium') }} 900w, {{ media_url(item.picture, 'image_large') }} 1600w" sizes="(max-width: 1240px) 100vw, 1200px" alt="{{ media_parameter(item.picture, 'alt')|default(item.title) }}" loading="lazy">
+                        <img class="block-project-stack__image" src="{{ media_url(item.picture, 'image_large') }}" srcset="{{ media_url(item.picture, 'image_medium') }} 900w, {{ media_url(item.picture, 'image_large') }} 1600w" sizes="(max-width: 1240px) 100vw, 1200px" alt="{{ picture_parameter(item.picture, 'alt')|default(item.title) }}"{% if picture_parameter(item.picture, 'title') %} title="{{ picture_parameter(item.picture, 'title') }}"{% endif %} loading="lazy">
                     {% endif %}
                     {% if item.title %}
-                        <a class="block-project-stack__label" href="{{ item.link|default('#') }}">
+                        {% set tag = item.link ? 'a' : 'div' %}
+                        <{{ tag }} class="block-project-stack__label"{% if item.link %} href="{{ item.link }}"{% endif %}>
                             <span class="block-project-stack__title">{{ item.title }}</span>
                             {% if item.meta %}<span class="theme-meta">{{ item.meta }}</span>{% endif %}
-                        </a>
+                        </{{ tag }}>
                     {% endif %}
                 </article>
             {% endfor %}

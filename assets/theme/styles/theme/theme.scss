@@ -8,7 +8,8 @@ body{
   color: var(--color-ink);
   transition: background-color var(--duration-theme), color var(--duration-theme);
 }
-main [id]{scroll-margin-top: 120px;}
+html{scroll-padding-top: 120px;}
+main:focus-visible{outline: none;}
 
 a{color: inherit;}
 ::selection{background: var(--color-accent); color: var(--color-on-accent);}
@@ -25,6 +26,42 @@ a{color: inherit;}
   body{transition: none;}
 }
 
+.skip-link{
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 100;
+  padding: 14px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: var(--color-bg);
+  font: var(--font-weight-medium) 16px/1.2 var(--font-sans);
+  text-decoration: none;
+  &:not(:focus){transform: translateY(-200%);}
+}
+.theme-pause{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-field-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background-color .15s, color .15s, border-color .15s, opacity .2s;
+  @media (hover: hover){
+    &:hover{background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent);}
+  }
+  @media (hover: none){
+    &:not(.is-paused):not(.is-visible):not(:focus-visible){opacity: 0; pointer-events: none;}
+  }
+  &__play{display: none;}
+  &.is-paused &__play{display: block;}
+  &.is-paused &__pause{display: none;}
+}
 .visually-hidden{position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;}
 
 .theme-status{

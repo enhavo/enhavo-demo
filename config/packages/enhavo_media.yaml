@@ -3,6 +3,7 @@ enhavo_media:
         default:
             upload: false
             route: enhavo_media_admin_api_file_upload
+            parameters_type: App\Form\Type\Media\PictureParametersType
             actions_file:
                 download:
                     type: media_download

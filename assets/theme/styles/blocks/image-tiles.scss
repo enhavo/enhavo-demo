@@ -13,22 +13,17 @@
     background: var(--color-card);
     color: #FFFFFF;
     &:nth-child(even) { background: var(--color-card-2); }
-    &::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, .32);
-    }
   }
 
   &__image { @include imgCover; display: block; }
 
   &__content {
     position: absolute;
-    left: 32px;
-    right: 32px;
-    bottom: 32px;
-    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 120px 32px 32px;
+    background: linear-gradient(to top, rgba(0, 0, 0, .8), rgba(0, 0, 0, .62) calc(100% - 112px), transparent);
   }
 
   &__count {
@@ -43,7 +38,7 @@
 
   @include screenMaxWidth($breakpointPhone) {
     &__tile { min-height: 420px; }
-    &__content { left: 24px; right: 24px; bottom: 24px; }
+    &__content { padding: 120px 24px 24px; }
     &__title { font-size: 28px; }
   }
 }

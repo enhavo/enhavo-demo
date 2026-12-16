@@ -5,6 +5,7 @@ namespace App\Entity\Block;
 use Doctrine\ORM\Mapping as ORM;
 use Enhavo\Bundle\BlockBundle\Entity\AbstractBlock;
 use Enhavo\Bundle\ResourceBundle\Attribute\Duplicate;
+use Enhavo\Bundle\TranslationBundle\Attribute\Translate;
 use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity]
@@ -23,6 +24,7 @@ class CtaBlock extends AbstractBlock
     )]
     #[Groups(['endpoint.block'])]
     #[Duplicate('property', ['groups' => ['duplicate', 'revision', 'restore']])]
+    #[Translate('text', ['allow_fallback' => true])]
     private ?string $overline = null;
 
     #[ORM\Column(
@@ -30,6 +32,7 @@ class CtaBlock extends AbstractBlock
     )]
     #[Groups(['endpoint.block'])]
     #[Duplicate('property', ['groups' => ['duplicate', 'revision', 'restore']])]
+    #[Translate('text', ['allow_fallback' => true])]
     private ?string $text = null;
 
     #[ORM\Column(
@@ -37,6 +40,7 @@ class CtaBlock extends AbstractBlock
     )]
     #[Groups(['endpoint.block'])]
     #[Duplicate('property', ['groups' => ['duplicate', 'revision', 'restore']])]
+    #[Translate('text', ['allow_fallback' => true])]
     private ?string $buttonLabel = null;
 
     #[ORM\Column(
@@ -44,7 +48,15 @@ class CtaBlock extends AbstractBlock
     )]
     #[Groups(['endpoint.block'])]
     #[Duplicate('property', ['groups' => ['duplicate', 'revision', 'restore']])]
+    #[Translate('text', ['allow_fallback' => true, 'allow_auto_translate' => false])]
     private ?string $buttonUrl = null;
+
+    #[ORM\Column(
+        nullable: true,
+    )]
+    #[Groups(['endpoint.block'])]
+    #[Duplicate('property', ['groups' => ['duplicate', 'revision', 'restore']])]
+    private ?string $buttonTarget = null;
 
     public function getLook(): ?string
     {
@@ -94,5 +106,15 @@ class CtaBlock extends AbstractBlock
     public function setButtonUrl(?string $buttonUrl): void
     {
         $this->buttonUrl = $buttonUrl;
+    }
+
+    public function getButtonTarget(): ?string
+    {
+        return $this->buttonTarget;
+    }
+
+    public function setButtonTarget(?string $buttonTarget): void
+    {
+        $this->buttonTarget = $buttonTarget;
     }
 }

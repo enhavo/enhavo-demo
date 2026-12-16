@@ -15,11 +15,15 @@
         linear-gradient(90deg, var(--color-dark-grid) 1px, transparent 1px);
       background-size: 32px 32px;
       color: var(--color-dark-ink);
+      --color-focus: var(--color-accent);
+
+      .theme-button { --button-fill-line: #FFFFFF; }
     }
 
     &--accent {
       background: var(--color-accent);
       color: var(--color-on-accent);
+      --color-focus: var(--color-on-accent);
     }
   }
 

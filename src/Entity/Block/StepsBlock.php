@@ -7,6 +7,7 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Enhavo\Bundle\BlockBundle\Entity\AbstractBlock;
 use Enhavo\Bundle\ResourceBundle\Attribute\Duplicate;
+use Enhavo\Bundle\TranslationBundle\Attribute\Translate;
 use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity]
@@ -18,6 +19,7 @@ class StepsBlock extends AbstractBlock
     )]
     #[Groups(['endpoint.block'])]
     #[Duplicate('property', ['groups' => ['duplicate', 'revision', 'restore']])]
+    #[Translate('text', ['allow_fallback' => true])]
     private ?string $headline = null;
 
     #[ORM\OneToMany(

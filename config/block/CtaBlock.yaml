@@ -14,3 +14,5 @@ Block/CtaBlock:
       template: text
     buttonUrl:
       template: text
+    buttonTarget:
+      template: expanded-choice

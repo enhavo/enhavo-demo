@@ -1,10 +1,16 @@
 {% set locale = app.request.locale|default('en') %}
-{% set languages = [
-    {code: 'en', label: 'English', url: '/en'},
-    {code: 'de', label: 'Deutsch', url: '/de'},
-] %}
+{% set resource_entity = app.request.attributes.get('contentDocument') %}
+{% set labels = {en: 'English', de: 'Deutsch'} %}
+{% set languages = [] %}
+{% for code in translation_locales() %}
+    {% set url = code == translation_default_locale() ? '/' : '/' ~ code %}
+    {% if resource_entity %}
+        {% set url = translation_property(resource_entity, 'route', code).staticPrefix|default(url) %}
+    {% endif %}
+    {% set languages = languages|merge([{code: code, label: labels[code]|default(code|upper), url: url}]) %}
+{% endfor %}
 {% set sites = [
-    {code: 'berlin', label: 'Berlin', url: '/', active: true},
+    {code: 'berlin', label: 'Berlin', url: home_url, active: true},
     {code: 'london', label: 'London', url: '#', active: false},
     {code: 'paris', label: 'Paris', url: null, active: false},
 ] %}
@@ -12,7 +18,7 @@
 
 <header class="site-header" data-controller="header" data-action="keydown.esc@window->header#closeAll click@window->header#closeOutside">
     <nav class="site-header__bar" aria-label="{{ 'header.main'|trans({}, 'theme') }}">
-        <a class="site-header__brand" href="/">ACME</a>
+        <a class="site-header__brand" href="{{ home_url }}">ACME</a>
 
         {% if navigation is defined and navigation.main %}
             <div class="main-nav" data-controller="nav" data-action="mouseleave->nav#reset resize@window->nav#measure">
@@ -35,7 +41,7 @@
 
         {% if features.sites %}
             <div class="site-header__dropdown" data-header-target="dropdown">
-                <button type="button" class="site-header__switch" aria-expanded="false" aria-label="{{ 'header.choose_site'|trans({}, 'theme') }}" data-action="header#toggle">{{ currentSite.label }} <span aria-hidden="true">▾</span></button>
+                <button type="button" class="site-header__switch" aria-expanded="false" data-action="header#toggle"><span class="visually-hidden">{{ 'header.choose_site'|trans({}, 'theme') }}: </span>{{ currentSite.label }} <span aria-hidden="true">▾</span></button>
                 <div class="site-header__menu" hidden>
                     {% for site in sites %}
                         {% if site.url %}
@@ -50,7 +56,7 @@
         {% endif %}
 
         <div class="site-header__dropdown" data-header-target="dropdown">
-            <button type="button" class="site-header__switch" aria-expanded="false" aria-label="{{ 'header.choose_language'|trans({}, 'theme') }}" data-action="header#toggle">{{ locale|upper }} <span aria-hidden="true">▾</span></button>
+            <button type="button" class="site-header__switch" aria-expanded="false" data-action="header#toggle"><span class="visually-hidden">{{ 'header.choose_language'|trans({}, 'theme') }}: </span>{{ locale|upper }} <span aria-hidden="true">▾</span></button>
             <div class="site-header__menu" hidden>
                 {% for language in languages %}
                     <a class="site-header__option{% if language.code == locale %} is-active{% endif %}" href="{{ language.url }}" hreflang="{{ language.code }}" lang="{{ language.code }}"{% if language.code == locale %} aria-current="true"{% endif %}>{{ language.label }}{% if language.code == locale %}<span aria-hidden="true">✓</span>{% endif %}</a>

@@ -13,7 +13,20 @@
     display: block;
   }
 
+  &__pause {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    @media (hover: hover) {
+      &:not(.is-paused):not(:focus-visible) { opacity: 0; }
+    }
+  }
+  @media (hover: hover) {
+    &__frame:hover &__pause.theme-pause { opacity: 1; }
+  }
+
   @include screenMaxWidth($breakpointPhone) {
     &__frame { aspect-ratio: 4 / 5; }
+    &__pause { right: 16px; bottom: 16px; }
   }
 }

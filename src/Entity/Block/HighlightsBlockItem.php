@@ -6,6 +6,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Enhavo\Bundle\MediaBundle\Model\FileInterface;
 use Enhavo\Bundle\ResourceBundle\Attribute\Duplicate;
+use Enhavo\Bundle\TranslationBundle\Attribute\Translate;
 use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity]
@@ -48,6 +49,7 @@ class HighlightsBlockItem
     )]
     #[Groups(['endpoint.block'])]
     #[Duplicate('property', ['groups' => ['duplicate', 'revision', 'restore']])]
+    #[Translate('text', ['allow_fallback' => true])]
     private ?string $meta = null;
 
     #[ORM\Column(
@@ -55,6 +57,7 @@ class HighlightsBlockItem
     )]
     #[Groups(['endpoint.block'])]
     #[Duplicate('property', ['groups' => ['duplicate', 'revision', 'restore']])]
+    #[Translate('text', ['allow_fallback' => true])]
     private ?string $title = null;
 
     #[ORM\Column(
@@ -62,6 +65,7 @@ class HighlightsBlockItem
     )]
     #[Groups(['endpoint.block'])]
     #[Duplicate('property', ['groups' => ['duplicate', 'revision', 'restore']])]
+    #[Translate('text', ['allow_fallback' => true])]
     private ?string $text = null;
 
     #[ORM\Column(
@@ -69,6 +73,7 @@ class HighlightsBlockItem
     )]
     #[Groups(['endpoint.block'])]
     #[Duplicate('property', ['groups' => ['duplicate', 'revision', 'restore']])]
+    #[Translate('text', ['allow_fallback' => true])]
     private ?string $buttonLabel = null;
 
     #[ORM\Column(
@@ -76,6 +81,7 @@ class HighlightsBlockItem
     )]
     #[Groups(['endpoint.block'])]
     #[Duplicate('property', ['groups' => ['duplicate', 'revision', 'restore']])]
+    #[Translate('text', ['allow_fallback' => true, 'allow_auto_translate' => false])]
     private ?string $buttonUrl = null;
 
     public function getId(): ?int

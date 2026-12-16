@@ -7,7 +7,7 @@ use Enhavo\Bundle\AppBundle\Endpoint\Type\AreaEndpointType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/success', name: 'success', defaults: [])]
+#[Route(['en' => '/success', 'de' => '/de/success'], name: 'success', defaults: [])]
 
 class SuccessType extends AbstractEndpointType
 {

@@ -3,10 +3,10 @@
 namespace App\Form\Type\Block;
 
 use App\Entity\Block\AdvancedTextBlock;
-use App\Form\Type\Block\Core\CtaType;
 use Enhavo\Bundle\FormBundle\Form\Config\Condition;
 use Enhavo\Bundle\FormBundle\Form\Type\HeadLineType;
 use Enhavo\Bundle\FormBundle\Form\Type\WysiwygType;
+use Enhavo\Bundle\NavigationBundle\Form\Type\TargetType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -51,7 +51,21 @@ class AdvancedTextBlockType extends AbstractType
             ->add('copy', WysiwygType::class, [
             ])
 
-            ->add('cta', CtaType::class, [
+            ->add('ctaTitle', TextType::class, [
+                'label' => 'CTA Titel',
+            ])
+
+            ->add('ctaLink', TextType::class, [
+                'label' => 'CTA Link',
+                'help' => 'Relativer Pfad zu dieser Website (/pfad) oder vollständige URL (https://externe-website.de/pfad)',
+            ])
+
+            ->add('ctaTarget', TargetType::class, [
+                'label' => 'CTA Ziel',
+                'choices' => [
+                    'Aktueller Browser-Tab' => '_self',
+                    'Neuer Browser-Tab' => '_blank',
+                ],
             ])
 
         ;

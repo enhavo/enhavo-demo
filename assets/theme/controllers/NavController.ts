@@ -51,6 +51,7 @@ export default class extends Controller {
             return marked;
         }
         const path = window.location.pathname.replace(/\/$/, '');
+        const home = '/' + document.documentElement.lang;
         let best = -1;
         let bestLength = -1;
         this.itemTargets.forEach((item, index) => {
@@ -60,7 +61,7 @@ export default class extends Controller {
                 return;
             }
             const linkPath = new URL(link.href, window.location.href).pathname.replace(/\/$/, '');
-            const matches = linkPath === path || (linkPath !== '' && path.startsWith(linkPath + '/'));
+            const matches = linkPath === path || (linkPath !== '' && linkPath !== home && path.startsWith(linkPath + '/'));
             if (matches && linkPath.length > bestLength) {
                 best = index;
                 bestLength = linkPath.length;

@@ -1,8 +1,8 @@
 {% if block.videoDesktop or block.videoMobile %}
     <div class="block-video-stage" data-reveal-skip>
         <div class="theme-container">
-            <div class="block-video-stage__frame">
-                <video class="block-video-stage__video" autoplay muted loop playsinline preload="metadata" data-controller="video-stage"
+            <div class="block-video-stage__frame" data-controller="video-stage">
+                <video class="block-video-stage__video" autoplay muted loop playsinline preload="metadata" data-video-stage-target="video"
                        {% if block.poster %}poster="{{ media_url(block.poster) }}"{% endif %}
                        {% if block.description %}aria-label="{{ block.description }}"{% else %}aria-hidden="true"{% endif %}>
                     {% if block.videoMobile %}
@@ -10,6 +10,7 @@
                     {% endif %}
                     <source src="{{ media_url(block.videoDesktop ?: block.videoMobile) }}" type="video/mp4">
                 </video>
+                {% include 'theme/component/pause-button.html.twig' with {controller: 'video-stage', class: 'block-video-stage__pause'} only %}
             </div>
         </div>
     </div>

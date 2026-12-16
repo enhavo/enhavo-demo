@@ -9,6 +9,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Enhavo\Bundle\BlockBundle\Entity\AbstractBlock;
 use Enhavo\Bundle\MediaBundle\Model\FileInterface;
+use Enhavo\Bundle\TranslationBundle\Attribute\Translate;
 use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity()]
@@ -59,6 +60,7 @@ class HeroBlock extends AbstractBlock
         nullable: true,
     )]
     #[Groups(['endpoint.block'])]
+    #[Translate('text', ['allow_fallback' => true])]
     private ?string $overline = null;
 
     #[ORM\Column(
@@ -66,6 +68,7 @@ class HeroBlock extends AbstractBlock
         nullable: true,
     )]
     #[Groups(['endpoint.block'])]
+    #[Translate('text', ['allow_fallback' => true])]
     private ?string $headline = null;
 
     #[ORM\Column(
@@ -73,6 +76,7 @@ class HeroBlock extends AbstractBlock
         nullable: true,
     )]
     #[Groups(['endpoint.block'])]
+    #[Translate('text', ['allow_fallback' => true])]
     private ?string $subHeadline = null;
 
     #[ORM\Column(
@@ -80,6 +84,7 @@ class HeroBlock extends AbstractBlock
         nullable: true,
     )]
     #[Groups(['endpoint.block'])]
+    #[Translate('text', ['allow_fallback' => true])]
     private ?string $text = null;
 
     #[ORM\OneToMany(

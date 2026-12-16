@@ -14,7 +14,7 @@
                 {% endif %}
                 {% if block.ctaTitle|default(null) and block.ctaLink|default(null) %}
                     <div class="block-text__cta theme-button-container">
-                        <a class="theme-button theme-button--outline" href="{{ block.ctaLink }}" target="{{ block.ctaTarget|default('_self') }}">{{ block.ctaTitle }}</a>
+                        <a class="theme-button theme-button--outline" href="{{ block.ctaLink }}" target="{{ block.ctaTarget|default('_self') }}">{% include 'theme/component/button-label.html.twig' with {label: block.ctaTitle} only %}</a>
                     </div>
                 {% endif %}
             </div>

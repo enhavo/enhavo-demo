@@ -8,6 +8,7 @@ use Enhavo\Bundle\NavigationBundle\Entity\Content;
 use Enhavo\Bundle\NavigationBundle\Entity\Link;
 use Enhavo\Bundle\NavigationBundle\Entity\Submenu;
 use Enhavo\Bundle\ResourceBundle\Factory\Factory;
+use Enhavo\Bundle\TranslationBundle\Translation\TranslationManager;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Yaml\Yaml;
 
@@ -28,6 +29,7 @@ class NavigationFixture extends Fixture
         private readonly Factory $navigationFactory,
         #[Autowire(service: 'enhavo_navigation.node.factory')]
         private readonly Factory $nodeFactory,
+        private readonly TranslationManager $translationManager,
         #[Autowire('%kernel.project_dir%')]
         private readonly string $projectDir,
     ) {
@@ -93,6 +95,13 @@ class NavigationFixture extends Fixture
 
         $this->manager->persist($subject);
         $this->manager->persist($node);
+
+        foreach ($item['translations'] ?? [] as $locale => $translation) {
+            $this->translationManager->setTranslation($node, 'label', $locale, $translation['label']);
+            if ($type === 'link') {
+                $this->translationManager->setTranslation($subject, 'link', $locale, $translation['link']);
+            }
+        }
 
         return $node;
     }

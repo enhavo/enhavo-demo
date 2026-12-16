@@ -19,7 +19,7 @@ use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Routing\Attribute\Route;
 
-#[Route('/contact-form', name: 'contact_form', defaults: [])]
+#[Route(['en' => '/contact-form', 'de' => '/de/contact-form'], name: 'contact_form', defaults: [])]
 
 class ContactFormType extends AbstractEndpointType
 {
@@ -70,7 +70,7 @@ class ContactFormType extends AbstractEndpointType
         $context->setResponse(new JsonResponse([
             'success' => true,
             'message' => $this->settingManager->getValue('contact_success_message'),
-            'redirect' => '/success',
+            'redirect' => $this->generateUrl('success'),
         ]));
 
         // recipient from the setting, falling back to the env (MAILER_TO) if unset

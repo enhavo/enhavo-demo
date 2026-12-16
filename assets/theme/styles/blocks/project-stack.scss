@@ -29,7 +29,10 @@
     border-radius: var(--radius-m);
     background: var(--color-bg);
     text-decoration: none;
+    cursor: default;
     transition: background-color .2s, color .2s;
+    &[href] { cursor: pointer; }
+    &:focus-visible { outline-offset: -6px; }
     &:hover { background: var(--color-accent); color: var(--color-on-accent); .theme-meta { color: inherit; } }
   }
 

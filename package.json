@@ -10,6 +10,7 @@
         "@enhavo/form": "^0.15.14",
         "@enhavo/media": "^0.15.14",
         "@enhavo/media-library": "0.15.14",
+        "@enhavo/translation": "0.15.14",
         "@enhavo/user": "^0.15.14",
         "@enhavo/vue-form": "^0.15.14",
         "@fontsource/geist": "^5.3.1",

@@ -26,6 +26,7 @@
         "enhavo/revision-bundle": "^0.15",
         "enhavo/routing-bundle": "0.15.14",
         "enhavo/setting-bundle": "0.15.14",
+        "enhavo/translation-bundle": "0.15.14",
         "enhavo/type": "^0.15",
         "enhavo/user-bundle": "^0.15",
         "enhavo/vue-form-bundle": "^0.15",

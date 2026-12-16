@@ -1,5 +1,16 @@
 enhavo_setting:
     settings:
+        theme_color:
+            label: "Theme color"
+            type: string
+            default: "lime"
+            form_type: Symfony\Component\Form\Extension\Core\Type\ChoiceType
+            form_options:
+                choices:
+                    Lime: lime
+                    Signal orange: orange
+                    Lilac: lilac
+                    Ice blue: ice
         # --- Contact form (used by the contact form handler) ---
         contact_disclaimer:
             label: "Contact Form disclaimer label"

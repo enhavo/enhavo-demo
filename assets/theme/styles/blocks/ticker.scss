@@ -4,6 +4,7 @@
 }
 
 .block-ticker {
+  position: relative;
   margin: 96px 0 var(--section-space);
   padding: 22px 0;
   overflow: hidden;
@@ -29,7 +30,23 @@
 
   &__star { color: var(--color-accent-text); }
 
+  &.is-paused &__group { animation-play-state: paused; }
+
+  &__pause {
+    position: absolute;
+    top: 50%;
+    right: max(var(--container-padding), calc((100% - var(--container-width)) / 2 + var(--container-padding)));
+    transform: translateY(-50%);
+    @media (hover: hover) {
+      &:not(.is-paused):not(:focus-visible) { opacity: 0; }
+    }
+  }
+  @media (hover: hover) {
+    &:hover &__pause.theme-pause { opacity: 1; }
+  }
+
   @include reducedMotion {
+    &__pause { display: none; }
     &__group { animation: none; }
   }
 

@@ -1,0 +1,58 @@
+enhavo_translation:
+    enable: true
+    default_locale: '%locale%'
+    locales: '%app_locales%'
+    metadata:
+        Enhavo\Bundle\ContentBundle\Entity\Content:
+            properties:
+                title:
+                    type: text
+                    allow_fallback: true
+                metaDescription:
+                    type: text
+                    allow_fallback: true
+                pageTitle:
+                    type: text
+                    allow_fallback: true
+                openGraphTitle:
+                    type: text
+                    allow_fallback: true
+                openGraphDescription:
+                    type: text
+                    allow_fallback: true
+                route:
+                    type: route
+
+        Enhavo\Bundle\PageBundle\Entity\Page:
+            properties:
+                content:
+                    type: model
+
+        Enhavo\Bundle\BlockBundle\Entity\Node:
+            properties:
+                block:
+                    type: model
+                children:
+                    type: model
+
+        Enhavo\Bundle\NavigationBundle\Entity\Navigation:
+            properties:
+                nodes:
+                    type: model
+
+        Enhavo\Bundle\NavigationBundle\Entity\Node:
+            properties:
+                label:
+                    type: text
+                    allow_fallback: true
+                children:
+                    type: model
+                subject:
+                    type: model
+
+        Enhavo\Bundle\NavigationBundle\Entity\Link:
+            properties:
+                link:
+                    type: text
+                    allow_fallback: true
+                    allow_auto_translate: false

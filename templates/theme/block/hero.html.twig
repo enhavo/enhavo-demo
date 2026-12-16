@@ -17,7 +17,7 @@
                 <div class="block-hero__buttons theme-button-container">
                     {% for item in block.items %}
                         {% if item.label and item.link %}
-                            <a class="theme-button theme-button--{{ item.look|default('primary') }}" href="{{ item.link }}" target="{{ item.target|default('_self') }}"{% if item.target == '_blank' %} rel="noopener"{% endif %}>{{ item.label }}</a>
+                            <a class="theme-button theme-button--{{ item.look|default('primary') }}" href="{{ item.link }}" target="{{ item.target|default('_self') }}"{% if item.target == '_blank' %} rel="noopener"{% endif %}>{% include 'theme/component/button-label.html.twig' with {label: item.label} only %}</a>
                         {% endif %}
                     {% endfor %}
                 </div>

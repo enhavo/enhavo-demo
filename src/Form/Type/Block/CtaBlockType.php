@@ -26,6 +26,13 @@ class CtaBlockType extends AbstractType
         ]);
         $builder->add('buttonLabel', TextType::class, []);
         $builder->add('buttonUrl', TextType::class, []);
+        $builder->add('buttonTarget', ChoiceType::class, [
+            'expanded' => 1,
+            'choices' => [
+                'self' => '_self',
+                'blank' => '_blank',
+            ],
+        ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void

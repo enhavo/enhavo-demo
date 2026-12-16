@@ -1,5 +1,6 @@
+{% set home_url = app.request.locale == translation_default_locale() ? '/' : '/' ~ app.request.locale %}
 <!DOCTYPE html>
-<html lang="{{ app.request.locale|default('en') }}" data-controller="app cookie-consent">
+<html lang="{{ app.request.locale|default('en') }}" data-accent="{{ setting('theme_color') }}" data-controller="app cookie-consent">
 <head>
     <meta http-equiv="X-UA-Compatible" content="IE=Edge"/>
     <meta http-equiv="Content-type" content="text/html; charset=utf-8" />
@@ -31,13 +32,14 @@
 
 </head>
 <body id="top">
+<a class="skip-link" href="#main">{{ 'header.skip'|trans({}, 'theme') }}</a>
 
 {% block header %}
     {% include 'theme/component/header.html.twig' %}
 
 {% endblock %}
 
-<main data-controller="reveal">
+<main id="main" tabindex="-1" data-controller="reveal">
     {% block main %}{% endblock %}
 </main>
 

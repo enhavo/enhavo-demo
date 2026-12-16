@@ -127,7 +127,7 @@
     sha1 "^1.1.1"
     yaml "^1.10.0"
 
-"@enhavo/form@^0.15.14":
+"@enhavo/form@^0.15", "@enhavo/form@^0.15.14":
   version "0.15.14"
   resolved "https://registry.npmjs.org/@enhavo/form/-/form-0.15.14.tgz"
   integrity sha512-7X4ec7iZLA6MVOwX1Gyau/Gyfpjqcks41hpcGRXCej34VsPIjwp+n3Q27hOuFtE3T/wd+V8DXQFg2LE9Juqq9Q==
@@ -179,6 +179,14 @@
     blueimp-file-upload "^9.22.1"
     cropperjs "~1.2.2"
     lodash "^4.17.11"
+
+"@enhavo/translation@0.15.14":
+  version "0.15.14"
+  resolved "https://registry.yarnpkg.com/@enhavo/translation/-/translation-0.15.14.tgz#2c99921564355f40e0f7b074bec41241ab7152a4"
+  integrity sha512-3v0WAgzvV96QeB9IQQ9kU1UE6uNS9vAZxNofxtIPP5P+nZWV2Lbh/rYPWXGuAOxtt6Qxf8pkskyFPW2CIGVlVQ==
+  dependencies:
+    "@enhavo/app" "^0.15"
+    "@enhavo/form" "^0.15"
 
 "@enhavo/user@^0.15.14":
   version "0.15.14"

@@ -91,7 +91,8 @@
     font-size: 15px;
     text-decoration: none;
     transition: background-color .15s, color .15s;
-    &:hover, &:focus-visible { background: var(--color-accent-hover); color: var(--color-on-accent); box-shadow: none; }
+    &:hover, &:focus-visible { background: var(--color-accent-hover); color: var(--color-on-accent); }
+    &:focus-visible { outline-offset: -3px; outline-color: var(--color-on-accent); }
     &.is-active { background: var(--color-accent); color: var(--color-on-accent); }
     &.is-disabled { color: var(--color-muted); background: none; }
   }
