@@ -1,0 +1,14 @@
+
+.bundle-user-login .login-box .feedback-message.demo-login {margin-bottom:20px;padding:14px 16px;border-radius:10px;
+    strong {font-weight:600;}
+    dl {display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 0 0;}
+    dd {margin:0;font-weight:600;overflow-wrap:anywhere;user-select:all;}
+}
+
+@media screen and (max-height:760px) {
+    body .bundle-user-login {display:flex;flex-direction:column;overflow-y:auto;
+        .background {position:fixed;}
+        .login-box {position:relative;top:auto;left:auto;transform:none;flex-shrink:0;margin:auto;}
+        .branding {position:relative;flex-shrink:0;margin-top:20px;}
+    }
+}

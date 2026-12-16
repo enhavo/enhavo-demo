@@ -40,7 +40,7 @@ contact:
         retrofit: Retrofit
         other: Something else
     message: Tell us about your project
-    disclaimer: I agree that ACME may use my details to answer this request.
+    disclaimer: I agree that ACME may use my details to answer this request. I understand that this is a demo and that anyone who logs in to the enhavo backend can read my details for up to 24 hours.
     submit: Send message
     success_overline: Message sent
     success_title: Thank you!

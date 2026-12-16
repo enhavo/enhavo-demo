@@ -40,7 +40,7 @@ contact:
         retrofit: Umbau
         other: Etwas anderes
     message: Erzählen Sie uns von Ihrem Projekt
-    disclaimer: Ich bin einverstanden, dass ACME meine Angaben verwendet, um meine Anfrage zu beantworten.
+    disclaimer: Ich bin einverstanden, dass ACME meine Angaben verwendet, um meine Anfrage zu beantworten. Mir ist bewusst, dass dies eine Demo ist und alle, die sich im enhavo-Backend anmelden, meine Angaben bis zu 24 Stunden lang lesen können.
     submit: Nachricht senden
     success_overline: Nachricht gesendet
     success_title: Vielen Dank!

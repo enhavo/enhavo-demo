@@ -37,7 +37,7 @@ Then execute this commands to get ready
 ```
 $ yarn build
 $ bin/console doctrine:migrations:migrate
-$ bin/console doctrine:fixtures:load
+$ bin/console app:fixtures:load
 $ bin/console enhavo:init
 ```
 
@@ -76,7 +76,7 @@ services:
 ```
 
 Set the environment variable `FIXTURES` to `true` to load the demo fixtures on container start
-(`bin/console doctrine:fixtures:load`). With any other value or if it is unset, no fixtures are loaded.
+(`bin/console app:fixtures:load`). With any other value or if it is unset, no fixtures are loaded.
 Note that loading fixtures purges the database, so all existing data is replaced on every start.
 
 
