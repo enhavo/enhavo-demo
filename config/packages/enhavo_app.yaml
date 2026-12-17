@@ -20,21 +20,6 @@ enhavo_app:
             label: Team
             icon: people
             route: app_team_member_index
-        jobs:
-            type: link
-            label: Jobs Offers
-            icon: work
-            route: app_jobs_index
-        logo_wall:
-            type: link
-            label: Logo Wall
-            icon: image
-            route: app_logo_wall_index
-        nag_screen:
-            type: link
-            label: Nag Screen
-            icon: flag
-            route: app_nag_screen_index
         contact_form:
             type: link
             label: Contact Form

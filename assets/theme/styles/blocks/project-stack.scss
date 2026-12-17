@@ -1,0 +1,53 @@
+.block-project-stack {
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    &::after { content: ''; height: 152px; }
+  }
+
+  &__card {
+    position: sticky;
+    top: 104px;
+    height: clamp(420px, 56vw, 620px);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    background: var(--color-card);
+  }
+
+  &__image { @include imgCover; display: block; }
+
+  &__label {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: calc(100% - 48px);
+    padding: 20px 24px;
+    border-radius: var(--radius-m);
+    background: var(--color-bg);
+    text-decoration: none;
+    cursor: default;
+    transition: background-color .2s, color .2s;
+    &[href] { cursor: pointer; }
+    &:focus-visible { outline-offset: -6px; }
+    &:hover { background: var(--color-accent); color: var(--color-on-accent); .theme-meta { color: inherit; } }
+  }
+
+  &__title { font-size: 28px; letter-spacing: -.01em; line-height: 1.2; }
+
+  @include screenMaxWidth($breakpointPhone) {
+    &__list {
+      gap: 24px;
+      &::after { height: 96px; }
+    }
+    &__card {
+      top: 88px;
+      height: 460px;
+    }
+    &__label { left: 16px; bottom: 16px; max-width: calc(100% - 32px); padding: 16px 18px; }
+    &__title { font-size: 22px; }
+  }
+}

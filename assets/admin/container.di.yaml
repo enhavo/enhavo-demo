@@ -6,4 +6,11 @@ imports:
     - path: '@enhavo/media/services/admin/*'
     - path: '@enhavo/media-library/services/admin/*'
     - path: '@enhavo/user/services/admin/*'
-services: {}
+    - path: '@enhavo/translation/services/admin/*'
+services:
+    '@enhavo/user/components/UserLogin.vue':
+        from: './components/UserLogin.vue'
+        static: true
+        chunk: 'user'
+        tags:
+            - { name: vue.component, component: 'user-login' }

@@ -5,6 +5,7 @@ namespace App\Entity;
 use Enhavo\Bundle\MediaBundle\Model\FileInterface;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Enhavo\Bundle\TranslationBundle\Attribute\Translate;
 use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity()]
@@ -58,6 +59,14 @@ class TeamMember
     )]
     #[Groups(['endpoint.block'])]
     private ?string $phone = null;
+
+    #[ORM\Column(
+        type: Types::STRING,
+        nullable: true,
+    )]
+    #[Groups(['endpoint.block'])]
+    #[Translate('text', ['allow_fallback' => true])]
+    private ?string $role = null;
 
     public function getId(): ?int
     {
@@ -127,5 +136,15 @@ class TeamMember
     public function setPhone(?string $phone): void
     {
         $this->phone = $phone;
+    }
+
+    public function getRole(): ?string
+    {
+        return $this->role;
+    }
+
+    public function setRole(?string $role): void
+    {
+        $this->role = $role;
     }
 }

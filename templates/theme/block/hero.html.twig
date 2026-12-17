@@ -1,28 +1,27 @@
-<div class="block-hero {{ block.layout }}-flex {% if block.color is defined %}background-{{ block.color }}{% endif %}">
+{% set layout = block.layout|default('center') %}
+<section class="block-hero block-hero--{{ layout }}">
     <div class="theme-container">
-        <div class="flex">
-            {% if block.layer1 %}
-                <div class="media-container">
-                    <div class="img-wrapper">
-                        <img src="{{ media_url(block.layer1) }}" alt="{{ media_parameter(block.layer1,'alt')}}" class="hero-media">
-                    </div>
-                </div>
-            {% endif %}
-            <div class="text-container {{ block.layout }}-text-container">
-                <div class="overline theme-overline">overline{{ block.overline|html_sanitize }}</div>
-                <div class=" theme-headline headline {% if block.size == 'big' %}boldHeadline{% endif %}">{{ block.headline|html_sanitize }}</div>
-                <div class="copy">{{ block.text|html_sanitize }}</div>
-                {% if block.ctaTitle|default(null)
-                    and block.ctaLink|default(null)
-                    and block.ctaTarget|default(null)
-                %}
-                    <div class="theme-button-container">
-                        <div class="btn-wrapper">
-                            <a class="theme-cta theme-button" href="{{ block.ctaLink }}" target="{{ block.ctaTarget }}">{{ block.ctaTitle|html_sanitize }}</a>
-                        </div>
-                    </div>
+        <div class="block-hero__inner">
+            <div class="block-hero__main">
+                {% if block.overline %}
+                    <p class="block-hero__overline theme-overline">{{ block.overline }}</p>
+                {% endif %}
+                {% if block.headline %}
+                    <div class="block-hero__headline theme-h1">{{ block.headline|html_sanitize|accent }}</div>
                 {% endif %}
             </div>
+            {% if block.text %}
+                <div class="block-hero__text theme-lead">{{ block.text|html_sanitize }}</div>
+            {% endif %}
+            {% if block.items|length %}
+                <div class="block-hero__buttons theme-button-container">
+                    {% for item in block.items %}
+                        {% if item.label and item.link %}
+                            <a class="theme-button theme-button--{{ item.look|default('primary') }}" href="{{ item.link }}" target="{{ item.target|default('_self') }}"{% if item.target == '_blank' %} rel="noopener"{% endif %}>{% include 'theme/component/button-label.html.twig' with {label: item.label} only %}</a>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% endif %}
         </div>
     </div>
-</div>
+</section>

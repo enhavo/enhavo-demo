@@ -34,9 +34,6 @@ class ContactForm
         nullable: true,
     )]
     #[Groups(['endpoint.block'])]
-    #[Assert\NotBlank(
-        message: 'Dieses Feld muss ausgefüllt sein.',
-    )]
     private ?string $firstName = null;
 
     #[ORM\Column(
@@ -44,9 +41,6 @@ class ContactForm
         nullable: true,
     )]
     #[Groups(['endpoint.block'])]
-    #[Assert\NotBlank(
-        message: 'Dieses Feld muss ausgefüllt sein.',
-    )]
     private ?string $lastName = null;
 
     #[ORM\Column(
@@ -54,7 +48,31 @@ class ContactForm
         nullable: true,
     )]
     #[Groups(['endpoint.block'])]
+    #[Assert\NotBlank(message: 'contact.not_blank')]
+    #[Assert\Email(message: 'contact.email')]
     private ?string $email = null;
+
+    #[ORM\Column(
+        type: Types::STRING,
+        nullable: true,
+    )]
+    #[Groups(['endpoint.block'])]
+    #[Assert\NotBlank(message: 'contact.not_blank')]
+    private ?string $name = null;
+
+    #[ORM\Column(
+        type: Types::STRING,
+        nullable: true,
+    )]
+    #[Groups(['endpoint.block'])]
+    private ?string $company = null;
+
+    #[ORM\Column(
+        type: Types::STRING,
+        nullable: true,
+    )]
+    #[Groups(['endpoint.block'])]
+    private ?string $projectType = null;
 
     #[ORM\Column(
         type: Types::STRING,
@@ -68,13 +86,14 @@ class ContactForm
         nullable: true,
     )]
     #[Groups(['endpoint.block'])]
+    #[Assert\NotBlank(message: 'contact.not_blank')]
     private ?string $message = null;
 
     #[ORM\Column(
         type: 'boolean',
         nullable: false
     )]
-    #[Assert\IsTrue(message: 'Bitte bestätigen Sie die Datenschutzbestimmungen.')]
+    #[Assert\IsTrue(message: 'contact.disclaimer')]
     private bool $disclaimer = false;
 
     #[ORM\Column(
@@ -171,5 +190,35 @@ class ContactForm
     public function setDisclaimer(bool $disclaimer): void
     {
         $this->disclaimer = $disclaimer;
+    }
+
+    public function getName(): ?string
+    {
+        return $this->name;
+    }
+
+    public function setName(?string $name): void
+    {
+        $this->name = $name;
+    }
+
+    public function getCompany(): ?string
+    {
+        return $this->company;
+    }
+
+    public function setCompany(?string $company): void
+    {
+        $this->company = $company;
+    }
+
+    public function getProjectType(): ?string
+    {
+        return $this->projectType;
+    }
+
+    public function setProjectType(?string $projectType): void
+    {
+        $this->projectType = $projectType;
     }
 }

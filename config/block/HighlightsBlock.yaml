@@ -1,0 +1,50 @@
+Block/HighlightsBlock:
+  label: 'Highlights'
+  groups: [ layout ]
+  block_type: true
+
+  properties:
+    headline:
+      template: headline
+    linkLabel:
+      template: text
+    linkUrl:
+      template: text
+    items:
+      template: items
+      type_options:
+        singular: item
+        entry_class: HighlightsBlockItem
+      relation:
+        target_entity: HighlightsBlockItem::class
+        mapped_by: highlightsBlock
+      form:
+        options:
+          entry_type: HighlightsBlockItemType::class
+
+  classes:
+    Block/HighlightsBlockItem:
+      properties:
+        id:
+          template: primary-key
+        highlightsBlock:
+          type: HighlightsBlock
+          nullable: true
+          relation:
+            type: ManyToOne
+            target_entity: HighlightsBlock::class
+            inversed_by: items
+        position:
+          template: PositionType
+        picture:
+          template: picture
+        meta:
+          template: text
+        title:
+          template: text
+        text:
+          template: text
+        buttonLabel:
+          template: text
+        buttonUrl:
+          template: text

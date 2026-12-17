@@ -1,0 +1,49 @@
+header:
+    main: Main
+    cart: Cart
+    choose_site: Choose site
+    choose_language: Choose language
+    soon: soon
+    mode_toggle: Switch day and night mode
+    day: Day
+    night: Night
+    menu: Menu
+    site: Site
+    language: Language
+    mode: Mode
+    skip: Skip to content
+motion:
+    pause: Pause animation
+    play: Play animation
+footer:
+    claim: ACME — a fictional studio · enhavo demo
+project_table:
+    label: Project overview
+    project: Project
+    city: City
+    type: Type
+    area: Area
+    status: Status
+    status_planning: In planning
+    status_construction: Under construction
+    status_completed: Completed
+contact:
+    name: Name
+    email: Email
+    company: Company (optional)
+    project_type: Project type
+    project_type_placeholder: Choose a type
+    project_types:
+        housing: Housing
+        workplace: Workplace
+        culture: Culture
+        retrofit: Retrofit
+        other: Something else
+    message: Tell us about your project
+    disclaimer: I agree that ACME may use my details to answer this request. I understand that this is a demo and that anyone who logs in to the enhavo backend can read my details for up to 24 hours.
+    submit: Send message
+    success_overline: Message sent
+    success_title: Thank you!
+    success_back: Back to the homepage
+    success_text: Your message has been sent.
+    offices: Offices

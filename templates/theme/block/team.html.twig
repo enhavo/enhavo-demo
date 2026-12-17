@@ -1,30 +1,28 @@
-<div class="block-team space-top" id="team">
-    <div class="theme-container">
-        {% if block.overline %}
-            <div class="theme-headline">{{ block.overline }}</div>
+<section class="block-team theme-section" id="team" data-reveal-children>
+    <div class="theme-container" data-reveal-children>
+        {% if block.overline or block.headline %}
+            <div class="theme-section-head">
+                <div>
+                    {% if block.overline %}<p class="theme-overline">{{ block.overline }}</p>{% endif %}
+                    {% if block.headline %}<div class="theme-h2">{{ block.headline|html_sanitize|accent }}</div>{% endif %}
+                </div>
+            </div>
         {% endif %}
-        {% if block.headline %}
-            <div class="theme-text">{{ block.headline }}</div>
-        {% endif %}
-        <div class="members">
+        <ul class="block-team__grid" data-reveal-children>
             {% for item in block.items %}
-                {% if item.teamMember %}
-                    <div class="item">
-                        <div class="media-container">
-                            {% if item.teamMember.picture %}
-                                <img src="{{ media_url(item.teamMember.picture) }}" alt="{{ media_parameter(item.teamMember.picture, 'alt') }}">
-                            {% endif %}
-                        </div>
-                        <div class="text-container">
-                            <span class="theme-headline headline">{{ item.teamMember.firstName }} {{ item.teamMember.lastName }}</span>
-                            <div class="copy">
-                                <div>{{ item.teamMember.phone }}</div>
-                                <div>{{ item.teamMember.email }}</div>
-                            </div>
-                        </div>
-                    </div>
+                {% set member = item.teamMember %}
+                {% if member %}
+                    <li class="block-team__member">
+                        {% if member.picture %}
+                            <img class="block-team__image" src="{{ media_url(member.picture, 'image_medium') }}" alt="{{ picture_parameter(member.picture, 'alt')|default(member.firstName ~ ' ' ~ member.lastName) }}"{% if picture_parameter(member.picture, 'title') %} title="{{ picture_parameter(member.picture, 'title') }}"{% endif %} loading="lazy">
+                        {% else %}
+                            <span class="block-team__image" aria-hidden="true"></span>
+                        {% endif %}
+                        <span class="block-team__name">{{ member.firstName }} {{ member.lastName }}</span>
+                        {% if member.role %}<span class="theme-meta">{{ member.role }}</span>{% endif %}
+                    </li>
                 {% endif %}
             {% endfor %}
-        </div>
+        </ul>
     </div>
-</div>
+</section>

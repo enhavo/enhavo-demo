@@ -1,33 +1,20 @@
 .site-footer {
-  background: #171717;
-  color: #fff;
+  border-top: 1px solid var(--color-line);
 
-  .site-footer__inner {
+  &__inner {
     display: flex;
-    align-items: center;
+    flex-wrap: wrap;
     justify-content: space-between;
-    min-height: 84px;
-    gap: 20px;
+    gap: 16px;
+    padding-block: 40px;
+    font: 13px/1.5 var(--font-mono);
+    color: var(--color-muted);
   }
 
-  .site-footer__brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    text-decoration: none;
-  }
-  .site-footer__paw { height: 26px; width: auto; display: block; }
-  .site-footer__wordmark { height: 16px; width: auto; display: block; }
-
-  .site-footer__phone {
-    color: #fff;
-    text-decoration: none;
-    font-size: var(--font-size-copy);
-    white-space: nowrap;
-  }
-
-  @include screenMaxWidth(767px) {
-    .site-footer__inner { min-height: 64px; }
-    .site-footer__phone { font-size: 13px; }
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 6px;
+    a { text-decoration: none; &:hover { color: var(--color-ink); } }
   }
 }

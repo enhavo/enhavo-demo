@@ -1,0 +1,17 @@
+<section class="block-faq theme-section" data-controller="faq">
+    <div class="theme-container">
+        <div class="block-faq__layout">
+            {% if block.headline %}
+                <div class="block-faq__headline theme-h2">{{ block.headline|html_sanitize|accent }}</div>
+            {% endif %}
+            <div class="block-faq__list">
+                {% for item in block.items %}
+                    <details class="block-faq__item"{% if loop.first %} open{% endif %}>
+                        <summary class="block-faq__question" data-action="click->faq#toggle">{{ item.question }}<span class="block-faq__plus" aria-hidden="true">+</span></summary>
+                        <div class="block-faq__answer theme-text">{{ item.answer|html_sanitize }}</div>
+                    </details>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>

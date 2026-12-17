@@ -1,0 +1,51 @@
+.block-faq {
+  &__layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+
+  &__headline { flex: 1 1 300px; }
+  &__list { flex: 999 1 640px; min-width: 0; border-top: 1px solid var(--color-line); }
+  &__item { border-bottom: 1px solid var(--color-line); }
+
+  &__question {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 0;
+    font-size: 22px;
+    line-height: 1.3;
+    list-style: none;
+    cursor: pointer;
+    &::-webkit-details-marker { display: none; }
+  }
+
+  &__plus {
+    flex: none;
+    font-size: 28px;
+    line-height: 1;
+    transition: transform .38s cubic-bezier(.65, 0, .35, 1);
+  }
+
+  &__item[open] &__plus { transform: rotate(45deg); }
+  &__item.is-closing &__plus { transform: none; }
+
+  &__item[open] &__answer { animation: fade-in .38s ease-out; }
+  &__item.is-closing &__answer { opacity: 0; transition: opacity .25s; }
+
+  &__answer {
+    max-width: 640px;
+    padding-bottom: 24px;
+    color: var(--color-muted);
+  }
+
+  @include reducedMotion {
+    &__plus { transition: none; }
+    &__item[open] &__answer { animation: none; }
+  }
+
+  @include screenMaxWidth($breakpointPhone) {
+    &__question { font-size: 19px; padding: 20px 0; }
+  }
+}

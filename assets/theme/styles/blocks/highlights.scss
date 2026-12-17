@@ -1,0 +1,129 @@
+@keyframes block-highlights-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.block-highlights {
+  &__layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  &__stage {
+    position: relative;
+    flex: 999 1 560px;
+    min-width: 0;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    background: var(--color-card);
+  }
+
+  &__image {
+    @include imgCover;
+    display: block;
+    opacity: 0;
+    transition: opacity .6s ease;
+    &.is-active { opacity: 1; }
+  }
+
+  &__card {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px;
+    border-radius: var(--radius-m);
+    background: var(--color-bg);
+    &[hidden] { display: none; }
+  }
+
+  &__card-text { flex: 1 1 280px; min-width: 0; .theme-overline { margin-bottom: 8px; } }
+  &__card-title { margin-bottom: 8px; font-size: 28px; line-height: 1.2; letter-spacing: -.01em; }
+  &__card-copy { color: var(--color-muted); line-height: 1.5; }
+
+  &__list {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-line);
+  }
+
+  &__entry { border-bottom: 1px solid var(--color-line); }
+
+  &__button {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    padding: 24px 0 20px;
+    border: 0;
+    background: none;
+    color: var(--color-muted);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: color .2s;
+    &:hover, &.is-active { color: var(--color-ink); }
+  }
+
+  &__entry-title { font-size: 22px; line-height: 1.25; }
+
+  &__progress {
+    display: block;
+    height: 3px;
+    margin-top: 8px;
+    border-radius: 3px;
+    background: var(--color-line);
+    overflow: hidden;
+  }
+
+  &__bar {
+    display: block;
+    height: 100%;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  &__button.is-active &__bar {
+    animation: block-highlights-progress var(--highlights-interval, 6s) linear both;
+  }
+
+  &.is-paused &__button.is-active &__bar { animation: none; transform: scaleX(1); }
+
+  &__pause {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    z-index: 1;
+    @media (hover: hover) {
+      &:not(.is-paused):not(:focus-visible) { opacity: 0; }
+    }
+    @include reducedMotion { display: none; }
+  }
+  @media (hover: hover) {
+    &__stage:hover &__pause.theme-pause { opacity: 1; }
+  }
+
+  @include reducedMotion {
+    &__image { transition: none; }
+    &__button.is-active &__bar { animation: none; transform: scaleX(1); }
+  }
+
+  @include screenMaxWidth($breakpointPhone) {
+    &__stage { aspect-ratio: auto; min-height: 520px; }
+    &__pause { top: 12px; right: 12px; }
+    &__card { left: 12px; right: 12px; bottom: 12px; padding: 20px; }
+    &__card-title { font-size: 22px; }
+  }
+}

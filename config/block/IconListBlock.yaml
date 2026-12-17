@@ -1,0 +1,40 @@
+Block/IconListBlock:
+  label: 'Icon list'
+  groups: [ layout ]
+  block_type: true
+
+  properties:
+    headline:
+      template: headline
+    items:
+      template: items
+      type_options:
+        singular: item
+        entry_class: IconListBlockItem
+      relation:
+        target_entity: IconListBlockItem::class
+        mapped_by: iconListBlock
+      form:
+        options:
+          entry_type: IconListBlockItemType::class
+
+  classes:
+    Block/IconListBlockItem:
+      properties:
+        id:
+          template: primary-key
+        iconListBlock:
+          type: IconListBlock
+          nullable: true
+          relation:
+            type: ManyToOne
+            target_entity: IconListBlock::class
+            inversed_by: items
+        position:
+          template: PositionType
+        icon:
+          template: choice
+        title:
+          template: text
+        text:
+          template: text

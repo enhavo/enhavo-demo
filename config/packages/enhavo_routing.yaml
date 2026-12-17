@@ -1,0 +1,8 @@
+enhavo_routing:
+    classes:
+        Enhavo\Bundle\PageBundle\Entity\Page:
+            generators:
+                prefix:
+                    type: locale_prefix
+                    property: title
+                    default_prefix_locale: false

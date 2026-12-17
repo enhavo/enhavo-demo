@@ -20,31 +20,35 @@ enhavo_block:
 #      type: two_column
 #    three_column:
 #      type: three_column
-    card:
-      type: card
-    content_flex:
-      type: content_flex
-    team:
-      type: team
     advanced_text:
       type: advanced_text
-    quote:
-      type: quote
-    hero:
-      type: hero
-    swipe_teaser:
-      type: swipe_teaser
-    gallery_block:
-      type: gallery_block
-    spacer:
-      type: spacer
-    jobs_offer:
-      type: jobs_offer
-    logo_wall:
-      type: logo_wall
-    nag_screen:
-      type: nag_screen
+    cta:
+      type: cta
+    faq:
+      type: faq
     form:
       type: contact
-
-
+    hero:
+      type: hero
+    highlights:
+      type: highlights
+    icon_list:
+      type: icon_list
+    image_tiles:
+      type: image_tiles
+    project_stack:
+      type: project_stack
+    project_table:
+      type: project_table
+    spacer:
+      type: spacer
+    steps:
+      type: steps
+    team:
+      type: team
+    ticker:
+      type: ticker
+    video_stage:
+      type: video_stage
+    wide_picture:
+      type: wide_picture

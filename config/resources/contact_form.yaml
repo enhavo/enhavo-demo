@@ -10,17 +10,19 @@ enhavo_resource:
             extends: enhavo_resource.grid
             resource: app.contact_form
             filters:
-                title:
+                name:
                     type: text
-                    property: title
-                    label: title
-                firstName:
+                    property: name
+                    label: name
+                email:
                     type: text
-                    property: firstName
-                    label: firstName
+                    property: email
+                    label: email
             columns:
                 public: { type: boolean, label: public, property: public, width: 2, sortable: true }
-                title: { type: text, label: title, property: title, width: 10, sortable: true }
+                name: { type: text, label: name, property: name, width: 4, sortable: true }
+                email: { type: text, label: email, property: email, width: 4, sortable: true }
+                projectType: { type: text, label: projectType, property: projectType, width: 2, sortable: true }
             batches:
                 delete: { type: delete }
 
@@ -34,7 +36,8 @@ enhavo_resource:
                     type: form
                     label: contact_form
                     arrangement: |
-                        title
-                        firstName
-                        lastName
+                        name
+                        email
+                        company
+                        projectType
                         message

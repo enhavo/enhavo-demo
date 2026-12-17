@@ -1,0 +1,10 @@
+<li class="mobile-menu__item">
+    <span class="mobile-menu__link">{{ node.label }}</span>
+    {% if node.children %}
+        <ul class="mobile-menu__sublist">
+            {% for child in node.children %}
+                {{ navigation_node_render(child, 'mobile') }}
+            {% endfor %}
+        </ul>
+    {% endif %}
+</li>

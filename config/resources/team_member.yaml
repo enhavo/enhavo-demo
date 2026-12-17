@@ -27,4 +27,5 @@ enhavo_resource:
                     arrangement: |
                         picture
                         firstName | lastName
+                        role
                         email | phone

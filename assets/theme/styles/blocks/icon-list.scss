@@ -1,0 +1,25 @@
+.block-icon-list {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-line);
+  }
+
+  &__item {
+    display: flex;
+    gap: 20px;
+    padding: 32px 24px 32px 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  &__icon { flex: none; }
+  &__title { margin-bottom: 6px; font-size: 22px; line-height: 1.25; }
+  &__text { color: var(--color-muted); line-height: 1.5; }
+
+  @include screenMaxWidth($breakpointPhone) {
+    &__item { padding: 24px 0; }
+  }
+}

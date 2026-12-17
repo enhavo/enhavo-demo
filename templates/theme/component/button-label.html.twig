@@ -1,0 +1,3 @@
+{% set text = label|trim %}
+{% set has_arrow = arrow|default(false) or text ends with '→' %}
+{{ text|trim('→', 'right')|trim }}{% if has_arrow %}<span class="theme-button__arrow" aria-hidden="true"></span>{% endif %}

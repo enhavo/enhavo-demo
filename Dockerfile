@@ -8,7 +8,6 @@ COPY .env .env
 COPY assets assets
 COPY bin bin
 COPY config config
-COPY data data
 COPY fixtures fixtures
 COPY migrations migrations
 COPY public public

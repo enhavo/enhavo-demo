@@ -1,0 +1,19 @@
+{% set total = block.items|length %}
+<section class="block-steps theme-section" data-reveal-children>
+    <div class="theme-container" data-reveal-children>
+        {% if block.headline %}
+            <div class="theme-section-head">
+                <div class="theme-h2">{{ block.headline|html_sanitize|accent }}</div>
+            </div>
+        {% endif %}
+        <ol class="block-steps__list" data-reveal-children>
+            {% for item in block.items %}
+                <li class="block-steps__item">
+                    <span class="block-steps__count">{{ '%02d'|format(loop.index) }} / {{ '%02d'|format(total) }}</span>
+                    <p class="block-steps__title">{{ item.title }}</p>
+                    {% if item.text %}<p class="block-steps__text">{{ item.text }}</p>{% endif %}
+                </li>
+            {% endfor %}
+        </ol>
+    </div>
+</section>

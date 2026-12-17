@@ -1,282 +1,288 @@
-// standalone /contact-form endpoint page: offset the fixed header (max-height 132px)
-// scoped to the page wrapper so the contact block stays flush when embedded
-// mid-page via the CMS. (/success has its own page styles in theme/success.scss)
 .contact-form-page {
-  padding-top: 132px;
-
-  @include screenMaxWidth(768px) {
-    padding-top: 90px;
-  }
+  padding-top: 72px;
 }
 
 .block-form {
-  .form-grid {
-    max-width: 992px;   // cap the form block
-    width: 100%;        // but shrink with the viewport (responsive)
-    margin-inline: auto; // centered
-
-    .text-container {
-      .theme-overline { margin-top: 10px; }
-      .text {
-        margin-top: 30px;
-        font-size: var(--font-size-copy);
-        line-height: 1.33em;
-        font-weight: 700;
-        text-transform: none;
-      }
-    }
-
-    > .contact-form { margin-top: 40px; }
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 800px;
+    margin-bottom: 40px;
   }
 
-  // success confirmation shown after a valid submission
-  .contact-form__success {
-    margin-top: 40px;
-    padding: 30px;
-    border: 2px solid #171717;
-    border-radius: 4px;
-
-    .theme-text {
-      margin-top: 12px;
-    }
+  &__layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
   }
 
-  // ---- Vue contact form ---------------------------------------------------
-  .contact-form {
-    // field rows (your component uses both class names)
-    .contact-form__row,
-    .form-row {
-      margin-bottom: 20px;
+  &__card {
+    flex: 999 1 600px;
+    min-width: 0;
+  }
 
-      // <form-row> renders label → errors → widget; make it a column and push
-      // the error list last so the message sits BELOW the input
-      > div {
-        display: flex;
-        flex-direction: column;
-      }
-      .form-error-list {
-        order: 1;
-      }
+  &__offices {
+    flex: 1 1 320px;
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    align-content: start;
+    column-gap: 24px;
+  }
 
-      label {
-        display: block;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.45px;
-        line-height: 1.055em;
-        font-size: var(--font-size-copy);
-        color: var(--color-dark);
-        margin-bottom: 9px;
-      }
+  &__office {
+    padding: 20px 0 24px;
+    border-top: 1px solid var(--color-line);
+    &:first-child { border-top: 0; }
+    @container (min-width: 460px) { border-top: 0; }
+    .theme-overline { margin-bottom: 8px; color: var(--color-accent-text); }
+  }
 
-      input,
-      select,
-      textarea {
-        box-sizing: border-box;
-        width: 100%;
-        padding: 10px 20px;
-        background: #fff;
-        border: 1px solid #171717;
-        border-radius: 0;
-        @include typoFormField;
-        outline: none;
+  &__address { margin-bottom: 4px; font-size: 16px; line-height: 1.5; }
 
-        &::placeholder {
-          color: #CBCBCB;
-          font-weight: 700;
-          letter-spacing: 0.45px;
-          text-transform: uppercase;
-        }
-      }
+  &__contact {
+    font: 13px/1.5 var(--font-mono);
+    color: var(--color-muted);
+    a { text-decoration: none; &:hover { color: var(--color-ink); } }
+  }
+}
 
-      // styled to mirror the jobs dropdown: bordered box (inherited) + down-caret, uppercase
-      select {
-        color: #CBCBCB;                 // placeholder-grey until a choice is picked
-        appearance: none;
-        -webkit-appearance: none;
-        -moz-appearance: none;
-        cursor: pointer;
-        padding-right: 48px;            // room for the caret
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23171717' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-        background-repeat: no-repeat;
-        background-position: right 20px center;
+.contact-form {
+  container-type: inline-size;
 
-        &:focus {
-          border-color: var(--color-dark);
-        }
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
 
-        // real selections render in normal dark text
-        option { color: var(--color-dark); text-transform: none; font-weight: 400; }
-      }
+  @container (max-width: 760px) {
+    &__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    &__field--company { grid-column: 1 / -1; }
+  }
 
-      textarea {
-        min-height: 170px;
-        resize: vertical;
-      }
-    }
+  &__field--wide { grid-column: 1 / -1; }
 
-    // invalid field highlight: red border on the offending control
-    &.has-error,
-    .has-error {
-      input,
-      select,
-      textarea {
-        border-color: var(--color-error);
-      }
-      .contact-select {
-        border-color: var(--color-error);
-      }
-    }
+  &__field {
+    position: relative;
+    > div { position: relative; display: flex; flex-direction: column; }
+  }
 
-    // custom dropdown for the title/anrede field — mirrors the jobs dropdown
-    .contact-select {
-      position: relative;
-      border: 1px solid var(--color-dark);
-      background: #fff;
+  &__field label,
+  &__label {
+    position: absolute;
+    top: 20px;
+    left: 19px;
+    right: 48px;
+    z-index: 1;
+    overflow: hidden;
+    color: var(--color-muted);
+    font: 20px/1.2 var(--font-sans);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    transition: top .15s, font-size .15s, letter-spacing .15s;
+  }
 
-      &__trigger {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 10px 20px;
-        cursor: pointer;
-        @include typoFormField;
-        color: #CBCBCB; // placeholder grey until a choice is picked
-      }
+  &__field.is-required label::after,
+  &__consent.is-required > span:not(:has(> p))::after,
+  &__consent.is-required > span > p:last-child::after {
+    content: ' *';
+  }
 
-      &.is-selected &__trigger {
-        color: var(--color-dark);
-      }
-
-      &__caret {
-        flex: 0 0 auto;
-        margin-left: 12px;
-        line-height: 1;
-        color: var(--color-dark);
-        transition: transform 0.2s ease;
-
-        &::before {
-          content: "\2228"; // same chevron glyph as the jobs dropdown
-        }
-      }
-
-      &.is-open &__caret {
-        transform: scaleY(-1);
-      }
-
-      &__list {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        // in normal flow so opening pushes the fields below down (no overlay)
-        background: #fff;
-        border-top: 1px solid var(--color-dark);
-      }
-
-      &__item {
-        padding: 10px 20px;
-        cursor: pointer;
-        @include typoFormField;
-        color: var(--color-dark);
-
-        &:hover {
-          background: #f4f5f7;
-        }
-      }
-    }
-
-    // error messages — form-level (.form-field__errors) and per-field
-    // (.form-error-list, rendered by <form-errors>)
-    .form-field__errors,
-    .form-error-list {
-      list-style: none;
-      margin: 8px 0 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-
-      li {
-        @include typoFormError;
-      }
-    }
-
-    &__consent {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 24px 0 0;
-      cursor: pointer;
-
-      // custom checkbox so the error state is a single border (not a ring around the native box)
-      input[type="checkbox"] {
-        appearance: none;
-        -webkit-appearance: none;
-        margin: 0;
-        width: 18px;
-        height: 18px;
-        flex: 0 0 auto;
-        border: 1px solid var(--color-dark);
-        background: #fff;
-        cursor: pointer;
-        position: relative;
-
-        &:checked::after {
-          content: "";
-          position: absolute;
-          left: 5px;
-          top: 1px;
-          width: 5px;
-          height: 10px;
-          border: solid var(--color-dark);
-          border-width: 0 2px 2px 0;
-          transform: rotate(45deg);
-        }
-      }
-
-      span {
-        font-size: 1rem;
-        line-height: 1.4em;
-        color: var(--color-dark);
-      }
-
-      // required-consent error: single red border on the checkbox + red label
-      &.has-error {
-        input[type="checkbox"] {
-          border-color: var(--color-error);
-        }
-
-        span {
-          color: var(--color-error);
-        }
-      }
-    }
-
-    &__submit {
-      width: 100%;
-      margin-top: 50px;
-      padding: 15px 30px;
-      background: transparent;
-      border: 2px solid #000;
-      border-radius: 35px;
-      color: var(--color-black);
-      font-weight: 700;
-      letter-spacing: 0.45px;
+  &__field:has(input:focus, input:not([type="hidden"]):not(:placeholder-shown), textarea:focus, textarea:not(:placeholder-shown), .contact-select.is-open, .contact-select.is-selected) {
+    label,
+    .contact-form__label {
+      top: 9px;
+      font: var(--font-weight-medium) 11px/1.4 var(--font-mono);
+      letter-spacing: .08em;
       text-transform: uppercase;
-      font-size: var(--font-size-copy);
-      line-height: 1.055em;
+    }
+  }
+
+  &__field--message label {
+    top: 12px;
+    left: 1px;
+    right: 19px;
+    padding: 8px 18px 4px;
+    border-radius: var(--radius-s) 0 0 0;
+    background: var(--color-bg);
+  }
+  &__field#{&}__field--message:has(textarea:focus, textarea:not(:placeholder-shown)) label { top: 1px; }
+
+  &__field input,
+  &__field textarea {
+    width: 100%;
+    height: 64px;
+    padding: 26px 18px 8px;
+    border: 1px solid var(--color-field-line);
+    border-radius: var(--radius-s);
+    background: transparent;
+    color: var(--color-ink);
+    font: 20px/1.4 var(--font-sans);
+    transition: border-color .15s, box-shadow .15s;
+    &::placeholder { color: transparent; }
+    &:hover { border-color: var(--color-ink); }
+    &:focus { outline: none; border-color: var(--color-ink); box-shadow: 0 0 0 1px var(--color-ink); }
+    &:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 1000px var(--color-bg) inset;
+      -webkit-text-fill-color: var(--color-ink);
+    }
+  }
+
+  &__field textarea {
+    height: 200px;
+    padding-top: 32px;
+    resize: none;
+    overflow-y: auto;
+    &::-webkit-scrollbar { width: 18px; }
+    &::-webkit-scrollbar-track { margin: 12px 0; background: transparent; }
+    &::-webkit-scrollbar-thumb {
+      border: 5px solid var(--color-bg);
+      border-radius: var(--radius-pill);
+      background: var(--color-accent);
+      box-shadow: inset 0 0 0 1px var(--color-accent-text);
+    }
+    @supports not selector(::-webkit-scrollbar) {
+      scrollbar-color: var(--color-accent) transparent;
+      scrollbar-width: thin;
+    }
+  }
+
+  .form-error-list {
+    order: 3;
+    margin: 6px 0 0;
+    padding: 0 0 0 19px;
+    list-style: none;
+    font: 13px/1.4 var(--font-mono);
+    color: var(--color-error);
+    &:empty { display: none; }
+  }
+
+  &__field.has-error input,
+  &__field.has-error textarea,
+  &__field.has-error .contact-select__trigger { border-color: var(--color-error); }
+
+  &__consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 24px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--color-muted);
+    cursor: pointer;
+
+    input[type="checkbox"] {
+      flex: none;
+      width: 28px;
+      height: 28px;
+      margin: 0;
+      border: 1px solid var(--color-field-line);
+      border-radius: 8px;
+      background: transparent center / 16px no-repeat;
+      appearance: none;
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
-
-      &:hover {
-        background: var(--color-black);
-        color: var(--color-white);
-      }
-
-      &:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
+      transition: background-color .15s, border-color .15s;
+      &:hover { border-color: var(--color-ink); }
+      &:focus-visible { @include focusRing; }
+      &:checked {
+        border-color: var(--color-accent);
+        background-color: var(--color-accent);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
       }
     }
+
+    span { padding-top: 3px; }
+    a { color: var(--color-ink); }
+    &.has-error { color: var(--color-error); input[type="checkbox"] { border-color: var(--color-error); } }
+  }
+
+  &__actions .form-error-list { padding-left: 42px; }
+
+  &__submit { margin-top: 20px; }
+  &__submit:disabled { opacity: .6; cursor: progress; }
+
+  &__success {
+    padding: 8px 0;
+    .theme-text { color: var(--color-muted); }
+  }
+
+  &__success-title { margin-bottom: 8px; font-size: 32px; letter-spacing: -.02em; }
+
+  @include screenMaxWidth($breakpointPhone) {
+    &__grid { grid-template-columns: minmax(0, 1fr); }
+  }
+}
+
+.contact-select {
+  position: relative;
+
+  &__trigger {
+    position: relative;
+    width: 100%;
+    height: 64px;
+    padding: 26px 48px 8px 18px;
+    border: 1px solid var(--color-field-line);
+    border-radius: var(--radius-s);
+    background: transparent;
+    color: var(--color-ink);
+    font: 20px/1.4 var(--font-sans);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .15s;
+    &:hover { border-color: var(--color-ink); }
+    &:focus-visible { outline: none; border-color: var(--color-ink); box-shadow: 0 0 0 1px var(--color-ink); }
+  }
+
+  &:not(.is-selected) &__value { color: var(--color-muted); }
+  &:not(.is-selected):not(.is-open) &__value { visibility: hidden; }
+  &.is-open &__trigger { border-color: var(--color-ink); box-shadow: 0 0 0 1px var(--color-ink); }
+
+  &__caret {
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    margin-top: -9px;
+    transition: transform .2s;
+  }
+  &.is-open &__caret { transform: rotate(180deg); }
+
+  &__list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    margin: 8px 0 0;
+    padding: 6px;
+    list-style: none;
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-s);
+    background: var(--color-bg);
+  }
+
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-ink);
+    font: 18px/1.4 var(--font-sans);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color .15s, color .15s;
+    &.is-active { background: var(--color-accent-hover); color: var(--color-on-accent); }
+    &.is-selected { background: var(--color-accent); color: var(--color-on-accent); }
+    &.is-active { box-shadow: inset 0 0 0 2px var(--color-on-accent); }
+  }
+
+  @include reducedMotion {
+    &__caret { transition: none; }
   }
 }

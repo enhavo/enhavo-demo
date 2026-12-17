@@ -1,0 +1,18 @@
+{% set look = block.look|default('dark') %}
+<section class="block-cta theme-section">
+    <div class="theme-container">
+        <div class="block-cta__box block-cta__box--{{ look }}">
+            <div class="block-cta__content">
+                {% if block.overline %}
+                    <p class="block-cta__overline">{{ block.overline }}</p>
+                {% endif %}
+                {% if block.text %}
+                    <p class="block-cta__text">{{ block.text|accent }}</p>
+                {% endif %}
+            </div>
+            {% if block.buttonLabel and block.buttonUrl %}
+                <a class="theme-button theme-button--{{ look == 'accent' ? 'dark' : 'accent' }}" href="{{ block.buttonUrl }}" target="{{ block.buttonTarget|default('_self') }}"{% if block.buttonTarget == '_blank' %} rel="noopener"{% endif %}>{% include 'theme/component/button-label.html.twig' with {label: block.buttonLabel, arrow: true} only %}</a>
+            {% endif %}
+        </div>
+    </div>
+</section>

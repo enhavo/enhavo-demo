@@ -10,12 +10,20 @@
             <td style="padding:32px;">
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;line-height:1.6;">
                     <tr>
-                        <td style="padding:8px 0;color:#7b8794;width:120px;vertical-align:top;">Anrede</td>
-                        <td style="padding:8px 0;font-weight:600;">{{ contact.title|default('—') }}</td>
+                        <td style="padding:8px 0;color:#7b8794;width:120px;vertical-align:top;">Name</td>
+                        <td style="padding:8px 0;font-weight:600;">{{ contact.name|default('—') }}</td>
                     </tr>
                     <tr>
-                        <td style="padding:8px 0;color:#7b8794;vertical-align:top;border-top:1px solid #f0f2f5;">Name</td>
-                        <td style="padding:8px 0;font-weight:600;border-top:1px solid #f0f2f5;">{{ contact.firstName }} {{ contact.lastName }}</td>
+                        <td style="padding:8px 0;color:#7b8794;vertical-align:top;border-top:1px solid #f0f2f5;">E-Mail</td>
+                        <td style="padding:8px 0;font-weight:600;border-top:1px solid #f0f2f5;">{{ contact.email|default('—') }}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:8px 0;color:#7b8794;vertical-align:top;border-top:1px solid #f0f2f5;">Firma</td>
+                        <td style="padding:8px 0;font-weight:600;border-top:1px solid #f0f2f5;">{{ contact.company|default('—') }}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:8px 0;color:#7b8794;vertical-align:top;border-top:1px solid #f0f2f5;">Projekttyp</td>
+                        <td style="padding:8px 0;font-weight:600;border-top:1px solid #f0f2f5;">{{ contact.projectType|default('—') }}</td>
                     </tr>
                 </table>
 

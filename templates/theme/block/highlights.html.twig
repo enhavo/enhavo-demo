@@ -1,0 +1,51 @@
+{% if block.items|length %}
+    <section class="block-highlights theme-section" aria-label="{{ block.headline|striptags|replace({'*': ''})|default('Highlights') }}" data-controller="highlights" data-highlights-interval-value="6000">
+        <div class="theme-container">
+            {% if block.headline or (block.linkLabel and block.linkUrl) %}
+                <div class="theme-section-head">
+                    {% if block.headline %}
+                        <div class="theme-h2">{{ block.headline|html_sanitize|accent }}</div>
+                    {% endif %}
+                    {% if block.linkLabel and block.linkUrl %}
+                        <a class="theme-link" href="{{ block.linkUrl }}">{{ block.linkLabel }} →</a>
+                    {% endif %}
+                </div>
+            {% endif %}
+            <div class="block-highlights__layout">
+                <div class="block-highlights__stage">
+                    {% for item in block.items %}
+                        {% if item.picture %}
+                            <img class="block-highlights__image{% if loop.first %} is-active{% endif %}" src="{{ media_url(item.picture, 'image_large') }}" srcset="{{ media_url(item.picture, 'image_medium') }} 900w, {{ media_url(item.picture, 'image_large') }} 1600w" sizes="(max-width: 860px) 100vw, 850px" alt="{{ picture_parameter(item.picture, 'alt') }}"{% if picture_parameter(item.picture, 'title') %} title="{{ picture_parameter(item.picture, 'title') }}"{% endif %} data-highlights-target="image" loading="lazy">
+                        {% endif %}
+                    {% endfor %}
+                    {% if block.items|length > 1 %}
+                        {% include 'theme/component/pause-button.html.twig' with {controller: 'highlights', class: 'block-highlights__pause'} only %}
+                    {% endif %}
+                    {% for item in block.items %}
+                        <div class="block-highlights__card" data-highlights-target="card"{% if not loop.first %} hidden{% endif %}>
+                            <div class="block-highlights__card-text">
+                                {% if item.meta %}<p class="theme-overline">{{ item.meta }}</p>{% endif %}
+                                <p class="block-highlights__card-title">{{ item.title }}</p>
+                                {% if item.text %}<p class="block-highlights__card-copy">{{ item.text }}</p>{% endif %}
+                            </div>
+                            {% if item.buttonLabel and item.buttonUrl %}
+                                <a class="theme-button theme-button--accent" href="{{ item.buttonUrl }}">{% include 'theme/component/button-label.html.twig' with {label: item.buttonLabel, arrow: true} only %}</a>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+                <ol class="block-highlights__list">
+                    {% for item in block.items %}
+                        <li class="block-highlights__entry">
+                            <button type="button" class="block-highlights__button{% if loop.first %} is-active{% endif %}" data-highlights-target="button" data-action="highlights#select" aria-pressed="{{ loop.first ? 'true' : 'false' }}">
+                                {% if item.meta %}<span class="theme-overline">{{ item.meta }}</span>{% endif %}
+                                <span class="block-highlights__entry-title">{{ item.title }}</span>
+                                <span class="block-highlights__progress" aria-hidden="true"><span class="block-highlights__bar"></span></span>
+                            </button>
+                        </li>
+                    {% endfor %}
+                </ol>
+            </div>
+        </div>
+    </section>
+{% endif %}

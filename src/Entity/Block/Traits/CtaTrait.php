@@ -3,15 +3,18 @@
 namespace App\Entity\Block\Traits;
 
 use Doctrine\ORM\Mapping\Column;
+use Enhavo\Bundle\TranslationBundle\Attribute\Translate;
 use Symfony\Component\Serializer\Annotation\Groups;
 
 trait CtaTrait
 {
     #[Column(nullable: true)]
       #[Groups(['endpoint.block'])]
+    #[Translate('text', ['allow_fallback' => true])]
     private ?string $ctaTitle = null;
     #[Column(nullable: true)]
       #[Groups(['endpoint.block'])]
+    #[Translate('text', ['allow_fallback' => true, 'allow_auto_translate' => false])]
     private ?string $ctaLink = null;
     #[Column(nullable: true)]
       #[Groups(['endpoint.block'])]

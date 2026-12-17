@@ -6,7 +6,6 @@ use App\Entity\Block\HeroBlockItem;
 use Enhavo\Bundle\FormBundle\Form\Type\PositionType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use Symfony\Component\Form\Extension\Core\Type\ColorType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -33,27 +32,13 @@ class HeroBlockItemType extends AbstractType
             ->add('look', ChoiceType::class, [
                 'expanded' => 1,
                 'choices' => [
-                    'Full' => 'full',
+                    'Primary' => 'primary',
                     'Outline' => 'outline',
+                    'Accent' => 'accent',
                 ],
             ])
 
             ->add('link', TextType::class, [
-            ])
-
-            ->add('size', ChoiceType::class, [
-                'expanded' => 1,
-                'choices' => [
-                    'Level 1' => 'level-1',
-                    'Level 2' => 'level-2',
-                    'Level 3' => 'level-3',
-                ],
-            ])
-
-            ->add('color', ChoiceType::class, [
-                'choices' => [
-                    'Grey' => 'grey',
-                ]
             ])
 
         ;

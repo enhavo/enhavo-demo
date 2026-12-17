@@ -1,0 +1,38 @@
+Block/ImageTilesBlock:
+  label: 'Image tiles'
+  groups: [ layout ]
+  block_type: true
+
+  properties:
+    items:
+      template: items
+      type_options:
+        singular: item
+        entry_class: ImageTilesBlockItem
+      relation:
+        target_entity: ImageTilesBlockItem::class
+        mapped_by: imageTilesBlock
+      form:
+        options:
+          entry_type: ImageTilesBlockItemType::class
+
+  classes:
+    Block/ImageTilesBlockItem:
+      properties:
+        id:
+          template: primary-key
+        imageTilesBlock:
+          type: ImageTilesBlock
+          nullable: true
+          relation:
+            type: ManyToOne
+            target_entity: ImageTilesBlock::class
+            inversed_by: items
+        position:
+          template: PositionType
+        picture:
+          template: picture
+        title:
+          template: text
+        text:
+          template: text

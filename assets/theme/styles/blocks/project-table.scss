@@ -1,0 +1,29 @@
+.block-project-table {
+  &__scroll {
+    overflow-x: auto;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-m);
+  }
+
+  &__table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    font-size: 16px;
+    text-align: left;
+
+    th {
+      padding: 18px 24px;
+      font: var(--font-weight-medium) 12px/1.4 var(--font-mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+
+    td { padding: 18px 24px; border-top: 1px solid var(--color-line); }
+
+    td:first-child { overflow-wrap: anywhere; }
+  }
+
+  &__area { font-family: var(--font-mono); white-space: nowrap; }
+}

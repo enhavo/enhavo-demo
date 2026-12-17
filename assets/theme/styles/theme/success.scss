@@ -26,8 +26,8 @@
     width: 84px;
     height: 84px;
     border-radius: 50%;
-    background: var(--color-dark);
-    color: var(--color-white);
+    background: var(--color-ink);
+    color: var(--color-bg);
     margin-bottom: 32px;
 
     svg {
@@ -47,7 +47,7 @@
 
   &__overline {
     display: block;
-    color: var(--color-primary);
+    color: var(--color-muted);
     margin-bottom: 16px;
   }
 
@@ -56,8 +56,8 @@
   }
 
   &__text {
-    font: var(--font-copy);
-    color: var(--color-text-primary);
+    font-size: 17px; line-height: 1.6;
+    color: var(--color-muted);
     max-width: 46ch;
     margin: 0 auto;
   }

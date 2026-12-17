@@ -1,11 +1,17 @@
-@mixin typoHeadline{font: var(--font-headline);color: var(--color-dark); letter-spacing: var(--letter-spacing-headline); text-transform: uppercase;
-  &.boldHeadline{font: var(--font-headline-bold);text-transform: uppercase;}
-}
-@mixin typoOverline{font: var(--font-overline);color: var(--color-dark); letter-spacing: var(--letter-spacing-overline); text-transform: uppercase;}
-@mixin typoFormField{color: var(--color-dark); font-size: var(--font-size-copy); font-weight: var(--font-weight-bold); line-height: 19px; letter-spacing: var(--letter-spacing-headline); text-transform: uppercase;}
-@mixin typoFormError{color: var(--color-error); font-family: var(--font-serif); font-size: 10px; font-weight: var(--font-weight-regular); line-height: 26px; letter-spacing: var(--letter-spacing-error);}
+@mixin typoOverline{font: var(--font-weight-medium) 13px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted);}
+@mixin typoMeta{font: var(--font-weight-regular) 13px/1.4 var(--font-mono); letter-spacing: .02em; text-transform: uppercase; color: var(--color-muted);}
+@mixin typoH1{font-family: var(--font-sans); font-weight: var(--font-weight-regular); font-size: clamp(48px, 7vw, 104px); line-height: 1; letter-spacing: -.03em;}
+@mixin typoH2{font-family: var(--font-sans); font-weight: var(--font-weight-regular); font-size: clamp(36px, 4.4vw, 48px); line-height: 1.1; letter-spacing: -.02em;}
+@mixin typoLead{font-size: 20px; line-height: 1.5; color: var(--color-muted);}
+@mixin serifAccent{font-family: var(--font-serif); font-style: italic; font-weight: var(--font-weight-regular); letter-spacing: -.01em;}
+@mixin focusRing{outline: 3px solid var(--color-focus); outline-offset: 2px;}
 @mixin imgPosition{position:absolute; top:0; left:0; width:100%; height:100%;}
 @mixin imgCover{@include imgPosition; object-fit: cover}
+@mixin reducedMotion{
+  @media (prefers-reduced-motion: reduce){
+    @content;
+  }
+}
 @mixin screenMaxWidth($width){
   @media screen and (max-width: $width){
     @content;

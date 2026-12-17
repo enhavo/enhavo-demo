@@ -9,7 +9,7 @@ enhavo_navigation:
                 page: 'theme/navigation/main_submenu/page.html.twig'
                 submenu: 'theme/navigation/main_submenu/submenu.html.twig'
                 link:    'theme/navigation/main_submenu/link.html.twig'
-            footer:
-                submenu: 'theme/navigation/footer/submenu.html.twig'
-                page: 'theme/navigation/footer/page.html.twig'
-                link:    'theme/navigation/footer/link.html.twig'
+            mobile:
+                submenu: 'theme/navigation/mobile/submenu.html.twig'
+                page: 'theme/navigation/mobile/page.html.twig'
+                link:    'theme/navigation/mobile/link.html.twig'

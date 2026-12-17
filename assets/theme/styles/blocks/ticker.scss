@@ -1,0 +1,59 @@
+@keyframes block-ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+.block-ticker {
+  position: relative;
+  margin: 96px 0 var(--section-space);
+  padding: 22px 0;
+  overflow: hidden;
+  border-block: 1px solid var(--color-line);
+
+  &__track {
+    display: flex;
+    font-size: 40px;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+  }
+
+  &__group {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: space-around;
+    gap: 48px;
+    min-width: 100%;
+    padding-right: 48px;
+    animation: block-ticker 30s linear infinite;
+  }
+
+  &__star { color: var(--color-accent-text); }
+
+  &.is-paused &__group { animation-play-state: paused; }
+
+  &__pause {
+    position: absolute;
+    top: 50%;
+    right: max(var(--container-padding), calc((100% - var(--container-width)) / 2 + var(--container-padding)));
+    transform: translateY(-50%);
+    @media (hover: hover) {
+      &:not(.is-paused):not(:focus-visible) { opacity: 0; }
+    }
+  }
+  @media (hover: hover) {
+    &:hover &__pause.theme-pause { opacity: 1; }
+  }
+
+  @include reducedMotion {
+    &__pause { display: none; }
+    &__group { animation: none; }
+  }
+
+  @include screenMaxWidth($breakpointPhone) {
+    margin-top: 64px;
+    padding: 16px 0;
+    &__track { font-size: 30px; }
+    &__group { gap: 32px; padding-right: 32px; }
+  }
+}

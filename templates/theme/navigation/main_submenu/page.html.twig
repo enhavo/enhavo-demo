@@ -1,6 +1,6 @@
 <li class="main-nav__subitem">
     {% if node.subject.url|default %}
-        <a class="main-nav__sublink" href="{{ node.subject.url }}">{{ node.label }}</a>
+        <a class="main-nav__sublink" href="{{ node.subject.url }}"{% if node.subject.url|default == app.request.pathInfo %} aria-current="page"{% endif %}>{{ node.label }}</a>
     {% else %}
         <span class="main-nav__sublink">{{ node.label }}</span>
     {% endif %}

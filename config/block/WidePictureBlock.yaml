@@ -1,0 +1,8 @@
+Block/WidePictureBlock:
+  label: 'Wide picture'
+  groups: [ layout ]
+  block_type: true
+
+  properties:
+    picture:
+      template: picture

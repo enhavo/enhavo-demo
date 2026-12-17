@@ -1,149 +1,432 @@
 # Demo pages loaded by App\DataFixtures\ORM\PageFixture.
-# Each entry becomes a public Page with a route.
+# Each entry becomes a public Page with a route.auch
 #
 # `blocks:` seeds block content into the page's content area (stored in the DB).
 # Each block `type` must match a key in config/packages/enhavo_block.yaml AND be
-# handled in PageFixture::createBlock(). This is how you reuse a registered block
-# as fixture data — add the type here, add a builder in PageFixture if it's new.
+# handled in PageFixture::createBlock().
 #
-# Available block types: advanced_text, card, content_flex, team, quote, hero,
-# swipe_teaser, gallery_block, spacer, jobs_offer, logo_wall, nag_screen, contact.
-# (Only `hero` has a builder so far — add more in PageFixture as needed.)
+# Media paths are relative to fixtures/images/. Missing files are skipped, so the
+# fixtures load even before the ACME material has been added.
+#
+# Headlines and some short texts support *asterisks* for the serif accent font.
 - title: 'Home'
   slug: home
   url: /
+  translations:
+    de:
+      title: 'Start'
+      url: /de
   blocks:
-    - type: card
-      gradient: 'yes'
-      layouts: 'media-text'
-      media: 'card/enhavo-demo-header.jpg'
-      overline: 'Willkommen bei John Müller'
-      headline: 'Ihrem zuverlässigen Partner für glückliche Hunde!'
-      copy: 'Hallo, ich bin John, Ihr passionierter Hundebegeisterter und leidenschaftlicher Gassigeher. Obwohl ich selbst keine geeignete Wohnsituation für einen eigenen Hund habe, möchte ich meine Liebe und Sorgfalt gerne mit Ihren vierbeinigen Freunden teilen. Wenn Sie auf der Suche nach jemandem sind, der sich liebevoll um Ihren pelzigen Begleiter kümmert, sind Sie hier genau richtig!t'
-      ctaTitle: KONTAKT AUFNEHMEN
-
-    - type: spacer
-      desktop: '100'
-      tablet: '50'
-      mobile: '30'
-
-    - type: content_flex
-      layout: 'card'
-      alignment: 'center'
-      headline: 'Warum ein Gassigeher?'
+    - type: hero
+      layout: center
+      overline: 'Architecture studio — Berlin · Paris · London'
+      headline: '<h1>We design buildings *that last forever.*</h1>'
+      text: '<p>ACME is a fictional studio and the demo site of <strong>enhavo</strong>, the open-source CMS. Log in, swap every word, image and video for your own, and see how far it goes.</p>'
+      translations:
+        de:
+          overline: 'Architekturbüro — Berlin · Paris · London'
+          headline: '<h1>Wir entwerfen Gebäude, *die bleiben.*</h1>'
+          text: '<p>ACME ist ein erfundenes Architekturbüro und die Demo von <strong>enhavo</strong>, dem Open-Source-CMS. Melden Sie sich an, tauschen Sie Texte, Bilder und Videos aus und probieren Sie alles in Ruhe aus.</p>'
       items:
-        - media: 'content-flex/kartondog1.png'
-          headline: 'Zeitersparnis und Glück für Ihren Hund:'
-          copy: 'Das moderne Leben kann hektisch sein, und manchmal bleibt nicht genug Zeit, um Ihrem Hund die Aufmerksamkeit und Bewegung zu bieten, die er verdient. Durch meine Dienstleistungen als erfahrener Gassigeher können Sie sicher sein, dass Ihr Hund regelmäßige Spaziergänge und eine Extraportion Zuneigung erhält. Ein glücklicher Hund bedeutet auch ein glücklicher Besitzer!'
-        - media: 'content-flex/kartondog2.png'
-          headline: 'Flexible Betreuung nach Ihren Bedürfnissen:'
-          copy: 'Ob Sie lange Arbeitstage haben oder einfach mal eine Auszeit benötigen - ich biete flexible Betreuungszeiten an. Von kurzen Gassirunden bis hin zu halbtägiger Betreuung ist alles möglich. Sie entscheiden, was am besten zu Ihrem Zeitplan und den Bedürfnissen Ihres Hundes passt.'
-        - media: 'content-flex/kartondog3.png'
-          headline: 'Vertrauenswürdige Sorge durch erfahrene Hände:'
-          copy: 'Ihre Hunde sind Familienmitglieder, und ich behandele sie auch so. Mit meiner Erfahrung im Umgang mit verschiedenen Hunderassen und -temperamenten können Sie sich darauf verlassen, dass Ihr Liebling in sicheren Händen ist. Ich sorge nicht nur für Bewegung, sondern auch für liebevolle Aufmerksamkeit und sorgfältige Pflege.'
+        - label: 'Explore projects'
+          link: '#projects'
+          look: primary
+          translations:
+            de:
+              label: 'Projekte ansehen'
+        - label: 'Open the backend →'
+          link: '/admin'
+          target: '_blank'
+          look: outline
+          translations:
+            de:
+              label: 'Zum Backend →'
 
-    - type: spacer
-      desktop: '100'
-      tablet: '50'
-      mobile: '30'
+    - type: video_stage
+      videoDesktop: 'acme/ACME_Hero_Desktop_16x7.mp4'
+      videoMobile: 'acme/ACME_Hero_Mobile_4x5.mp4'
+      poster: 'acme/ACME_Hero_Poster.jpg'
+      posterParameters:
+        alt: 'Close-up of a hand drawing a floor plan in pencil'
+        title: 'First sketch of a floor plan'
+        alt_de: 'Nahaufnahme einer Hand, die mit Bleistift einen Grundriss zeichnet'
+        title_de: 'Erste Skizze eines Grundrisses'
+      description: 'Short film: from first sketch to finished building'
+      translations:
+        de:
+          description: 'Kurzfilm: von der ersten Skizze bis zum fertigen Gebäude'
 
-    - type: quote
-      alignment: 'center'
-      text: 'Seitdem John sich um unseren Labrador kümmert, hat sich das Energieniveau und die Lebensfreude unseres Hundes deutlich verbessert. Wir schätzen die Flexibilität und vor allem die Liebe, die er unserem pelzigen Familienmitglied entgegenbringt.'
-      author: 'Familie Müller'
-
-    - type: spacer
-      desktop: '100'
-      tablet: '50'
-      mobile: '30'
-
-    - type: form
-      text: 'Sie möchten, dass Ihr Hund von einer erfahrenen Hand und einem liebevollen Herzen betreut wird? Kontaktieren Sie mich einfach über das unten stehende Formular, und lassen Sie uns gemeinsam dafür sorgen, dass Ihr Hund die besten Spaziergänge seines Lebens hat!'
-      firstName: ''
-      disclaimerMessage: 'Hiermit erkläre ich, dass ich die AGB aufmerksam gelesen habe und dass ich. Meine Einwilligung zur Verarbeitung meiner persönlichen Daten gemäß geltender Datenschutzverordnung gebe.'
-
-    - type: spacer
-      desktop: '100'
-      tablet: '50'
-      mobile: '30'
-
-    - type: gallery_block
-      layout: 'rows'
-      amountOfColumns: '3'
-      lightBox: '1'
+    - type: ticker
       items:
-        - picture: 'gallery/dog-01.jpg'
-        - picture: 'gallery/dog-02.jpg'
-        - picture: 'gallery/dog-03.jpg'
-        - picture: 'gallery/dog-04.jpg'
-        - picture: 'gallery/dog-05.jpg'
-        - picture: 'gallery/dog-06.jpg'
+        - { text: 'Housing', translations: { de: { text: 'Wohnen' } } }
+        - { text: 'Workplace', translations: { de: { text: 'Büro' } } }
+        - { text: 'Culture', translations: { de: { text: 'Kultur' } } }
+        - { text: 'Retrofit', translations: { de: { text: 'Umbau' } } }
+        - { text: 'Landscape', translations: { de: { text: 'Freiraum' } } }
 
-    - type: spacer
-      desktop: '100'
-      tablet: '50'
-      mobile: '30'
+    - type: advanced_text
+      text: big
+      overline: 'About the studio'
+      copy: '<p>ACME plans <a href="#projects">housing</a>, <a href="#projects">workplaces</a> and <a href="#projects">retrofits</a> across Europe. We draw by hand first, build with what is already there, and stay until the keys are handed over.</p>'
+      translations:
+        de:
+          overline: 'Über uns'
+          copy: '<p>ACME plant <a href="#projects">Wohnhäuser</a>, <a href="#projects">Büros</a> und <a href="#projects">Umbauten</a> in ganz Europa. Am Anfang steht immer die Handskizze. Wir nutzen, was schon da ist, und begleiten jedes Projekt bis zur Schlüsselübergabe.</p>'
 
-    - type: quote
-      alignment: 'center'
-      text: 'In stressigen Zeiten war John eine echte Lebensretterin für uns und unseren Vierbeiner. Seine Zuverlässigkeit und die spürbare Hingabe zu den Tieren machen ihn zu unserem ersten Ansprechpartner für Hundebetreuung.'
-
-    - type: spacer
-      desktop: '100'
-      tablet: '50'
-      mobile: '30'
-
-    - type: content_flex
-      layout: 'card'
-      alignment: 'left'
+    - type: project_stack
+      headline: '<h2>Selected *projects*</h2>'
+      translations:
+        de:
+          headline: '<h2>Ausgewählte *Projekte*</h2>'
       items:
-        - media: 'content-flex/dog1.jpg'
-          headline: 'Die Sprache der Rutenwedler: Was uns der Schwanz unseres Hundes verrät'
-          copy: 'Ein Blick auf die feine Kunst der Kommunikation zwischen Hunden und Menschen - insbesondere durch die subtile Sprache der Schwänze. In meinem neuesten Blogartikel erkunden wir, was die verschiedenen Schwanzbewegungen bedeuten können und wie wir dadurch das emotionale Wohlbefinden unserer pelzigen Begleiter besser verstehen können. Von fröhlichem Wedeln bis zur aufrechten Haltung - lassen Sie uns gemeinsam die faszinierende Welt der hündischen Ausdrucksweise erkunden!'
-          ctaTitle: 'Mehr lesen'
-          ctaLink: '/blog'
-          ctaTarget: '_self'
-        - media: 'content-flex/dog 2.png'
-          headline: 'Spiegelneuronen im Spiel: Warum wir uns in unseren Hunden wiedererkennen'
-          copy: 'In diesem Artikel werfen wir einen Blick auf die erstaunliche Verbindung zwischen Mensch und Hund, die durch Spiegelneuronen geprägt ist. Entdecken Sie, wie die Emotionen und Verhaltensweisen Ihres Hundes oft ein Spiegelbild Ihrer eigenen sein können. Von Freude und Enthusiasmus bis hin zu Empathie - tauchen Sie ein in die wunderbare Welt der spiegelnden Bindung zwischen Ihnen und Ihrem besten Freund auf vier Pfoten.'
-          ctaTitle: 'Mehr lesen'
-          ctaLink: '/blog'
-          ctaTarget: '_self'
-        - media: 'content-flex/dog3.png'
-          headline: 'Die Kunst der Gelassenheit: Was wir von Hunden über Entschleunigung lernen können'
-          copy: 'Unsere hektische Welt könnte eine Seite aus dem Buch der Hunde über Gelassenheit nehmen. In diesem Blogartikel erkunden wir, wie Hunde uns mit ihrer natürlichen Fähigkeit zur Entschleunigung inspirieren können. Von entspannten Spaziergängen bis hin zu ruhigen Augenblicken des Innehaltens - lassen Sie uns gemeinsam die Lehren der Gelassenheit von unseren treuen Gefährten lernen und in unseren eigenen Alltag integrieren.'
-          ctaTitle: 'Mehr lesen'
-          ctaLink: '/blog'
-          ctaTarget: '_self'
+        - picture: 'acme/Home_Haus_am_Kanal.png'
+          pictureParameters:
+            alt: 'Five-storey brick and timber apartment building with planted balconies on a canal, the Berlin TV tower in the background'
+            title: 'Haus am Kanal, Berlin'
+            alt_de: 'Fünfgeschossiges Wohnhaus aus Backstein und Holz mit begrünten Balkonen an einem Kanal, im Hintergrund der Berliner Fernsehturm'
+            title_de: 'Haus am Kanal, Berlin'
+          title: 'Haus am Kanal'
+          meta: 'Berlin · Housing · 2025'
+          translations:
+            de:
+              title: 'Haus am Kanal'
+              meta: 'Berlin · Wohnen · 2025'
+        - picture: 'acme/Home_Pariser_Loftbuero.png'
+          pictureParameters:
+            alt: 'Bright loft office with long wooden tables, tall steel-framed windows and a view of Parisian facades'
+            title: 'Atelier Belleville, Paris'
+            alt_de: 'Helles Loftbüro mit langen Holztischen, hohen Stahlfenstern und Blick auf Pariser Fassaden'
+            title_de: 'Atelier Belleville, Paris'
+          title: 'Atelier Belleville'
+          meta: 'Paris · Workplace · 2024'
+          translations:
+            de:
+              title: 'Atelier Belleville'
+              meta: 'Paris · Büro · 2024'
+        - picture: 'acme/Home_Industriedenkmal_Glas-Erweiterung.png'
+          pictureParameters:
+            alt: 'Old brick industrial building with arched windows and a new two-storey extension in glass and steel'
+            title: 'Old Print Works, London'
+            alt_de: 'Altes Industriegebäude aus Backstein mit Bogenfenstern und neuem zweigeschossigem Anbau aus Glas und Stahl'
+            title_de: 'Old Print Works, London'
+          title: 'Old Print Works'
+          meta: 'London · Retrofit · 2026'
+          translations:
+            de:
+              title: 'Old Print Works'
+              meta: 'London · Umbau · 2026'
 
-    - type: spacer
-      desktop: '100'
-      tablet: '50'
-      mobile: '30'
+    - type: project_table
+      headline: '<h2>On the *drawing board*</h2>'
+      translations:
+        de:
+          headline: '<h2>Gerade in *Arbeit*</h2>'
+      items:
+        - { project: 'Schule am Park', city: 'Berlin', type: 'Education', area: '4,200 m²', status: planning, translations: { de: { project: 'Schule am Park', city: 'Berlin', type: 'Bildung', area: '4.200 m²' } } }
+        - { project: 'Quai Nord Offices', city: 'Paris', type: 'Workplace', area: '7,800 m²', status: construction, translations: { de: { project: 'Quai Nord Offices', city: 'Paris', type: 'Büro', area: '7.800 m²' } } }
+        - { project: 'Hackney Yard Homes', city: 'London', type: 'Housing', area: '5,600 m²', status: completed, translations: { de: { project: 'Hackney Yard Homes', city: 'London', type: 'Wohnen', area: '5.600 m²' } } }
+
+    - type: steps
+      headline: '<h2>How we *work*</h2>'
+      translations:
+        de:
+          headline: '<h2>So gehen wir *vor*</h2>'
+      items:
+        - { title: 'Listen', text: 'Site visits, brief and budget.', translations: { de: { title: 'Zuhören', text: 'Wir klären Ort, Wünsche und Budget.' } } }
+        - { title: 'Sketch', text: 'Ideas on paper, then in models.', translations: { de: { title: 'Entwerfen', text: 'Erst auf Papier, dann im Modell.' } } }
+        - { title: 'Plan', text: 'Permits, details, costs.', translations: { de: { title: 'Planen', text: 'Genehmigungen, Details und Kosten.' } } }
+        - { title: 'Build', text: 'On site every week.', translations: { de: { title: 'Bauen', text: 'Wir sind jede Woche vor Ort.' } } }
+        - { title: 'Hand over', text: 'Keys, manuals, a year of care.', translations: { de: { title: 'Übergeben', text: 'Schlüssel, Unterlagen und ein Jahr Betreuung.' } } }
+
+    - type: cta
+      look: dark
+      overline: 'This is a demo'
+      text: 'One website, two languages, all managed with *enhavo*. Everything here is yours to edit.'
+      buttonLabel: 'Log in to the demo'
+      buttonUrl: '/admin'
+      buttonTarget: '_blank'
+      translations:
+        de:
+          overline: 'Das ist eine Demo'
+          text: 'Eine Website, zwei Sprachen, alles mit *enhavo* gepflegt. Hier dürfen Sie alles verändern.'
+          buttonLabel: 'Zur Demo'
+
+- title: 'Studio'
+  slug: studio
+  url: /studio
+  translations:
+    de:
+      title: 'Studio'
+      url: /de/studio
+  blocks:
+    - type: hero
+      layout: split
+      overline: 'Studio'
+      headline: '<h1>People who *draw first.*</h1>'
+      text: '<p>Architects, engineers and model builders in three cities. We start every project with a pencil and finish it on site.</p>'
+      translations:
+        de:
+          overline: 'Studio'
+          headline: '<h1>Am Anfang steht *der Stift.*</h1>'
+          text: '<p>Architektur, Ingenieurwesen und Modellbau unter einem Dach, und das in drei Städten. Wir begleiten jedes Projekt von der ersten Skizze bis auf die Baustelle.</p>'
+
+    - type: image_tiles
+      items:
+        - picture: 'acme/Studio_Architektin_Gebaeudefassade.png'
+          pictureParameters:
+            alt: 'Hands drawing a building with trees in pencil on tracing paper, with rulers and a cup of coffee alongside'
+            title: 'Hand sketch at the drawing table'
+            alt_de: 'Hände zeichnen mit Bleistift ein Gebäude mit Bäumen auf Transparentpapier, daneben Lineale und eine Tasse Kaffee'
+            title_de: 'Handskizze am Zeichentisch'
+          title: 'Paper *before* pixels'
+          text: 'Every idea starts as a hand sketch on the big table.'
+          translations:
+            de:
+              title: 'Erst Papier, *dann Pixel*'
+              text: 'Jede Idee beginnt mit einer Skizze am großen Tisch.'
+        - picture: 'acme/Studio_Industrierohbau.png'
+          pictureParameters:
+            alt: 'Empty industrial hall with bare concrete, tall windows, scaffolding and stacked timber'
+            title: 'Industrial hall during conversion'
+            alt_de: 'Leere Industriehalle mit rohem Beton, hohen Fenstern, Gerüst und gestapeltem Holz'
+            title_de: 'Industriehalle während des Umbaus'
+          title: 'Keep what is *there*'
+          text: 'The greenest building is often the one that already stands.'
+          translations:
+            de:
+              title: 'Nutzen, was *da ist*'
+              text: 'Am nachhaltigsten ist oft das Gebäude, das schon steht.'
+        - picture: 'acme/Studio_Architekturmodell.png'
+          pictureParameters:
+            alt: 'White architectural model of an apartment building with wooden details and small trees on a desk'
+            title: 'Model of an apartment building'
+            alt_de: 'Weißes Architekturmodell eines Wohnhauses mit Holzdetails und kleinen Bäumen auf einem Schreibtisch'
+            title_de: 'Modell eines Wohnhauses'
+          title: 'On site, *every week*'
+          text: 'We stay until the keys are handed over, and a year after.'
+          translations:
+            de:
+              title: 'Jede Woche *vor Ort*'
+              text: 'Wir begleiten den Bau bis zur Schlüsselübergabe und sind auch im Jahr danach für Sie da.'
+
+    - type: highlights
+      headline: '<h2>Coming *up*</h2>'
+      translations:
+        de:
+          headline: '<h2>Demnächst *bei uns*</h2>'
+      items:
+        - picture: 'acme/Studio_Architekturabend_Modellbau.png'
+          pictureParameters:
+            alt: 'Guests with wine glasses look at white architectural models on a long table in the evening'
+            title: 'Open Studio Night at ACME'
+            alt_de: 'Gäste mit Weingläsern betrachten abends weiße Architekturmodelle auf einem langen Tisch'
+            title_de: 'Offenes Studio bei ACME'
+          meta: 'Berlin · 23 Jan 2027 · 18:00'
+          title: 'Open Studio Night'
+          text: 'Models, drawings and drinks in our Berlin studio. Everyone is welcome.'
+          buttonLabel: 'Register'
+          buttonUrl: '/contact'
+          translations:
+            de:
+              meta: 'Berlin · 23. Jan. 2027 · 18:00 Uhr'
+              title: 'Offenes Studio'
+              text: 'Modelle, Zeichnungen und Getränke in unserem Berliner Studio. Kommen Sie gern vorbei.'
+              buttonLabel: 'Anmelden'
+              buttonUrl: '/de/kontakt'
+        - picture: 'acme/Studio_Industrierohbau.png'
+          pictureParameters:
+            alt: 'Empty industrial hall with bare concrete, tall windows, scaffolding and stacked timber'
+            title: 'Industrial hall during conversion'
+            alt_de: 'Leere Industriehalle mit rohem Beton, hohen Fenstern, Gerüst und gestapeltem Holz'
+            title_de: 'Industriehalle während des Umbaus'
+          meta: 'Paris · 11 Feb 2027 · 19:00'
+          title: 'Lecture: Building with what is there'
+          text: 'Our Paris partners on retrofit, reuse and why demolition is rarely the answer.'
+          buttonLabel: 'Save a seat'
+          buttonUrl: '/contact'
+          translations:
+            de:
+              meta: 'Paris · 11. Feb. 2027 · 19:00 Uhr'
+              title: 'Vortrag: Bauen im Bestand'
+              text: 'Unser Pariser Team spricht über Umbau, Wiederverwendung und gute Gründe gegen den Abriss.'
+              buttonLabel: 'Platz reservieren'
+              buttonUrl: '/de/kontakt'
+        - picture: 'acme/Shop_Bogengalerie.png'
+          pictureParameters:
+            alt: 'Pencil drawing of a building with a row of tall arches, hung on a wall with two clips'
+            title: 'Pencil drawing of an arcade'
+            alt_de: 'Bleistiftzeichnung eines Gebäudes mit einer Reihe hoher Bögen, mit zwei Klammern an der Wand befestigt'
+            title_de: 'Bleistiftzeichnung einer Bogengalerie'
+          meta: 'London · 4 Mar 2027'
+          title: 'Exhibition: Paper before pixels'
+          text: 'Fifty hand sketches from ten years of ACME projects, shown for four weeks.'
+          buttonLabel: 'Plan your visit'
+          buttonUrl: '/contact'
+          translations:
+            de:
+              meta: 'London · 4. März 2027'
+              title: 'Ausstellung: Erst Papier, dann Pixel'
+              text: 'Vier Wochen lang zeigen wir fünfzig Handskizzen aus zehn Jahren ACME.'
+              buttonLabel: 'Besuch planen'
+              buttonUrl: '/de/kontakt'
+
+    - type: icon_list
+      headline: '<h2>What we *build*</h2>'
+      translations:
+        de:
+          headline: '<h2>Was wir *bauen*</h2>'
+      items:
+        - { icon: house, title: 'Housing', text: 'Apartments, co-living and family homes.', translations: { de: { title: 'Wohnen', text: 'Wohnungen, Co-Living und Einfamilienhäuser.' } } }
+        - { icon: office, title: 'Workplace', text: 'Offices people actually want to go to.', translations: { de: { title: 'Büro', text: 'Räume, in denen man gerne arbeitet.' } } }
+        - { icon: culture, title: 'Culture', text: 'Schools, libraries and venues.', translations: { de: { title: 'Kultur', text: 'Schulen, Bibliotheken und Veranstaltungsorte.' } } }
+        - { icon: retrofit, title: 'Retrofit', text: 'New life for old structures.', translations: { de: { title: 'Umbau', text: 'Neues Leben in alten Mauern.' } } }
+        - { icon: interior, title: 'Interiors', text: 'Rooms, furniture and light.', translations: { de: { title: 'Innenarchitektur', text: 'Räume, Möbel und Licht.' } } }
+        - { icon: landscape, title: 'Landscape', text: 'Courtyards, roofs and public squares.', translations: { de: { title: 'Freiraum', text: 'Höfe, Dachgärten und öffentliche Plätze.' } } }
 
     - type: team
-      overline: 'Im Team für das Wohlbefinden Ihrer Vierbeiner:'
-      headline: 'Neben mir stehen Ihnen auch meine ebenso hundebegeisterten Partner zur Verfügung, um sicherzustellen, dass Ihr pelziger Freund die bestmögliche Betreuung und Liebe erhält.'
+      headline: '<h2>The *team*</h2>'
+      translations:
+        de:
+          headline: '<h2>Unser *Team*</h2>'
       items:
-        - picture: 'team/person1.png'
-          firstName: 'John'
-          lastName: 'Müller'
-          phone: '+49 (0) 89 1234 5678 90'
-          email: 'hello@vonhundeundmenschen.com'
-        - picture: 'team/person2.png'
-          firstName: 'Anke'
-          lastName: 'Müller'
-          phone: '+49 (0) 89 1234 5678 90'
-          email: 'hello@vonhundeundmenschen.com'
-        - picture: 'team/person3.png'
-          firstName: 'Jack'
-          lastName: 'block'
-          phone: '+49 (0) 89 1234 5678 90'
-          email: 'hello@vonhundeundmenschen.com'
+        - { firstName: 'Lena', lastName: 'Hartmann', role: 'Partner · Berlin', picture: 'acme/Team_Architektin.png', pictureParameters: { alt: 'Lena Hartmann in a dark jumper, standing in the studio among architectural models', title: 'Lena Hartmann', alt_de: 'Lena Hartmann im dunklen Pullover, im Studio zwischen Architekturmodellen', title_de: 'Lena Hartmann' }, translations: { de: { role: 'Büroleitung · Berlin' } } }
+        - { firstName: 'Camille', lastName: 'Moreau', role: 'Partner · Paris', picture: 'acme/Team_Construction.png', pictureParameters: { alt: 'Camille Moreau in a denim shirt, holding a white hard hat on a building site', title: 'Camille Moreau', alt_de: 'Camille Moreau im Jeanshemd mit weißem Schutzhelm unter dem Arm auf einer Baustelle', title_de: 'Camille Moreau' }, translations: { de: { role: 'Büroleitung · Paris' } } }
+        - { firstName: 'James', lastName: 'Okafor', role: 'Partner · London', picture: 'acme/Team_Architekt.png', pictureParameters: { alt: 'James Okafor with glasses and a white shirt, arms crossed in front of a wall of sketches', title: 'James Okafor', alt_de: 'James Okafor mit Brille und weißem Hemd, die Arme verschränkt, vor einer Wand mit Skizzen', title_de: 'James Okafor' }, translations: { de: { role: 'Büroleitung · London' } } }
+        - { firstName: 'Jonas', lastName: 'Hoffi', role: 'Head of models', picture: 'acme/Team_Atelier.png', pictureParameters: { alt: 'Jonas Hoffi in a work apron, holding a small architectural model in the workshop', title: 'Jonas Hoffi', alt_de: 'Jonas Hoffi mit Arbeitsschürze und einem kleinen Architekturmodell in den Händen in der Werkstatt', title_de: 'Jonas Hoffi' }, translations: { de: { role: 'Leitung Modellbau' } } }
 
-    - type: spacer
-      desktop: '100'
-      tablet: '50'
-      mobile: '30'
+    - type: faq
+      headline: '<h2>Questions, *answered*</h2>'
+      translations:
+        de:
+          headline: '<h2>Häufige *Fragen*</h2>'
+      items:
+        - question: 'Is ACME a real studio?'
+          answer: '<p>No. ACME is the demo site of enhavo. Every project, person and text here is made up, so you can replace it with your own.</p>'
+          translations:
+            de:
+              question: 'Gibt es ACME wirklich?'
+              answer: '<p>Nein, ACME ist die Demo von enhavo. Projekte, Personen und Texte sind erfunden. Sie können alles durch eigene Inhalte ersetzen.</p>'
+        - question: 'Can I upload my own images and videos?'
+          answer: '<p>Yes. Log in to the demo, open the media library and drop in your files. They appear on the site right away.</p>'
+          translations:
+            de:
+              question: 'Kann ich eigene Bilder und Videos hochladen?'
+              answer: '<p>Ja. Melden Sie sich in der Demo an und laden Sie Ihre Dateien in die Mediathek. Danach können Sie sie auf der Website einsetzen.</p>'
+        - question: 'Which languages does the site support?'
+          answer: '<p>English and German. You can add translations directly in the backend.</p>'
+          translations:
+            de:
+              question: 'In welchen Sprachen gibt es die Website?'
+              answer: '<p>Auf Deutsch und Englisch. Übersetzungen lassen sich direkt im Backend eintragen.</p>'
+        - question: 'How does a project with ACME start?'
+          answer: '<p>With a site visit and a conversation about budget, time and what the building should do.</p>'
+          translations:
+            de:
+              question: 'Wie startet ein Projekt mit ACME?'
+              answer: '<p>Mit einem Treffen vor Ort. Dort sprechen wir über Ihr Budget, den Zeitplan und Ihre Wünsche an das Gebäude.</p>'
+        - question: 'Is the demo reset?'
+          answer: '<p>Yes. All changes are reset regularly, so every visitor starts with a clean demo.</p>'
+          translations:
+            de:
+              question: 'Wird die Demo zurückgesetzt?'
+              answer: '<p>Ja, regelmäßig. So finden alle eine aufgeräumte Demo vor.</p>'
 
+    - type: cta
+      look: accent
+      text: 'Planning something? *Let''s talk.*'
+      buttonLabel: 'Get in touch'
+      buttonUrl: '/contact'
+      translations:
+        de:
+          text: 'Sie haben etwas vor? *Erzählen Sie uns davon.*'
+          buttonLabel: 'Kontakt aufnehmen'
+          buttonUrl: '/de/kontakt'
 
+- title: 'Contact'
+  slug: contact
+  url: /contact
+  translations:
+    de:
+      title: 'Kontakt'
+      url: /de/kontakt
+  blocks:
+    - type: hero
+      layout: left
+      overline: 'Contact'
+      headline: '<h1>Let''s talk about *your building.*</h1>'
+      text: '<p>Tell us about the site, the budget and the timeline. A partner from the nearest office will get back to you, usually with a first sketch of questions.</p>'
+      translations:
+        de:
+          overline: 'Kontakt'
+          headline: '<h1>Was möchten *Sie bauen?*</h1>'
+          text: '<p>Schicken Sie uns eine Nachricht zu Ihrem Grundstück, Budget und Zeitplan. Unser Büro in Ihrer Nähe nimmt dann Kontakt mit Ihnen auf.</p>'
+
+    - type: form
+      disclaimerMessage: 'I agree that ACME may use my details to answer this request. I understand that this is a demo and that anyone who logs in to the enhavo backend can read my details for up to 24 hours. <a href="/privacy" target="_blank">Privacy policy</a>'
+      translations:
+        de:
+          disclaimerMessage: 'Ich bin einverstanden, dass ACME meine Angaben verwendet, um meine Anfrage zu beantworten. Mir ist bewusst, dass dies eine Demo ist und alle, die sich im enhavo-Backend anmelden, meine Angaben bis zu 24 Stunden lang lesen können. <a href="/de/datenschutz" target="_blank">Datenschutzerklärung</a>'
+      offices:
+        - { city: 'Berlin', address: 'Kanalstraße 12, 10997 Berlin', phone: '+49 30 1234 5678', email: 'berlin@acme.example', translations: { de: { city: 'Berlin' } } }
+        - { city: 'Paris', address: '18 Rue de Belleville, 75020 Paris', phone: '+33 1 23 45 67 89', email: 'paris@acme.example', translations: { de: { city: 'Paris' } } }
+        - { city: 'London', address: '7 Print Works Yard, E8 3RL London', phone: '+44 20 1234 5678', email: 'london@acme.example', translations: { de: { city: 'London' } } }
+
+    - type: wide_picture
+      picture: 'acme/Kontakt_Schaufenster.png'
+      pictureParameters:
+        alt: 'ACME studio at dusk with lit shop windows full of models, a bench and a bicycle outside'
+        title: 'The ACME studio from the street'
+        alt_de: 'Das ACME-Studio in der Dämmerung mit beleuchteten Schaufenstern voller Modelle, davor eine Bank und ein Fahrrad'
+        title_de: 'Das ACME-Studio von der Straße'
+
+- title: 'Imprint'
+  slug: imprint
+  url: /imprint
+  translations:
+    de:
+      title: 'Impressum'
+      url: /de/impressum
+  blocks:
+    - type: hero
+      layout: left
+      overline: 'Legal'
+      headline: '<h1>Imprint</h1>'
+      text: '<p>ACME is a fictional studio. WE ARE INDEED GmbH is responsible for this demo.</p>'
+      translations:
+        de:
+          overline: 'Rechtliches'
+          headline: '<h1>Impressum</h1>'
+          text: '<p>ACME ist ein fiktives Architekturbüro. Verantwortlich für diese Demo ist die WE ARE INDEED GmbH.</p>'
+
+    - type: advanced_text
+      text: simple
+      copy: '<h2>Information according to § 5 DDG (German Digital Services Act)</h2><p>WE ARE INDEED GmbH<br>Hauptstraße 1a<br>82256 Fürstenfeldbruck<br>Germany</p><h2>Managing directors</h2><p>Janina Hollmann, Michael Kellermann, Gerhard Seidel, Johannes Hollmann</p><h2>Contact</h2><p>Phone: <a href="tel:+4981413630956">+49 8141 3630956</a><br>Email: <a href="mailto:hello@weareindeed.com">hello@weareindeed.com</a></p><h2>Register and VAT</h2><p>Commercial register number: HRB 229056<br>VAT ID: DE 815691383</p><h2>Liability for content</h2><p>As a service provider, we are responsible for our own content on these pages under general law in accordance with § 7 (1) DDG. Under §§ 8 to 10 DDG, however, we are not obliged to monitor third-party information that is transmitted or stored, or to look for circumstances that indicate illegal activity.</p><p>Obligations to remove or block the use of information under general law remain unaffected. Liability in this respect is only possible from the moment we become aware of a specific infringement. If we become aware of such infringements, we will remove the content immediately.</p><h2>Liability for links</h2><p>Our site contains links to external third-party websites whose content we cannot influence. We therefore cannot accept any liability for this external content. The provider or operator of the linked pages is always responsible for their content. The linked pages were checked for possible legal violations at the time of linking. No illegal content was apparent at that time.</p><p>Permanent monitoring of the linked pages is not reasonable without concrete evidence of an infringement. If we become aware of any infringements, we will remove such links immediately.</p><h2>Copyright</h2><p>The content and works created by the site operators on these pages are subject to German copyright law. Reproduction, editing, distribution and any kind of use beyond the limits of copyright law require the written consent of the respective author or creator. Downloads and copies of this site are permitted for private, non-commercial use only.</p><p>Where content on this site was not created by the operator, the copyrights of third parties are respected. In particular, third-party content is marked as such. Should you nevertheless become aware of a copyright infringement, please let us know. If we become aware of any infringements, we will remove such content immediately.</p><p>Source: <a href="https://www.e-recht24.de/muster-disclaimer.html" target="_blank" rel="noopener">eRecht24</a> (German)</p>'
+      translations:
+        de:
+          copy: '<h2>Angaben gemäß § 5 DDG</h2><p>WE ARE INDEED GmbH<br>Hauptstraße 1a<br>82256 Fürstenfeldbruck<br>Deutschland</p><h2>Geschäftsführung</h2><p>Janina Hollmann, Michael Kellermann, Gerhard Seidel, Johannes Hollmann</p><h2>Kontakt</h2><p>Telefon: <a href="tel:+4981413630956">08141 3630956</a><br>E-Mail: <a href="mailto:hello@weareindeed.com">hello@weareindeed.com</a></p><h2>Register und Umsatzsteuer</h2><p>Registernummer: HRB 229056<br>USt-IdNr.: DE 815691383</p><h2>Haftung für Inhalte</h2><p>Als Diensteanbieter sind wir gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.</p><p>Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.</p><h2>Haftung für Links</h2><p>Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar.</p><p>Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen.</p><h2>Urheberrecht</h2><p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet.</p><p>Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.</p><p>Quellverweis: <a href="https://www.e-recht24.de/muster-disclaimer.html" target="_blank" rel="noopener">eRecht24</a></p>'
+
+- title: 'Privacy policy'
+  slug: privacy
+  url: /privacy
+  translations:
+    de:
+      title: 'Datenschutz'
+      url: /de/datenschutz
+  blocks:
+    - type: hero
+      layout: left
+      overline: 'Legal'
+      headline: '<h1>Privacy *policy*</h1>'
+      text: '<p>Which data this demo stores, and why.</p>'
+      translations:
+        de:
+          overline: 'Rechtliches'
+          headline: '<h1>Datenschutz</h1>'
+          text: '<p>Welche Daten diese Demo speichert und warum.</p>'
+
+    - type: advanced_text
+      text: simple
+      copy: '<h2>Who is responsible</h2><p>WE ARE INDEED GmbH<br>Hauptstraße 1a<br>82256 Fürstenfeldbruck, Germany<br>Phone: <a href="tel:+4981413630956">+49 8141 3630956</a><br>Email: <a href="mailto:hello@weareindeed.com">hello@weareindeed.com</a></p><h2>General information</h2><p>You can usually use our website without providing any personal data. Where personal data (such as your name or email address) is collected on our pages, this is always done on a voluntary basis as far as possible. This data will not be passed on to third parties without your explicit consent. Please also read the notes on this demo and on the contact form.</p><p>Please note that data transmission over the internet (for example when communicating by email) can have security gaps. Complete protection of data against access by third parties is not possible. For highly confidential information we therefore recommend sending it by post.</p><p>We expressly object to the use of the contact details published in our imprint by third parties for sending advertising and information material that has not been explicitly requested.</p><h2>About this demo</h2><p>This website is a public demo of the content management system enhavo. Anyone can log in to the <a href="/admin" target="_blank" rel="noopener">enhavo backend</a> and see all content and form entries stored there. Please do not enter any real personal data and do not upload confidential files.</p><h2>Contact form</h2><p>When you submit the contact form, we store your details (name, email address, message and, if provided, company and project type) in the database of this website in order to handle your request. The legal basis is your consent under Art. 6 (1) (a) GDPR. You can withdraw it at any time with effect for the future by sending us an informal message.</p><p>Your details can be read for up to 24 hours by anyone who logs in to the enhavo backend. They are then deleted when the database is reset, which happens every day.</p><h2>Storage period</h2><p>The database of this demo is reset every day. This deletes all form entries and all content changed in the backend.</p><p>Access data recorded on the server when you visit the website is stored for 30 days and then deleted.</p><h2>Cookies and local storage</h2><p>This website sets one technically necessary cookie ("PHPSESSID"). It contains a randomly generated identification number, the session ID. We do not use cookies for advertising or statistics.</p><p>When you switch between day and night mode, your browser remembers your choice in its local storage ("acme-theme"). This information is not sent to us.</p><p>You can delete or block cookies and local storage in your browser at any time. Some features may then not work properly.</p><h2>Fonts and scripts</h2><p>We deliver fonts, images, videos and JavaScript files from our own server. No data is transferred to external providers for this when you visit the website.</p><h2>Access, correction, deletion</h2><p>You have the right at any time to receive information free of charge about your stored personal data, its origin and recipients and the purpose of the processing, as well as the right to have this data corrected, blocked or deleted. Your data will then be deleted unless statutory regulations prevent this.</p><p>If you have any questions about personal data, you can contact us at any time at the address given in the <a href="/imprint">imprint</a>. You also have the right to lodge a complaint with a data protection supervisory authority.</p>'
+      translations:
+        de:
+          copy: '<h2>Verantwortlich</h2><p>WE ARE INDEED GmbH<br>Hauptstraße 1a<br>82256 Fürstenfeldbruck<br>Telefon: <a href="tel:+4981413630956">08141 3630956</a><br>E-Mail: <a href="mailto:hello@weareindeed.com">hello@weareindeed.com</a></p><h2>Allgemeines</h2><p>Die Nutzung unserer Webseite ist in der Regel ohne Angabe personenbezogener Daten möglich. Soweit auf unseren Seiten personenbezogene Daten (beispielsweise Name oder E-Mail-Adresse) erhoben werden, erfolgt dies, soweit möglich, stets auf freiwilliger Basis. Diese Daten werden ohne Ihre ausdrückliche Zustimmung nicht an Dritte weitergegeben. Bitte beachten Sie dazu die Hinweise zur Demo und zum Kontaktformular.</p><p>Wir weisen darauf hin, dass die Datenübertragung im Internet (zum Beispiel bei der Kommunikation per E-Mail) Sicherheitslücken aufweisen kann. Ein lückenloser Schutz der Daten vor dem Zugriff durch Dritte ist nicht möglich, sodass wir Ihnen bei Informationen mit hohem Geheimhaltungsbedürfnis den Postweg empfehlen.</p><p>Der Nutzung von im Rahmen der Impressumspflicht veröffentlichten Kontaktdaten durch Dritte zur Übersendung von nicht ausdrücklich angeforderter Werbung und Informationsmaterialien wird hiermit ausdrücklich widersprochen.</p><h2>Hinweis zur Demo</h2><p>Diese Webseite ist eine öffentliche Demo des Content-Management-Systems enhavo. Jeder kann sich im <a href="/admin" target="_blank" rel="noopener">enhavo-Backend</a> anmelden und dort alle gespeicherten Inhalte und Formulareinträge sehen. Bitte geben Sie deshalb keine echten personenbezogenen Daten ein und laden Sie keine vertraulichen Dateien hoch.</p><h2>Kontaktformular</h2><p>Wenn Sie das Kontaktformular absenden, speichern wir Ihre Angaben (Name, E-Mail-Adresse, Nachricht sowie, falls angegeben, Firma und Projekttyp) in der Datenbank dieser Webseite, um Ihre Anfrage zu bearbeiten. Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Sie können sie jederzeit mit Wirkung für die Zukunft widerrufen, eine formlose Nachricht an uns genügt.</p><p>Ihre Angaben sind bis zu 24 Stunden lang für alle lesbar, die sich im enhavo-Backend anmelden. Danach werden sie mit dem täglichen Zurücksetzen der Datenbank gelöscht.</p><h2>Speicherdauer</h2><p>Die Datenbank dieser Demo wird jeden Tag zurückgesetzt. Dabei werden alle Formulareinträge und alle im Backend geänderten Inhalte gelöscht.</p><p>Zugriffsdaten, die beim Aufruf der Webseite auf dem Server anfallen, speichern wir 30 Tage lang. Danach werden sie gelöscht.</p><h2>Cookies und lokaler Speicher</h2><p>Diese Webseite setzt ein technisch notwendiges Cookie („PHPSESSID“). Es enthält eine zufällig erzeugte Identifikationsnummer, die sogenannte Session-ID. Wir verwenden keine Cookies für Werbung oder Statistik.</p><p>Wenn Sie zwischen Tag- und Nachtmodus wechseln, merkt sich Ihr Browser die Auswahl im lokalen Speicher („acme-theme“). Diese Angabe wird nicht an uns übertragen.</p><p>Sie können Cookies und lokalen Speicher jederzeit in Ihrem Browser löschen oder blockieren. Dann funktionieren unter Umständen nicht alle Angebote störungsfrei.</p><h2>Schriften und Skripte</h2><p>Schriftarten, Bilder, Videos und JavaScript-Dateien liefern wir von unserem eigenen Server aus. Beim Aufruf der Webseite werden dafür keine Daten an externe Anbieter übertragen.</p><h2>Auskunft, Berichtigung, Löschung</h2><p>Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger und den Zweck der Datenverarbeitung sowie ein Recht auf Berichtigung, Sperrung oder Löschung dieser Daten. Ihre Daten werden dann gelöscht, falls dem nicht gesetzliche Regelungen entgegenstehen.</p><p>Hierzu sowie zu weiteren Fragen zum Thema personenbezogene Daten können Sie sich jederzeit über die im <a href="/de/impressum">Impressum</a> angegebene Adresse an uns wenden. Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren.</p>'

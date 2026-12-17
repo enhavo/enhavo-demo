@@ -1,5 +1,9 @@
 enhavo_user:
   config:
+    admin:
+      login:
+        form:
+          class: App\Form\Type\Admin\DemoLoginType
     theme:
       login:
         template: user/login/login.html.twig           # ← add this

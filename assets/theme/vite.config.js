@@ -15,7 +15,6 @@ export default defineConfig({
             'uuid/v4',
             'vuedraggable',
             'jquery',
-            'slick-carousel',
             'async',
             'pako',
             'lodash',

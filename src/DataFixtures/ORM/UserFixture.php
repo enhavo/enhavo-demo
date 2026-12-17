@@ -11,6 +11,8 @@ use Enhavo\Bundle\UserBundle\User\UserManager;
 class UserFixture extends Fixture
 {
     public const REFERENCE_ADMIN = 'user-admin';
+    public const DEMO_EMAIL = 'admin@enhavo.com';
+    public const DEMO_PASSWORD = 'admin';
 
     public function __construct(
         private readonly UserFactory $userFactory,
@@ -23,9 +25,9 @@ class UserFixture extends Fixture
         /** @var UserInterface $user */
         $user = $this->userFactory->createNew();
         $user->setEnabled(true);
-        $user->setEmail('admin@enhavo.com');
-        $user->setUsername('admin@enhavo.com');
-        $user->setPlainPassword('admin');
+        $user->setEmail(self::DEMO_EMAIL);
+        $user->setUsername(self::DEMO_EMAIL);
+        $user->setPlainPassword(self::DEMO_PASSWORD);
         $user->addRole('ROLE_SUPER_ADMIN');
 
         // UserManager::update() hashes the plain password and flushes, but does

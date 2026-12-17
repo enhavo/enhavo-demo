@@ -6,6 +6,7 @@ use App\Entity\Block\Traits\CtaTrait;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Enhavo\Bundle\BlockBundle\Entity\AbstractBlock;
+use Enhavo\Bundle\TranslationBundle\Attribute\Translate;
 use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity()]
@@ -33,6 +34,7 @@ class AdvancedTextBlock extends AbstractBlock
         nullable: true,
     )]
     #[Groups(['endpoint.block'])]
+    #[Translate('text', ['allow_fallback' => true])]
     private ?string $overline = null;
 
     #[ORM\Column(
@@ -40,6 +42,7 @@ class AdvancedTextBlock extends AbstractBlock
         nullable: true,
     )]
     #[Groups(['endpoint.block'])]
+    #[Translate('text', ['allow_fallback' => true])]
     private ?string $headline = null;
 
     #[ORM\Column(
@@ -47,6 +50,7 @@ class AdvancedTextBlock extends AbstractBlock
         nullable: true,
     )]
     #[Groups(['endpoint.block'])]
+    #[Translate('text', ['allow_fallback' => true])]
     private ?string $copy = null;
 
     public function getText(): ?string

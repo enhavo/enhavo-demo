@@ -1,6 +1,12 @@
 <footer class="site-footer">
     <div class="theme-container">
         <div class="site-footer__inner">
+            <span>{{ 'footer.claim'|trans({}, 'theme') }}</span>
+            <span class="site-footer__links">
+                {% for node in navigation.footer.nodes|default([]) %}
+                    <a href="{{ node.subject.link }}"{% if node.subject.link == app.request.pathInfo %} aria-current="page"{% endif %}{% if node.subject.target|default('_self') == '_blank' %} target="_blank" rel="noopener"{% endif %}>{{ node.label }}</a>{% if not loop.last %}<span aria-hidden="true">·</span>{% endif %}
+                {% endfor %}
+            </span>
         </div>
     </div>
 </footer>

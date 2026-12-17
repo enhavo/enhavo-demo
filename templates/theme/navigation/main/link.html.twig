@@ -1,3 +1,3 @@
-<li class="main-nav__item" data-nav-target="navItem" data-action="click->nav#activate">
-    <a class="main-nav__link" href="{{ node.subject.link }}" target="{{ node.subject.target|default('_self') }}">{{ node.label }}</a>
+<li class="main-nav__item" data-nav-target="item" data-action="mouseenter->nav#hover focusin->nav#hover">
+    <a class="main-nav__link" href="{{ node.subject.link }}"{% if node.subject.link|default == app.request.pathInfo %} aria-current="page"{% endif %} target="{{ node.subject.target|default('_self') }}">{{ node.label }}</a>
 </li>

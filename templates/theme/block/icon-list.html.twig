@@ -1,0 +1,30 @@
+{% set icons = {
+    house: '<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/>',
+    office: '<rect x="5" y="3" width="14" height="18"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1"/>',
+    culture: '<path d="M3 21h18M3 9h18L12 3zM6 9v12M10 9v12M14 9v12M18 9v12"/>',
+    retrofit: '<path d="M20 12a8 8 0 1 1-2.3-5.7L20 8.5M20 3.5v5h-5"/><rect x="9" y="10" width="6" height="6"/>',
+    interior: '<path d="M5 20v-5h14v5M7 15V10a5 5 0 0 1 10 0v5M3 20h18"/>',
+    landscape: '<path d="M2 20l7-10 5 6 3-4 5 8z"/><circle cx="17" cy="6" r="2"/>',
+} %}
+<section class="block-icon-list theme-section" data-reveal-children>
+    <div class="theme-container" data-reveal-children>
+        {% if block.headline %}
+            <div class="theme-section-head">
+                <div class="theme-h2">{{ block.headline|html_sanitize|accent }}</div>
+            </div>
+        {% endif %}
+        <ul class="block-icon-list__grid" data-reveal-children>
+            {% for item in block.items %}
+                <li class="block-icon-list__item">
+                    {% if item.icon and icons[item.icon] is defined %}
+                        <svg class="block-icon-list__icon" aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{{ icons[item.icon]|raw }}</svg>
+                    {% endif %}
+                    <div>
+                        <p class="block-icon-list__title">{{ item.title }}</p>
+                        {% if item.text %}<p class="block-icon-list__text">{{ item.text }}</p>{% endif %}
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
